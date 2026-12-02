@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from Acquisition import aq_inner
-from Acquisition import aq_parent
 from DateTime import DateTime
 from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from plone import api
@@ -18,19 +16,17 @@ logger = logging.getLogger("urban: notice")
 # NOTICE cron handling is released since Products.urban 2.9.0 (2026-01-20)
 NOTICE_START_DATE = DateTime("2026-01-01")
 
-
-def _get_notice_event_markers():
-    """Return the event config marker interfaces used by incoming NOTICE handlers."""
-    from Products.urban.browser.cron.notice import IncomingNoticeHandler
-
-    markers = set()
-    to_explore = [IncomingNoticeHandler]
-    while to_explore:
-        handler = to_explore.pop()
-        to_explore.extend(handler.__subclasses__())
-        if handler.event_config_marker:
-            markers.add(handler.event_config_marker)
-    return sorted(markers)
+# Licence types that the NOTICE cron can create
+NOTICE_LICENCE_TYPES = (
+    "Article65",
+    "CODT_Article127",
+    "CODT_UniqueBorderingLicence",
+    "CODT_UniqueLicence",
+    "EnvClassBordering",
+    "EnvClassOne",
+    "EnvClassThree",
+    "EnvClassTwo",
+)
 
 
 def _has_incoming_notice(urban_event):
@@ -45,29 +41,37 @@ def _has_incoming_notice(urban_event):
 def markLicencesCreatedViaNotice(context):
     """Mark licences created via NOTICE with ILicenceCreatedViaNoticeWS.
 
-    Only urban events of a type created by the NOTICE cron and created after
-    NOTICE_START_DATE are checked, instead of every licence of the instance.
+    Only licences of a type the NOTICE cron can create, created after
+    NOTICE_START_DATE and not already marked are checked, instead of every
+    licence of the instance.
+    Urban events are not indexed in the catalog , so the
+    query is done on licences and their events are read with getAllEvents().
     """
     catalog = api.portal.get_tool("portal_catalog")
-    event_brains = catalog(
-        object_provides=_get_notice_event_markers(),
-        created={"query": NOTICE_START_DATE, "range": "min"},
+    already_marked = set(
+        brain.getPath()
+        for brain in catalog(object_provides=ILicenceCreatedViaNoticeWS.__identifier__)
     )
-    total = len(event_brains)
+    licence_brains = [
+        brain
+        for brain in catalog(
+            portal_type=NOTICE_LICENCE_TYPES,
+            created={"query": NOTICE_START_DATE, "range": "min"},
+        )
+        if brain.getPath() not in already_marked
+    ]
+    total = len(licence_brains)
     marked = 0
-    for i, brain in enumerate(event_brains, 1):
-        urban_event = brain.getObject()
-        licence = aq_parent(aq_inner(urban_event))
-        if (
-            not ILicenceCreatedViaNoticeWS.providedBy(licence)
-            and licence.created() >= NOTICE_START_DATE
-            and _has_incoming_notice(urban_event)
-        ):
+    for i, brain in enumerate(licence_brains, 1):
+        licence = brain.getObject()
+        if any(_has_incoming_notice(event) for event in licence.getAllEvents()):
             alsoProvides(licence, ILicenceCreatedViaNoticeWS)
             licence.reindexObject(idxs=["object_provides"])
             marked += 1
         if i % 200 == 0 or i == total:
             transaction.commit()
             licence._p_jar.cacheMinimize()
-            logger.info("markLicencesCreatedViaNotice: %s/%s events checked", i, total)
+            logger.info(
+                "markLicencesCreatedViaNotice: %s/%s licences checked", i, total
+            )
     logger.info("markLicencesCreatedViaNotice: done, %s licences marked", marked)
