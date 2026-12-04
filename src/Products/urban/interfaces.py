@@ -833,3 +833,15 @@ class IReleaseOfSecurity(Interface):
 
 class IModificationRegistryDecisionEvent(Interface):
     __doc__ = _("""IModificationRegistryDecisionEvent type marker interface""")
+
+
+class IAppealAcknowledgmentEvent(Interface):
+    __doc__ = _("""IAppealAcknowledgmentEvent type marker interface""")
+
+
+class IAppealAnalysisEvent(Interface):
+    __doc__ = _("""IAppealAnalysisEvent type marker interface""")
+
+
+class IAppealDecisionEvent(Interface):
+    __doc__ = _("""IAppealDecisionEvent type marker interface""")
