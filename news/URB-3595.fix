@@ -1,0 +1,2 @@
+Fix markLicencesCreatedViaNotice: only check licences with NOTICE events created after `NOTICE_START_DATE`, skip already marked licences and move it to `notice/utils.py`
+[WBoudabous]
