@@ -591,6 +591,15 @@ class IncomingNoticeHandler(object):
             self.notification.reception_date,
         )
 
+    def set_decision_from_code(self, decision_code, mapping_decision_terms):
+        available_terms = self.event.Vocabulary("decision")[0].keys()
+        for term in mapping_decision_terms.get(decision_code, []):
+            if term in available_terms:
+                self.event.setDecision(term)
+                return term
+        self.event.setDescription(u"Décision: {}".format(decision_code))
+        return None
+
     def import_documents(self):
         for document in self.notification.documents:
             at_file = api.content.create(container=self.event, **document.serialize())
@@ -911,18 +920,12 @@ class DecisionSPWHandler(IncomingNoticeHandler):
         if self.notification.decision_code:
             # set decision (octroi / refus)
             mapping_decision_terms = {
-                "OCTROI": "favorable",
-                "REFUS": "defavorable",
+                "OCTROI": ["octroi", "favorable"],
+                "REFUS": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(
-                self.notification.decision_code
+            self.set_decision_from_code(
+                self.notification.decision_code, mapping_decision_terms
             )
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(
-                    u"Décision: {}".format(self.notification.decision_code)
-                )
 
     @property
     def desired_licence_state(self):
@@ -975,15 +978,11 @@ class GesperDecisionSPWHandler(IncomingNoticeHandler):
         decision_code = self.notification.decision_code
         if decision_code:
             mapping_decision_terms = {
-                "UFD2_DEMAT_DECISION_FD": "favorable",
-                "UFD2_DECISION_FD_OCTROI": "favorable",
-                "UFD2_DECISION_FD_REFUSEE": "defavorable",
+                "UFD2_DEMAT_DECISION_FD": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_OCTROI": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_REFUSEE": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(decision_code)
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(u"Décision: {}".format(decision_code))
+            self.set_decision_from_code(decision_code, mapping_decision_terms)
 
     @property
     def desired_licence_state(self):
