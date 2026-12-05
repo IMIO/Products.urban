@@ -6107,3 +6107,12 @@ msgstr ""
 
 msgid "IModificationRegistryDecisionEvent type marker interface"
 msgstr ""
+
+msgid "IAppealAcknowledgmentEvent type marker interface"
+msgstr ""
+
+msgid "IAppealAnalysisEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDecisionEvent type marker interface"
+msgstr ""

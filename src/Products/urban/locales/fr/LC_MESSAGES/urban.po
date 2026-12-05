@@ -6137,3 +6137,12 @@ msgstr "Décision sur le registre des modifications"
 
 msgid "DECISION_REGISTRE_COMMUNE"
 msgstr "Registre des modifications - Notification à la commune de la décision"
+
+msgid "IAppealAcknowledgmentEvent type marker interface"
+msgstr "Accusé de réception d’un recours"
+
+msgid "IAppealAnalysisEvent type marker interface"
+msgstr "Analyse du recours"
+
+msgid "IAppealDecisionEvent type marker interface"
+msgstr "Décision en recours"
