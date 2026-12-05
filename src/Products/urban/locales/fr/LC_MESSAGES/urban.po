@@ -4254,7 +4254,7 @@ msgstr "Disposition générale"
 #. Default: "Generatesingletondocuments"
 #: ../UrbanTool.py:183
 msgid "urban_label_generateSingletonDocuments"
-msgstr "Générer directement les documents uniques"
+msgstr "Générer directement les documents uniques pour les demandes d'avis"
 
 #. Default: "Geometrician(s)"
 #: ../browser/licence/templates/licencemacros.pt:29
