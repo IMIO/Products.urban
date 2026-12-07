@@ -505,6 +505,8 @@ class IncomingNoticeHandler(object):
         alsoProvides(self.licence, ILicenceCreatedViaNoticeWS)
         if IBaseBuildLicence.providedBy(self.licence):
             self.licence.setUsage("not_applicable")
+        if IEnvironmentBase.providedBy(self.licence):
+            self.licence.setValidityDelay(None)
         self.licence.setFoldermanagers(
             self.notification.foldermanagers
         )  # Must be set manually, serialized value is ignored at creation
