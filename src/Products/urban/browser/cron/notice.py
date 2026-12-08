@@ -6,6 +6,7 @@ from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
 from Products.urban.contentrules.notice import NoticeImportSucceededEvent
 from Products.urban.interfaces import IBaseBuildLicence
+from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from Products.urban.notice.exceptions import ErrorProcessingNotificationException
 from Products.urban.notice.exceptions import FailedGettingRecentNotificationsException
