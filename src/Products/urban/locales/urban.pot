@@ -657,7 +657,11 @@ msgstr ""
 msgid "IDeposit type marker interface"
 msgstr ""
 
-#: ../interfaces.py:493
+#: ../interfaces.py:657
+msgid "IDesignationEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:521
 msgid "IDisplayingTheDecisionEvent type marker interface"
 msgstr ""
 
@@ -1136,6 +1140,9 @@ msgid "PM_REFUS_TACITE_COMMUNE"
 msgstr ""
 
 msgid "PM_RS_DECISION_COMMUNE"
+msgstr ""
+
+msgid "PPEIE_DESIGNATION_COMMUNES"
 msgstr ""
 
 msgid "ParcelOutLicence"
