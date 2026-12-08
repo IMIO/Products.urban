@@ -73,10 +73,6 @@ class MiscDemandEnvironment(BaseFolder, MiscDemand, BrowserDefaultMixin):
     schemata_order = ["urban_description", "urban_road", "urban_location"]
     ##/code-section class-header
 
-    # Methods
-
-    security.declarePublic("getRepresentatives")
-
 
 registerType(MiscDemandEnvironment, PROJECTNAME)
 # end of class MiscDemandEnvironment
