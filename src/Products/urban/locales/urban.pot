@@ -657,7 +657,11 @@ msgstr ""
 msgid "IDeposit type marker interface"
 msgstr ""
 
-#: ../interfaces.py:493
+#: ../interfaces.py:657
+msgid "IDesignationEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:521
 msgid "IDisplayingTheDecisionEvent type marker interface"
 msgstr ""
 

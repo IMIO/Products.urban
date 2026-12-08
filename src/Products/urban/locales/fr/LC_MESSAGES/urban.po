@@ -647,7 +647,11 @@ msgstr "Accusé de réception par défaut"
 msgid "IDeposit type marker interface"
 msgstr "Dépôt de la demande"
 
-#: ../interfaces.py:477
+#: ../interfaces.py:657
+msgid "IDesignationEvent type marker interface"
+msgstr "Désignation"
+
+#: ../interfaces.py:521
 msgid "IDisplayingTheDecisionEvent type marker interface"
 msgstr "Affichage de la décision"
 
