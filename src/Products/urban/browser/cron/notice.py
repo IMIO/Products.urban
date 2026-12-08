@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from DateTime import DateTime
 from Products.Archetypes.event import ObjectInitializedEvent
+from Products.CMFPlone.utils import safe_unicode
 from Products.Five import BrowserView
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
@@ -18,6 +19,7 @@ from StringIO import StringIO
 from datetime import datetime
 from plone import api
 from plone.api.exc import InvalidParameterError
+from plone.i18n.normalizer import idnormalizer
 from plone.stringinterp.interfaces import IContextWrapper
 from random import randint
 from time import sleep
@@ -795,6 +797,65 @@ class SpecialConditionsPublicSurveyHandler(PublicSurveyHandler):
 class BorderingPublicSurveyHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IAcknowledgmentEvent"
     create_licence_if_missing = True
+
+    # numeric PJ_FORMULAIRE <classe> values => procedureChoice vocabulary key
+    procedure_choice_aliases = {
+        "1": "class_1",
+        "2": "class_2",
+    }
+
+    def create_licence(self):
+        super(BorderingPublicSurveyHandler, self).create_licence()
+        self.set_procedure_choice()
+
+    @staticmethod
+    def _normalize(value):
+        """'Article 65' / 'article65' / 'Temporaire' => 'article65' / 'temporaire'"""
+        normalized = idnormalizer.normalize(safe_unicode(value))
+        return normalized.replace(u"-", u"").replace(u"_", u"")
+
+    def _find_procedure_choice(self, raw_value):
+        """Match the XML value against the licence procedureChoice vocabulary
+        (keys or labels, as defined in the code by listProcedureChoices)."""
+        vocabulary = self.licence.listProcedureChoices()
+        raw_value = raw_value.strip()
+        alias = self.procedure_choice_aliases.get(raw_value)
+        if alias in vocabulary.keys():
+            return alias
+        normalized = self._normalize(raw_value)
+        for key in vocabulary.keys():
+            if key == "ukn":
+                continue
+            label = vocabulary.getValue(key)
+            if normalized in (self._normalize(key), self._normalize(label)):
+                return key
+        return None
+
+    def set_procedure_choice(self):
+        """Encode 'choix de la procédure' from the <classe> element of the
+        PJ_FORMULAIRE XML document, for both bordering licences:
+        - CODT_UniqueBorderingLicence: Classe 1 / Classe 2 / Article 65
+        - EnvClassBordering: Classique / Temporaire / Article65
+        """
+        try:
+            classe_elements = self.notification._pj_formulaire_xml_tree.xpath(
+                "/dataStore/item/classe"
+            )
+        except ValueError:
+            # no PJ_FORMULAIRE document: keep default value
+            return
+        if len(classe_elements) != 1 or not classe_elements[0].text:
+            return
+        procedure_choice = self._find_procedure_choice(classe_elements[0].text)
+        if not procedure_choice:
+            logger.warning(
+                u"NOTICe bordering licence %s: unknown procedure choice %r",
+                self.licence.absolute_url_path(),
+                classe_elements[0].text,
+            )
+            return
+        self.licence.setProcedureChoice([procedure_choice])
+        notify(ObjectModifiedEvent(self.licence))
 
     def import_parties(self):
         super(BorderingPublicSurveyHandler, self).import_parties()
