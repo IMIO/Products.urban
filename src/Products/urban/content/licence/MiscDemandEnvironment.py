@@ -42,20 +42,15 @@ optional_fields = [
 ]
 ##/code-section module-header
 
-
-schema = Schema(
-    (),
-)
-
 ##code-section after-local-schema #fill in your manual code here
-setOptionalAttributes(schema, optional_fields)
 ##/code-section after-local-schema
 
 MiscDemandEnvironment_schema = (
     BaseFolderSchema.copy()
     + getattr(MiscDemand, "schema", Schema(())).copy()
-    + schema.copy()
 )
+
+setOptionalAttributes(MiscDemandEnvironment_schema, optional_fields)
 
 ##code-section after-schema #fill in your manual code here
 # put the fields coming from Inquiry in a specific schemata
