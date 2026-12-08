@@ -927,3 +927,29 @@ def upgrade_cession_transfer_of_licence(context):
             continue
         licence.setIsTransferOfLicence(True)
     logger.info("upgrade done!")
+
+
+def add_MiscDemandEnvironment_type(context):
+    """
+    Note: the events must be added by upgrade step in `urban.events`
+    """
+
+    logger = logging.getLogger("urban: Add MiscDemandEnvironment licences")
+
+    portal_setup = api.portal.get_tool("portal_setup")
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "workflow"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "update-workflow-rolemap"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "typeinfo"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "factorytool"
+    )
+
+    add_new_urban_licence_type("MiscDemandEnvironment")
+
+    logger.info("Upgrade done!")
