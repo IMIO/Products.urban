@@ -6,6 +6,7 @@ from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
 from Products.urban.contentrules.notice import NoticeImportSucceededEvent
 from Products.urban.interfaces import IBaseBuildLicence
+from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from Products.urban.notice.exceptions import ErrorProcessingNotificationException
 from Products.urban.notice.exceptions import FailedGettingRecentNotificationsException
@@ -48,6 +49,10 @@ class ImportFromNoticeView(BrowserView):
     def __call__(self):
 
         self._initialize()
+        if not self.notice_service.is_setup:
+            logger.info(u"Skipping NOTICe cron import (not set up)")
+            return "OK"
+
         self._add_random_sleep()
         self.notify_successful_imports_from_previous_tick()
         self._retry_failed_notifications()
@@ -501,6 +506,8 @@ class IncomingNoticeHandler(object):
         alsoProvides(self.licence, ILicenceCreatedViaNoticeWS)
         if IBaseBuildLicence.providedBy(self.licence):
             self.licence.setUsage("not_applicable")
+        if IEnvironmentBase.providedBy(self.licence):
+            self.licence.setValidityDelay(None)
         self.licence.setFoldermanagers(
             self.notification.foldermanagers
         )  # Must be set manually, serialized value is ignored at creation
@@ -587,6 +594,15 @@ class IncomingNoticeHandler(object):
             self.notification.reception_date,
         )
 
+    def set_decision_from_code(self, decision_code, mapping_decision_terms):
+        available_terms = self.event.Vocabulary("decision")[0].keys()
+        for term in mapping_decision_terms.get(decision_code, []):
+            if term in available_terms:
+                self.event.setDecision(term)
+                return term
+        self.event.setDescription(u"Décision: {}".format(decision_code))
+        return None
+
     def import_documents(self):
         for document in self.notification.documents:
             at_file = api.content.create(container=self.event, **document.serialize())
@@ -624,7 +640,7 @@ class IncomingNoticeHandler(object):
     def set_reference_ft(self):
         try:
             licence_ref = self.licence.getReferenceFT()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceFT
@@ -635,7 +651,7 @@ class IncomingNoticeHandler(object):
     def set_reference_ft_pm(self):
         try:
             licence_ref = self.licence.getReferenceFT_PM()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceFT_PM
@@ -646,7 +662,7 @@ class IncomingNoticeHandler(object):
     def set_reference_dgatlp(self):
         try:
             licence_ref = self.licence.getReferenceDGATLP()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceDGATLP
@@ -721,6 +737,12 @@ class IncomingNoticeHandler(object):
 class NewLicenceHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IDepositEvent"
     create_licence_if_missing = True
+    # Folders transferred through Notice are submitted online via MonEspace
+    deposit_type = "digital"
+
+    def fill_incoming_event(self):
+        super(NewLicenceHandler, self).fill_incoming_event()
+        self.event.setDepositType(self.deposit_type)
 
 
 class MissingPartDepositHandler(IncomingNoticeHandler):
@@ -901,18 +923,12 @@ class DecisionSPWHandler(IncomingNoticeHandler):
         if self.notification.decision_code:
             # set decision (octroi / refus)
             mapping_decision_terms = {
-                "OCTROI": "favorable",
-                "REFUS": "defavorable",
+                "OCTROI": ["octroi", "favorable"],
+                "REFUS": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(
-                self.notification.decision_code
+            self.set_decision_from_code(
+                self.notification.decision_code, mapping_decision_terms
             )
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(
-                    u"Décision: {}".format(self.notification.decision_code)
-                )
 
     @property
     def desired_licence_state(self):
@@ -965,15 +981,11 @@ class GesperDecisionSPWHandler(IncomingNoticeHandler):
         decision_code = self.notification.decision_code
         if decision_code:
             mapping_decision_terms = {
-                "UFD2_DEMAT_DECISION_FD": "favorable",
-                "UFD2_DECISION_FD_OCTROI": "favorable",
-                "UFD2_DECISION_FD_REFUSEE": "defavorable",
+                "UFD2_DEMAT_DECISION_FD": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_OCTROI": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_REFUSEE": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(decision_code)
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(u"Décision: {}".format(decision_code))
+            self.set_decision_from_code(decision_code, mapping_decision_terms)
 
     @property
     def desired_licence_state(self):
@@ -1008,7 +1020,13 @@ class CessionSpwHandler(IncomingNoticeHandler):
 
     def update_licence(self):
         super(CessionSpwHandler, self).update_licence()
+        self.set_transfer_of_licence()
         self.import_new_applicant()
+
+    def set_transfer_of_licence(self):
+        if self.licence.getField("isTransferOfLicence") is None:
+            return
+        self.licence.setIsTransferOfLicence(True)
 
     def import_new_applicant(self):
         # Without parties, every applicant would be disabled

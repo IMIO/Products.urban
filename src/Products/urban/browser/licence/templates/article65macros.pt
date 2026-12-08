@@ -3,11 +3,11 @@
     <tal:vars define="exclude python:[
                           'title', 'workLocations', 'businessOldLocation',
                           'additionalLegalConditions', 'additionalConditions',
-                          'additionalPreviousLicences'
+                          'additionalPreviousLicences', 'explosive_possession_reference'
                       ];
                       custom python:[
                           'rubrics', 'minimumLegalConditions', 'hasAdditionalConditions',
-                          'previousLicences', 'validityDelay', 'bound_licences'
+                          'previousLicences', 'validityDelay'
                       ];">
         <metal:parent_call use-macro="here/@@licencetabs-macros/description_macro">
             <metal:applicants fill-slot="applicant_slot">

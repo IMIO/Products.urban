@@ -1,0 +1,6 @@
+Fix KeyError on references during NOTICe import
+Uncheck hasEnvironmentImpactStudy in Article 65
+Show bound_licences in Article 65
+Hide explosive_possession_reference in Article 65
+Set no validity delay when importing Env from NOTICE
+[daggelpop]
