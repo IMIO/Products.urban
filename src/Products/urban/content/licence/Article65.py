@@ -61,6 +61,7 @@ Article65_schema = (
 )
 
 ##code-section after-schema #fill in your manual code here
+Article65_schema["hasEnvironmentImpactStudy"].default = False
 ##/code-section after-schema
 
 

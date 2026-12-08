@@ -6,6 +6,7 @@ from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
 from Products.urban.contentrules.notice import NoticeImportSucceededEvent
 from Products.urban.interfaces import IBaseBuildLicence
+from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from Products.urban.notice.exceptions import ErrorProcessingNotificationException
 from Products.urban.notice.exceptions import FailedGettingRecentNotificationsException
@@ -505,6 +506,8 @@ class IncomingNoticeHandler(object):
         alsoProvides(self.licence, ILicenceCreatedViaNoticeWS)
         if IBaseBuildLicence.providedBy(self.licence):
             self.licence.setUsage("not_applicable")
+        if IEnvironmentBase.providedBy(self.licence):
+            self.licence.setValidityDelay(None)
         self.licence.setFoldermanagers(
             self.notification.foldermanagers
         )  # Must be set manually, serialized value is ignored at creation
