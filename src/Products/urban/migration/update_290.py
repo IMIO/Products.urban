@@ -833,7 +833,7 @@ def add_notice_warning(context):
     logger = logging.getLogger("urban: Add notice warning")
     logger.info("starting upgrade steps")
     addNoticeWarning(context)
-    markLicencesCreatedViaNotice(context)
+    markLicencesCreatedViaNotice()
     logger.info("upgrade done!")
 
 
@@ -926,6 +926,14 @@ def upgrade_cession_transfer_of_licence(context):
             )
             continue
         licence.setIsTransferOfLicence(True)
+
+    logger.info("upgrade done!")
+
+
+def mark_licences_created_via_notice(context):
+    logger = logging.getLogger("urban: Mark licences created via NOTICE")
+    logger.info("starting upgrade steps")
+    markLicencesCreatedViaNotice()
     logger.info("upgrade done!")
 
 

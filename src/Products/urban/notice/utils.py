@@ -38,7 +38,7 @@ def _has_incoming_notice(urban_event):
     return bool(notice.get("incoming"))
 
 
-def markLicencesCreatedViaNotice(context):
+def markLicencesCreatedViaNotice():
     """Mark licences created via NOTICE with ILicenceCreatedViaNoticeWS.
 
     Only licences of a type the NOTICE cron can create, created after

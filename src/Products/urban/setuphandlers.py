@@ -217,7 +217,7 @@ def postInstall(context):
     addNoticeWarning(context)
     logger.info("addNoticeWarning : Done")
     logger.info("markLicencesCreatedViaNotice : starting...")
-    markLicencesCreatedViaNotice(context)
+    markLicencesCreatedViaNotice()
     logger.info("markLicencesCreatedViaNotice : Done")
 
 
