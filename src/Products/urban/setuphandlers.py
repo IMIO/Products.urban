@@ -27,12 +27,10 @@ from Products.urban.config import URBAN_TYPES
 from Products.urban.config import URBAN_TYPES_ACRONYM
 from Products.urban.exportimport import updateAllUrbanTemplates
 from Products.urban.interfaces import IContactFolder
-from Products.urban.interfaces import IGenericLicence
 from Products.urban.interfaces import ILicenceConfig
 from Products.urban.interfaces import ILicenceContainer
-from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from Products.urban.interfaces import IUrbanConfigurationFolder
-from Products.urban.interfaces import IUrbanEventNotice
+from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.profiles.extra.config_default_values import (
     vocabularies_with_HTML_description,
@@ -59,7 +57,6 @@ from plone.portlets.interfaces import ILocalPortletAssignmentManager
 from plone.portlets.interfaces import IPortletManager
 from zExceptions import BadRequest
 from zope import event
-from zope.annotation.interfaces import IAnnotations
 from zope.component import getMultiAdapter
 from zope.component import getUtilitiesFor
 from zope.component import queryUtility
@@ -220,7 +217,7 @@ def postInstall(context):
     addNoticeWarning(context)
     logger.info("addNoticeWarning : Done")
     logger.info("markLicencesCreatedViaNotice : starting...")
-    markLicencesCreatedViaNotice(context)
+    markLicencesCreatedViaNotice()
     logger.info("markLicencesCreatedViaNotice : Done")
 
 
@@ -334,18 +331,6 @@ def addNoticeWarning(context):
         }
     )
     portal_urban.setWarnings(tuple(warnings))
-
-
-def markLicencesCreatedViaNotice(context):
-    """Mark licences having a NOTICE notification with ILicenceCreatedViaNoticeWS."""
-    catalog = api.portal.get_tool("portal_catalog")
-    licence_brains = catalog(object_provides=IGenericLicence.__identifier__)
-    for licence_brain in licence_brains:
-        licence = licence_brain.getObject()
-        for urban_event in licence.getAllEvents(IUrbanEventNotice):
-            if IAnnotations(urban_event).get("notice_notification", {}):
-                alsoProvides(licence, ILicenceCreatedViaNoticeWS)
-                break
 
 
 def setFolderAllowedTypes(folder, portal_types):

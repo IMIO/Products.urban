@@ -12,13 +12,13 @@ from Products.urban.interfaces import ICessionEvent
 from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import IGenericLicence
 from Products.urban.migration.utils import cook_javascript_resources
+from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.services.notice import WebserviceNotice
 from Products.urban.setuphandlers import add_new_urban_licence_type
 from Products.urban.setuphandlers import addNoticeWarning
 from Products.urban.setuphandlers import createFolderDefaultValues
 from Products.urban.setuphandlers import createVocabularyFolder
-from Products.urban.setuphandlers import markLicencesCreatedViaNotice
 from Products.urban.setuphandlers import set_licence_folder_security
 from Products.urban.utils import getLicenceSchema
 from Products.urban.utils import moveElementAfter
@@ -833,7 +833,7 @@ def add_notice_warning(context):
     logger = logging.getLogger("urban: Add notice warning")
     logger.info("starting upgrade steps")
     addNoticeWarning(context)
-    markLicencesCreatedViaNotice(context)
+    markLicencesCreatedViaNotice()
     logger.info("upgrade done!")
 
 
@@ -926,6 +926,7 @@ def upgrade_cession_transfer_of_licence(context):
             )
             continue
         licence.setIsTransferOfLicence(True)
+
     logger.info("upgrade done!")
 
 
@@ -953,3 +954,10 @@ def add_MiscDemandEnvironment_type(context):
     add_new_urban_licence_type("MiscDemandEnvironment")
 
     logger.info("Upgrade done!")
+
+
+def mark_licences_created_via_notice(context):
+    logger = logging.getLogger("urban: Mark licences created via NOTICE")
+    logger.info("starting upgrade steps")
+    markLicencesCreatedViaNotice()
+    logger.info("upgrade done!")

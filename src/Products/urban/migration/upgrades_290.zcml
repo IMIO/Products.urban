@@ -258,14 +258,22 @@
         source="2931"
         destination="2932"
         handler=".update_290.upgrade_cession_transfer_of_licence"
-        profile="Products.urban:default" />
-      
+        profile="Products.urban:default"/>
+
     <gs:upgradeStep
         title="Add MiscDemandEnvironment type"
         description=""
         source="2932"
         destination="2933"
         handler=".update_290.add_MiscDemandEnvironment_type"
+        profile="Products.urban:default" />
+
+    <gs:upgradeStep
+        title="Mark licences created via NOTICE"
+        description=""
+        source="2933"
+        destination="2934"
+        handler=".update_290.mark_licences_created_via_notice"
         profile="Products.urban:default" />
 
 </configure>
