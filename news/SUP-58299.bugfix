@@ -1,0 +1,2 @@
+Fix BadRequest during NOTICe import when a notification contains several documents with the same filename
+[WBoudabous]
