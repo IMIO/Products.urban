@@ -14,7 +14,7 @@ logger = logging.getLogger("urban: notice")
 
 
 # NOTICE cron handling is released since Products.urban 2.9.0 (2026-01-20)
-NOTICE_START_DATE = DateTime("2026-01-01")
+NOTICE_START_DATE = DateTime("2026-01-20")
 
 # Licence types that the NOTICE cron can create
 NOTICE_LICENCE_TYPES = (
