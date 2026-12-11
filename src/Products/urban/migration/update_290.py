@@ -12,6 +12,7 @@ from Products.urban.interfaces import ICessionEvent
 from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import IGenericLicence
 from Products.urban.migration.utils import cook_javascript_resources
+from Products.urban.migration.utils import refresh_workflow_permissions
 from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.services.notice import WebserviceNotice
@@ -977,4 +978,11 @@ def fix_INoticeSettings_url_registry(context):
     persistent_field.interfaceName = INoticeSettings.__identifier__
     persistent_field.fieldName = "url"
     registry.records[record] = Record(persistent_field, persistent_field.default)
+    logger.info("upgrade done!")
+
+
+def add_recourse_workflow_state(context):
+    logger.info("starting : Add new workflow state")
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:preinstall", "workflow")
     logger.info("upgrade done!")

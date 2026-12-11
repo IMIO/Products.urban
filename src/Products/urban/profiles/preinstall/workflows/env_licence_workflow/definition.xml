@@ -21,6 +21,7 @@
          i18n:attributes="title"
   >
     <exit-transition transition_id="reopen" />
+    <exit-transition transition_id="recourse" />
     <permission-map acquired="False"
                     name="Acces contents information"
     >
@@ -648,6 +649,7 @@
          i18n:attributes="title"
   >
     <exit-transition transition_id="reopen" />
+    <exit-transition transition_id="recourse" />
     <permission-map acquired="False"
                     name="Acces contents information"
     >
@@ -725,6 +727,7 @@
          i18n:attributes="title"
   >
     <exit-transition transition_id="reopen" />
+    <exit-transition transition_id="recourse" />
     <permission-map acquired="False"
                     name="Acces contents information"
     >
@@ -790,6 +793,201 @@
     </permission-map>
     <permission-map acquired="False"
                     name="Manage properties"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+  </state>
+  <state state_id="recourse_in_progress"
+         title="recourse_in_progress"
+  >
+    <exit-transition transition_id="recourse_accept" />
+    <exit-transition transition_id="recourse_refuse" />
+    <exit-transition transition_id="recourse_retired" />
+    <permission-map acquired="False"
+                    name="ATContentTypes: Add File"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="ATContentTypes: Add Image"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="Access contents information"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>ExternalReader</permission-role>
+      <permission-role>InternalReader</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadEditor</permission-role>
+      <permission-role>RoadReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="Add portal content"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="Delete objects"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="List folder contents"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>ExternalReader</permission-role>
+      <permission-role>InternalReader</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadEditor</permission-role>
+      <permission-role>RoadReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="Modify portal content"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>AddressEditor</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="View"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>ExternalReader</permission-role>
+      <permission-role>InternalReader</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: External Reader"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>ExternalReader</permission-role>
+      <permission-role>InternalReader</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Internal Editor"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Internal Reader"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>InternalReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Description Editor"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>AddressEditor</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Habitation Editor"
+    >
+      <permission-role>Manager</permission-role>
+      <permission-role>AddressEditor</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Road Editor"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>RoadEditor</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Road Reader"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadEditor</permission-role>
+      <permission-role>RoadReader</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="liege.urban: Validate"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add Applicant"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add Couple"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add Contact"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="True"
+                    name="urban: Add Corporation"
+    >
+  </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add CODT_Inquiry"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add PortionOut"
+    >
+      <permission-role>AddressEditor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add UrbanEvent"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="urban: Add UrbanEventOpinionRequest"
     >
       <permission-role>Contributor</permission-role>
       <permission-role>Editor</permission-role>
@@ -979,6 +1177,66 @@
             url=""
             i18n:translate=""
     >wait_FT_opinion</action>
+    <guard>
+      <guard-permission>Review portal content</guard-permission>
+    </guard>
+  </transition>
+  <transition after_script=""
+              before_script=""
+              new_state="recourse_in_progress"
+              title="recourse"
+              transition_id="recourse"
+              trigger="USER"
+  >
+    <action category="workflow"
+            icon=""
+            url=""
+    >recourse</action>
+    <guard>
+      <guard-permission>Review portal content</guard-permission>
+    </guard>
+  </transition>
+  <transition after_script=""
+              before_script=""
+              new_state="accepted"
+              title="recourse_accept"
+              transition_id="recourse_accept"
+              trigger="USER"
+  >
+    <action category="workflow"
+            icon=""
+            url=""
+    >recourse_accept</action>
+    <guard>
+      <guard-permission>Review portal content</guard-permission>
+    </guard>
+  </transition>
+  <transition after_script=""
+              before_script=""
+              new_state="refused"
+              title="recourse_refuse"
+              transition_id="recourse_refuse"
+              trigger="USER"
+  >
+    <action category="workflow"
+            icon=""
+            url=""
+    >recourse_refuse</action>
+    <guard>
+      <guard-permission>Review portal content</guard-permission>
+    </guard>
+  </transition>
+  <transition after_script=""
+              before_script=""
+              new_state="retired"
+              title="recourse_retired"
+              transition_id="recourse_retired"
+              trigger="USER"
+  >
+    <action category="workflow"
+            icon=""
+            url=""
+    >recourse_retired</action>
     <guard>
       <guard-permission>Review portal content</guard-permission>
     </guard>
