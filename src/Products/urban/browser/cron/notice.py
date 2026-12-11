@@ -610,7 +610,11 @@ class IncomingNoticeHandler(object):
 
     def import_documents(self):
         for document in self.notification.documents:
-            at_file = api.content.create(container=self.event, **document.serialize())
+            # A notification may carry several documents with the same filename:
+            # let plone.api suffix the id (-1, -2, ...) instead of raising BadRequest
+            at_file = api.content.create(
+                container=self.event, safe_id=True, **document.serialize()
+            )
             data_wrapper = StringIO(document.document)
             data_wrapper.filename = document.filename
             at_file.setFile(data_wrapper)
