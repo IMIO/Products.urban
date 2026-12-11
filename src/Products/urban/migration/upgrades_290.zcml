@@ -276,4 +276,12 @@
         handler=".update_290.mark_licences_created_via_notice"
         profile="Products.urban:default" />
 
+    <gs:upgradeStep
+        title="Add a recourse transition to  codt_buildlicence, env_licence and urban_licence workflows"
+        description=""
+        source="2934"
+        destination="2935"
+        handler=".update_290.add_recourse_workflow_state"
+        profile="Products.urban:default" />
+
 </configure>

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+from Products.urban.interfaces import IAppealDecisionEvent
+from Products.urban.interfaces import IGenericLicence
 from Products.urban.interfaces import IUrbanEvent
 from Products.urban.schedule.vocabulary import URBAN_TYPES_INTERFACES
 from Products.urban.utils import getCurrentFolderManager
@@ -9,6 +11,22 @@ from imio.schedule.utils import get_task_configs
 from plone import api
 from zope.annotation import IAnnotations
 from zope.interface import alsoProvides
+
+import logging
+
+
+recourse_logger = logging.getLogger("urban: recourse")
+
+
+RECOURSE_MAPPING = {
+    # (state before recourse, recourse decision): transition
+    ("accepted", "confirme"): "recourse_accept",
+    ("accepted", "infirme"): "recourse_refuse",
+    ("refused", "confirme"): "recourse_refuse",
+    ("refused", "infirme"): "recourse_accept",
+    ("retired", "confirme"): "recourse_retired",
+    ("retired", "infirme"): "recourse_accept",
+}
 
 
 def setDefaultValuesEvent(licence, event):
@@ -258,3 +276,61 @@ def close_all_events(licence, event):
                     portal_workflow.setStatusOf(
                         workflow_id, urban_event, workflow_state.copy()
                     )
+
+
+def get_state_before_recourse(licence):
+    """Return the review_state the licence had before entering 'recourse_in_progress'.
+    Must only be called while the licence is in 'recourse_in_progress'."""
+    workflow_id = api.portal.get_tool("portal_workflow").getChainFor(licence)[0]
+    history = licence.workflow_history.get(workflow_id, ())
+    if len(history) < 2:
+        return None
+    return history[-2].get("review_state")
+
+
+def apply_recourse_decision(urban_event, event):
+    """Subscriber on urban events: move the licence out of 'recourse_in_progress'
+    according to the last recourse decision."""
+    if "portal_factory" in urban_event.getPhysicalPath():
+        return
+    licence = urban_event.aq_parent
+    if not IGenericLicence.providedBy(licence):
+        return
+    actual_state = api.content.get_state(licence, default=None)
+    if actual_state != "recourse_in_progress":
+        return
+    recourse_logger.info(
+        "apply_recourse_decision called on %s (zope event: %s, url: %s)",
+        licence.id,
+        event.__class__.__name__,
+        licence.REQUEST.getURL(),
+    )
+    recourse_event = licence.getLastEvent(IAppealDecisionEvent)
+    if recourse_event is None:
+        recourse_logger.info("STOP: no recourse event found on %s", licence.id)
+        return
+    recourse_decision = recourse_event.getRecourseDecision()
+    recourse_logger.info(
+        "recourse event %s, raw decision %r", recourse_event.id, recourse_decision
+    )
+    if isinstance(recourse_decision, (list, tuple)):
+        recourse_decision = recourse_decision[0] if recourse_decision else ""
+    if not recourse_decision:
+        recourse_logger.info("STOP: empty decision on %s", recourse_event.id)
+        return
+    last_state = get_state_before_recourse(licence)
+    transition = RECOURSE_MAPPING.get((last_state, recourse_decision))
+    if not transition:
+        recourse_logger.info(
+            "STOP: no mapping for (%r, %r)", last_state, recourse_decision
+        )
+        return
+    recourse_logger.info(
+        "applying transition %s on %s (%r, %r)",
+        transition,
+        licence.id,
+        last_state,
+        recourse_decision,
+    )
+    with api.env.adopt_roles(["Manager"]):
+        api.content.transition(obj=licence, transition=transition)

@@ -278,4 +278,8 @@
                    OFS.interfaces.IObjectWillBeMovedEvent"
               handler=".configuration_events.folder_manager_object_will_be_moved" />
 
+  <subscriber for="..interfaces.IUrbanEvent
+                   zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+              handler=".licenceEvents.apply_recourse_decision"/>
+
 </configure>
