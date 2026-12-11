@@ -1,0 +1,48 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <div>
+    <h1 class="documentFirstHeading">
+      WS Delib Utils
+    </h1>
+    <div>
+      <h2>Info</h2>
+      <p>
+        Event UID : <span tal:content="context/UID">uid</span>
+      </p>
+      <p>
+        Event Annotation : <span tal:content='python: ", ".join(view.get_ws_annotation())'>annotation</span>
+      </p>
+    </div>
+    <form action="@@ws-delib-utils" method="post">
+      <h2>Edit Event</h2>
+      <div>
+        <label for="add-annot">Add element in annotation</label>
+        <input type="text" id="add-annot" name="add-annot" />
+      </div>
+      <div>
+        <div>Remove annotation :</div>
+          <div tal:repeat="option view/get_ws_annotation">
+            <input type="checkbox" name="to_remove:list"
+                  tal:attributes="value repeat/option/index;
+                                  id string:to-remove-${repeat/option/index}" />
+            <label tal:attributes="for string:to-remove-${repeat/option/index}"
+                  tal:content="option">annotation</label>
+        </div>
+      </div>
+      <div class="formControls form-group">
+        <input type="hidden" name="form.submitted" value="1"/>
+        <span tal:replace="structure context/@@authenticator/authenticator"></span>
+        <button class="btn btn-primary submit-widget button-field context"
+                type="submit">Save
+        </button>
+      </div>
+    </form>
+
+
+
+  </div>
+
+
+</html>
