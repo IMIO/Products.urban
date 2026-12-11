@@ -12,7 +12,7 @@
         Event UID : <span tal:content="context/UID">uid</span>
       </p>
       <p>
-        Event Annotaiton : <span tal:content='python: ", ".join(view.get_ws_annotation())'>annotation</span>
+        Event Annotation : <span tal:content='python: ", ".join(view.get_ws_annotation())'>annotation</span>
       </p>
     </div>
     <form action="@@ws-delib-utils" method="post">
@@ -33,9 +33,9 @@
       </div>
       <div class="formControls form-group">
         <input type="hidden" name="form.submitted" value="1"/>
-  
+        <span tal:replace="structure context/@@authenticator/authenticator"></span>
         <button class="btn btn-primary submit-widget button-field context"
-                type="submit" name="submit" value="fix">Save
+                type="submit">Save
         </button>
       </div>
     </form>
