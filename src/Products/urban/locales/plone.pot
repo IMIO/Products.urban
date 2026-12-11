@@ -518,6 +518,21 @@ msgstr ""
 msgid "make_obsolete"
 msgstr ""
 
+msgid "recourse"
+msgstr ""
+
+msgid "recourse_in_progress"
+msgstr ""
+
+msgid "recourse_accept"
+msgstr ""
+
+msgid "recourse_refuse"
+msgstr ""
+
+msgid "recourse_retired"
+msgstr ""
+
 msgid "suspend"
 msgstr ""
 

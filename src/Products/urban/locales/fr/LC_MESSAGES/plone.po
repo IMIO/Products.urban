@@ -435,6 +435,21 @@ msgstr "Voirie"
 msgid "make_obsolete"
 msgstr "Rendre caduc"
 
+msgid "recourse"
+msgstr "Recours"
+
+msgid "recourse_in_progress"
+msgstr "Recours en cours"
+
+msgid "recourse_accept"
+msgstr "Octroi suite au recours"
+
+msgid "recourse_refuse"
+msgstr "Refus suite au recours"
+
+msgid "recourse_retired"
+msgstr "Abandon suite au recours"
+
 msgid "need_parceloutlicence"
 msgstr "Refusé"
 
