@@ -12,6 +12,7 @@ from Products.urban.interfaces import ICessionEvent
 from Products.urban.interfaces import IEnvironmentBase
 from Products.urban.interfaces import IGenericLicence
 from Products.urban.migration.utils import cook_javascript_resources
+from Products.urban.migration.utils import refresh_workflow_permissions
 from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.services.notice import WebserviceNotice
@@ -960,4 +961,11 @@ def mark_licences_created_via_notice(context):
     logger = logging.getLogger("urban: Mark licences created via NOTICE")
     logger.info("starting upgrade steps")
     markLicencesCreatedViaNotice()
+    logger.info("upgrade done!")
+
+
+def add_recourse_workflow_state(context):
+    logger.info("starting : Add new workflow state")
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:preinstall", "workflow")
     logger.info("upgrade done!")
