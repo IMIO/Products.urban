@@ -1,8 +1,10 @@
-<configure xmlns="http://namespaces.zope.org/zope"
-           xmlns:five="http://namespaces.zope.org/five"
-           xmlns:i18n="http://namespaces.zope.org/i18n"
-           xmlns:plone="http://namespaces.plone.org/plone"
-           i18n_domain="urban">
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:five="http://namespaces.zope.org/five"
+    xmlns:i18n="http://namespaces.zope.org/i18n"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="urban"
+    >
 
   <include file="licences_export.zcml" />
 
@@ -25,19 +27,19 @@
       />
 
   <adapter
-        factory=".notice.Notice"
-        name="notice"
-        />
+      factory=".notice.Notice"
+      name="notice"
+      />
 
-    <plone:service
-        method="GET"
-        factory=".notice.NoticeGet"
-        for="zope.interface.Interface"
-        permission="zope2.View"
-        name="@notice"
-        />
+  <plone:service
+      method="GET"
+      factory=".notice.NoticeGet"
+      for="zope.interface.Interface"
+      permission="zope2.View"
+      name="@notice"
+      />
 
-    <adapter factory=".serializer.UrbanDefaultFieldSerializer" />
-    <adapter factory=".deserializer.DeserializeFromJsonUrban" />
+  <adapter factory=".serializer.UrbanDefaultFieldSerializer" />
+  <adapter factory=".deserializer.DeserializeFromJsonUrban" />
 
 </configure>

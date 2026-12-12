@@ -175,7 +175,7 @@ class Applicant(BaseContent, Contact, BrowserDefaultMixin):
             if not workLocations:
                 return ""
             else:
-                nbr =  workLocations[0]["number"]
+                nbr = workLocations[0]["number"]
         else:
             nbr = self.getField("number").get(self)
         return nbr and nbr or ""

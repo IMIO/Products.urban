@@ -187,16 +187,19 @@
       />
 
   <interface
-    interface=".interfaces.ISpecialConditionsRevisionProjectEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.ISpecialConditionsRevisionProjectEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.ISpecialConditionsRevisionDecisionEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.ISpecialConditionsRevisionDecisionEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.IDepositEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IDepositEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
       interface=".interfaces.IMissingPartEvent"
@@ -444,32 +447,39 @@
       />
 
   <interface
-    interface=".interfaces.IAbandonEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IAbandonEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.IInformationEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IInformationEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.ICessionEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.ICessionEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.ITacitRefusalEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.ITacitRefusalEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.IAmendedPlansAcknowledgmentEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IAmendedPlansAcknowledgmentEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.IEstablishmentEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IEstablishmentEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
-    interface=".interfaces.IExtensionEvent"
-    type=".interfaces.IEventTypeType"/>
+      interface=".interfaces.IExtensionEvent"
+      type=".interfaces.IEventTypeType"
+      />
 
   <adapter
       factory="plone.indexer.wrapper.IndexableObjectWrapper"
@@ -496,10 +506,12 @@
 
   <interface
       interface=".interfaces.ICessionEvent"
-      type=".interfaces.IEventTypeType"/>
+      type=".interfaces.IEventTypeType"
+      />
 
   <interface
       interface=".interfaces.IAcknowledgmentOfTransfer"
-      type=".interfaces.IEventTypeType"/>
+      type=".interfaces.IEventTypeType"
+      />
 
 </configure>

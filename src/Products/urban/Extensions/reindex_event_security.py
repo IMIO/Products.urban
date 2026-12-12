@@ -8,6 +8,7 @@ import logging
 import time
 import transaction
 
+
 logger = logging.getLogger("urban: reindex event security:")
 
 
@@ -74,9 +75,7 @@ def reindex_current_event_security():
     portal = api.portal.get()
     request = portal.REQUEST
     context = request["PARENTS"][0]
-    logger.info(
-        "Start reindexing event security on {0}".format(context.absolute_url())
-    )
+    logger.info("Start reindexing event security on {0}".format(context.absolute_url()))
     events = context.getAllEvents()
     for event in events:
         portal_type = event.portal_type

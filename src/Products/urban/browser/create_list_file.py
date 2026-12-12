@@ -9,7 +9,7 @@ class GeneratePortioOutList(GenerateContentTypeList):
 
 class GenerateParcelList(GenerateContentTypeList):
     src_portal_type = "Parcel"
-    sort_order="ascending"
+    sort_order = "ascending"
 
     def condition(self, data):
         number = getattr(data, "street_number", None)

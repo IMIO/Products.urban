@@ -1,19 +1,21 @@
 # encoding: utf-8
 
+from Products.ZCatalog.ProgressHandler import ZLogHandler
 from Products.urban.migration.to_DX.migration_utils import migrate_date
 from Products.urban.migration.to_DX.migration_utils import migrate_to_richtext
-from Products.urban.migration.to_DX.migration_utils import migrate_to_tuple
 from Products.urban.migration.to_DX.migration_utils import migrate_to_shore
+from Products.urban.migration.to_DX.migration_utils import migrate_to_tuple
 from Products.urban.migration.to_DX.migration_utils import migrateCustomAT
+from Products.urban.migration.to_DX.migration_utils import (
+    migrateCustomAT_trough_licences,
+)
 from Products.urban.migration.to_DX.migration_utils import uid_catalog_reindex_objects
-from Products.urban.migration.to_DX.migration_utils import migrateCustomAT_trough_licences
-from Products.ZCatalog.ProgressHandler import ZLogHandler
 from collective.noindexing import patches
 from imio.urban.core.contents.eventconfig import IEventConfig
 from plone import api
 
-import transaction
 import logging
+import transaction
 
 
 logger = logging.getLogger("urban: migrations")
@@ -95,7 +97,7 @@ def migrate_PortionOut_to_DX(context):
         src_type="PortionOut",
         dst_type="Parcel",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     # Ensure that some remaining contents are also migrated
     result = migrateCustomAT(
@@ -103,7 +105,7 @@ def migrate_PortionOut_to_DX(context):
         src_type="PortionOut",
         dst_type="Parcel",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     transaction.commit()
     # restore catalog and linkintegrity
@@ -160,7 +162,7 @@ def migrate_ParcellingTerm_to_DX(context):
         src_type="ParcellingTerm",
         dst_type="Parcelling",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     portal.portal_properties.site_properties.enable_link_integrity_checks = True
 
@@ -257,7 +259,7 @@ def migrate_UrbanEventType_to_DX(context):
         src_type="UrbanEventType",
         dst_type="EventConfig",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     transaction.commit()
     fields_mapping.append(
@@ -272,7 +274,7 @@ def migrate_UrbanEventType_to_DX(context):
         src_type="FollowUpEventType",
         dst_type="FollowUpEventConfig",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     transaction.commit()
     fields_mapping.pop()
@@ -330,7 +332,7 @@ def migrate_UrbanEventType_to_DX(context):
         src_type="OpinionRequestEventType",
         dst_type="OpinionEventConfig",
         transaction_size=TRANSACTION_SIZE,
-        full_transaction=True
+        full_transaction=True,
     )
     transaction.commit()
     # restore linkintegrity

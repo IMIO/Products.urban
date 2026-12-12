@@ -3,10 +3,8 @@
 from DateTime import DateTime
 from Products.urban.profiles.testsWithLicences.licences_data import licences_data
 from Products.urban.scripts.odtsearch import SearchPODTemplates
-from Products.urban.testing import URBAN_TESTS_LICENCES
 from Products.urban.testing import URBAN_TESTS_FUNCTIONAL
-from plone.app.testing import login
-
+from Products.urban.testing import URBAN_TESTS_LICENCES
 from plone import api
 from plone.app.testing import login
 

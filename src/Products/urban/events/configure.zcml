@@ -181,7 +181,7 @@
 
   <subscriber
       for="..interfaces.IUrbanEvent
-         zope.lifecycleevent.interfaces.IObjectCreatedEvent"
+           zope.lifecycleevent.interfaces.IObjectCreatedEvent"
       handler=".urbanEventEvents.setDefaultValuesEvent"
       />
 

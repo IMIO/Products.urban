@@ -5,6 +5,7 @@ from plone.app.textfield.value import RichTextValue
 
 import logging
 
+
 logger = logging.getLogger("External method - fix parceling : ")
 
 SUBDIVIDER_NAME_PLACEHOLDER = "n/a"

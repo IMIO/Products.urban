@@ -207,7 +207,7 @@ class TransitionsPanelView(ActionsPanelView):
 
     def getTransitions(self, caching=True):
         if caching:
-            if getattr(self, '_transitions', None):
+            if getattr(self, "_transitions", None):
                 return self._transitions
         transitions = super(TransitionsPanelView, self).getTransitions(caching=False)
         workflow = self.request.get(
@@ -233,9 +233,8 @@ class TransitionsPanelView(ActionsPanelView):
             if api.content.get_state(self.context) == "frozen_suspension":
                 # add 'resume_thaw' fake transition
                 if (
-                    (may_trigger_group or may_trigger_roles)
-                    and not self._check_if_transiton_present(transitions, "resume_thaw")
-                ):
+                    may_trigger_group or may_trigger_roles
+                ) and not self._check_if_transiton_present(transitions, "resume_thaw"):
                     transitions.append(
                         {
                             "id": "resume_thaw",
@@ -265,10 +264,9 @@ class TransitionsPanelView(ActionsPanelView):
             else:
                 # add 'suspend_freeze' fake transition
                 if (
-                    (may_trigger_group or may_trigger_roles)
-                    and not self._check_if_transiton_present(
-                        transitions, "suspend_freeze"
-                    )
+                    may_trigger_group or may_trigger_roles
+                ) and not self._check_if_transiton_present(
+                    transitions, "suspend_freeze"
                 ):
                     transitions.append(
                         {
@@ -298,7 +296,7 @@ class TransitionsPanelView(ActionsPanelView):
                     )
         if caching:
             # store transitions in case getTransitions is called several times
-            setattr(self, '_transitions', transitions)
+            setattr(self, "_transitions", transitions)
         return transitions
 
     def sortTransitions(self, lst):

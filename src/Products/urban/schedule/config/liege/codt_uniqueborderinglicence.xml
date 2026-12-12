@@ -25,8 +25,7 @@
       <property name="position">top</property>
       <property name="section">default</property>
       <property name="hidden">True</property>
-      <property
-          name="vocabulary">eea.faceted.vocabularies.SortingCatalogIndexes</property>
+      <property name="vocabulary">eea.faceted.vocabularies.SortingCatalogIndexes</property>
       <property name="default" />
     </criterion>
     <criterion name="c4">
@@ -42,7 +41,7 @@
       <property name="operator">or</property>
       <property name="operator_visible">False</property>
       <property name="vocabulary">plone.app.vocabularies.WorkflowStates</property>
-      <property name="catalog"></property>
+      <property name="catalog" />
       <property name="maxitems">0</property>
       <property name="sortreversed">False</property>
       <property name="default">
@@ -71,7 +70,7 @@
       <property name="hidezerocount">False</property>
       <property name="index">is_solvable_task</property>
       <property name="vocabulary">schedule.boolen_vocabulary</property>
-      <property name="catalog"></property>
+      <property name="catalog" />
       <property name="sortreversed">False</property>
       <property name="default" />
     </criterion>
@@ -86,7 +85,7 @@
       <property name="hidezerocount">False</property>
       <property name="index">assigned_user</property>
       <property name="vocabulary">liege.schedule_users</property>
-      <property name="catalog"></property>
+      <property name="catalog" />
       <property name="sortreversed">False</property>
       <property name="default">admin</property>
     </criterion>

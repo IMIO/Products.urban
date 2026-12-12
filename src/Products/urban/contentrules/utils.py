@@ -1,11 +1,11 @@
 # encoding: utf-8
 
-from plone.app.contentrules.rule import Rule
+from plone import api
 from plone.app.contentrules import api as cr_api
+from plone.app.contentrules.rule import Rule
 from plone.contentrules.engine.interfaces import IRuleStorage
 from plone.contentrules.rule.interfaces import IRuleAction
 from plone.contentrules.rule.interfaces import IRuleCondition
-from plone import api
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.globalrequest import getRequest

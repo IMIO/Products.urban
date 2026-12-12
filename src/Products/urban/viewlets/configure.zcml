@@ -66,11 +66,11 @@
       />
 
   <browser:viewlet
-     name="plone.belowcontenttitle.noticeTransmitState"
-     manager="plone.app.layout.viewlets.interfaces.IBelowContentBody"
-     class=".notice.NoticeTransmitState"
-     for="Products.urban.interfaces.IUrbanEvent"
-     permission="zope2.View"
-  />
+      name="plone.belowcontenttitle.noticeTransmitState"
+      for="Products.urban.interfaces.IUrbanEvent"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContentBody"
+      class=".notice.NoticeTransmitState"
+      permission="zope2.View"
+      />
 
 </configure>

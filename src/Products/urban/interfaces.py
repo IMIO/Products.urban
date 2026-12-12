@@ -794,6 +794,7 @@ class IGlobalSuspensionPeriod(Interface):
         title=_(u"Suspension period end date"),
     )
 
+
 class IMigrationIndex(Interface):
 
     indexes = schema.Dict(

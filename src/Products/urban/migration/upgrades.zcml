@@ -876,22 +876,22 @@
       handler=".update_280.add_building_procedure"
       />
 
-     <gs:upgradeStep
-        title="Add road decree procedure"
-        description=""
-        source="2800"
-        destination="2801"
-        handler=".update_280.add_roaddecree"
-        profile="Products.urban:default"
-        />
+  <gs:upgradeStep
+      title="Add road decree procedure"
+      description=""
+      profile="Products.urban:default"
+      source="2800"
+      destination="2801"
+      handler=".update_280.add_roaddecree"
+      />
 
-     <gs:upgradeStep
-        title="Add housing vocabularies"
-        description=""
-        source="2801"
-        destination="2802"
-        handler=".update_280.add_housing_vocabularies"
-        profile="Products.urban:default"
-        />
+  <gs:upgradeStep
+      title="Add housing vocabularies"
+      description=""
+      profile="Products.urban:default"
+      source="2801"
+      destination="2802"
+      handler=".update_280.add_housing_vocabularies"
+      />
 
 </configure>

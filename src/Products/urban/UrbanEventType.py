@@ -298,7 +298,7 @@ class UrbanEventType(OrderedBaseFolder, UrbanConfigurationValue, BrowserDefaultM
     def listActivatedDates(self):
         from Products.urban.content.UrbanEventInquiry import UrbanEventInquiry_schema
         from Products.urban.content.UrbanEventInspectionReport import (
-            schema as report_schema
+            schema as report_schema,
         )
 
         activated_fields = self.getActivatedFields()

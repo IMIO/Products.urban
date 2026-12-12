@@ -101,20 +101,20 @@
       />
 
   <utility
-      component=".vocabularies.ValidNoticeLicenceDocumentsVocabularyFactory"
+      provides="zope.schema.interfaces.IVocabularyFactory"
       name="urban.vocabularies.valid_notice_licence_documents"
-      provides="zope.schema.interfaces.IVocabularyFactory"
+      component=".vocabularies.ValidNoticeLicenceDocumentsVocabularyFactory"
       />
 
   <utility
-      component=".vocabularies.ComplementaryDelayFactory"
+      provides="zope.schema.interfaces.IVocabularyFactory"
       name="urban.vocabularies.complementary_delay"
-      provides="zope.schema.interfaces.IVocabularyFactory"
+      component=".vocabularies.ComplementaryDelayFactory"
       />
 
   <utility
-    component=".vocabularies.RubricsFactory"
-    name="urban.vocabularies.rubrics"
-    provides="zope.schema.interfaces.IVocabularyFactory"
-  />
+      provides="zope.schema.interfaces.IVocabularyFactory"
+      name="urban.vocabularies.rubrics"
+      component=".vocabularies.RubricsFactory"
+      />
 </configure>

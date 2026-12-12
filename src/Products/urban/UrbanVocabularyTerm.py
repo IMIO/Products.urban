@@ -207,10 +207,7 @@ class UrbanVocabulary(object):
         if start_validity is None and end_validity is None:
             return term.get("enabled", True)
         if start_validity and end_validity:
-            return (
-                deposit_date >= start_validity
-                and deposit_date <= end_validity
-            )
+            return deposit_date >= start_validity and deposit_date <= end_validity
         if start_validity:
             return deposit_date >= start_validity
         if end_validity:

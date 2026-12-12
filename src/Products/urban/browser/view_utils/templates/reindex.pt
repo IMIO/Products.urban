@@ -16,7 +16,7 @@
           <div id="task-action">
             <h1 i18n:translate="">Object reindexed</h1>
             <ul tal:repeat="path view/reindexed">
-                <li tal:content="path"></li>
+              <li tal:content="path"></li>
             </ul>
           </div>
         </metal:body>

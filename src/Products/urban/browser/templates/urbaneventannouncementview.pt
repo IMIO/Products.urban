@@ -203,7 +203,8 @@
                 <span>Claimants</span>
               </dt>
               <dd id="fieldset-event_inquiry_claimants">
-                <form method="post"
+                <form class="contact-icon"
+                      method="post"
                       name="quickAdd"
                       tal:define="
                         ctype python: context.portal_types.getTypeInfo('Claimant');
@@ -214,7 +215,6 @@
                         action python: context.absolute_url() + '/createObject';
                       "
                       i18n:domain="urban"
-                      class="contact-icon"
                 >
                   <input name="type_name"
                          type="hidden"

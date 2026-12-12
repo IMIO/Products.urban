@@ -185,26 +185,34 @@
   </index>
   <column value="getComplementary_delay" />
   <!-- ##/code-section FOOT -->
-  <column value="getComplementary_delay"/>
+  <column value="getComplementary_delay" />
 
-  <index name="referenceFT" meta_type="FieldIndex">
-    <indexed_attr value="referenceFT"/>
+  <index meta_type="FieldIndex"
+         name="referenceFT"
+  >
+    <indexed_attr value="referenceFT" />
   </index>
-  <column value="referenceFT"/>
+  <column value="referenceFT" />
 
-  <index name="referenceFT_PM" meta_type="FieldIndex">
-    <indexed_attr value="referenceFT_PM"/>
+  <index meta_type="FieldIndex"
+         name="referenceFT_PM"
+  >
+    <indexed_attr value="referenceFT_PM" />
   </index>
-  <column value="referenceFT_PM"/>
+  <column value="referenceFT_PM" />
 
-  <index name="referenceDGATLP" meta_type="FieldIndex">
-    <indexed_attr value="referenceDGATLP"/>
+  <index meta_type="FieldIndex"
+         name="referenceDGATLP"
+  >
+    <indexed_attr value="referenceDGATLP" />
   </index>
-  <column value="referenceDGATLP"/>
+  <column value="referenceDGATLP" />
 
-  <index name="rubrics" meta_type="KeywordIndex">
-    <indexed_attr value="rubrics"/>
+  <index meta_type="KeywordIndex"
+         name="rubrics"
+  >
+    <indexed_attr value="rubrics" />
   </index>
-  <column value="rubrics"/>
-<!-- ##/code-section FOOT -->
+  <column value="rubrics" />
+  <!-- ##/code-section FOOT -->
 </object>

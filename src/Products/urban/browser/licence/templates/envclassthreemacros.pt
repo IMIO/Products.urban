@@ -2,16 +2,18 @@
                    i18n:domain="urban"
 >
 
-    <tal:vars define="exclude python:['title', 'workLocations', 'businessOldLocation',
+  <tal:vars define="
+              exclude python:['title', 'workLocations', 'businessOldLocation',
                                   'additionalLegalConditions', 'additionalConditions', 'noticeId'];
-                      custom python:['rubrics', 'minimumLegalConditions', 'hasAdditionalConditions'];">
-        <metal:parent_call use-macro="here/@@licencetabs-macros/description_macro">
-            <metal:applicants fill-slot="applicant_slot">
-                <metal:applicants_and_corporations_macro use-macro="here/@@licencemacros/urbanApplicantsAndCorporationsMacro" />
-                <tal:show_disabled_applicants condition= "here/get_applicants_history">
-                    <metal:disabled_applicants_and_corporations_macro use-macro="here/@@licencemacros/urbanApplicantsHistoricAndCorporationsMacro" />
-                </tal:show_disabled_applicants>
-            </metal:applicants>
+              custom python:['rubrics', 'minimumLegalConditions', 'hasAdditionalConditions'];
+            ">
+    <metal:parent_call use-macro="here/@@licencetabs-macros/description_macro">
+      <metal:applicants fill-slot="applicant_slot">
+        <metal:applicants_and_corporations_macro use-macro="here/@@licencemacros/urbanApplicantsAndCorporationsMacro" />
+        <tal:show_disabled_applicants condition="here/get_applicants_history">
+          <metal:disabled_applicants_and_corporations_macro use-macro="here/@@licencemacros/urbanApplicantsHistoricAndCorporationsMacro" />
+        </tal:show_disabled_applicants>
+      </metal:applicants>
 
       <metal:worklocations fill-slot="worklocations">
         <metal:worklocation use-macro="here/@@worklocation-macro/env_worklocations_macro" />

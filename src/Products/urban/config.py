@@ -435,7 +435,7 @@ URBAN_EVENT_TYPES = [
     "UrbanEventNotificationCollege",
     "UrbanEventAcknowledgment",
     "UrbanEventWithEnvironmentValidation",
-    "UrbanEventPreliminaryAdvice"
+    "UrbanEventPreliminaryAdvice",
 ]
 
 DASHBOARD_TEMPLATES = {

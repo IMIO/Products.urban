@@ -13,8 +13,8 @@ from Products.urban.UrbanVocabularyTerm import UrbanVocabulary
 from Products.urban.config import PROJECTNAME
 from Products.urban.config import URBAN_TYPES
 from Products.urban.content.Inquiry import Inquiry
-from Products.urban.content.licence.GenericLicence import GenericLicence
 from Products.urban.content.licence.BaseInspection import BaseInspection
+from Products.urban.content.licence.GenericLicence import GenericLicence
 from Products.urban.utils import setOptionalAttributes
 from Products.urban.utils import setSchemataForInquiry
 from Products.urban.widget.select2widget import MultiSelect2Widget

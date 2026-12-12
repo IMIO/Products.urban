@@ -7,6 +7,7 @@ import logging
 import time
 import transaction
 
+
 logger = logging.getLogger("urban: reindex event dates:")
 
 

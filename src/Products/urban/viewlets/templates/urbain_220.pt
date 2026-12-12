@@ -26,9 +26,9 @@
 
     <ul class="pod-template">
       <li tal:repeat="infos view/get_links_info">
-        <a href="#"
+        <a class="xml-icon"
+           href="#"
            style="cursor: pointer"
-           class="xml-icon"
            tal:attributes="
              onclick string:event.preventDefault();;javascript:generatePodDocument('${infos/template_uid}','${infos/output_format}', this);
            "

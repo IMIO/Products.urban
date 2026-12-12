@@ -305,8 +305,7 @@ def genericlicence_decisiondate(licence):
                 decision_date = linked_pm_items[0]["extra_include_meeting"]["date"]
                 if isinstance(decision_date, unicode):
                     decision_date = datetime.strptime(
-                        decision_date,
-                        "%Y-%m-%dT%H:%M:%S"
+                        decision_date, "%Y-%m-%dT%H:%M:%S"
                     ).date()
                 return decision_date
         return decision_event.getDecisionDate() or decision_event.getEventDate()

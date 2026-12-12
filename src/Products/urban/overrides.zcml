@@ -62,9 +62,9 @@
   </configure>
 
   <adapter
-      for="*"
-      provides="plone.stringinterp.interfaces.IStringSubstitution"
       factory="Products.urban.contentrules.stringinterp.ParentUrlSubstitution"
+      provides="plone.stringinterp.interfaces.IStringSubstitution"
+      for="*"
       name="parent_url"
       />
 

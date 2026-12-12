@@ -161,8 +161,6 @@ from Products.urban.content.licence import Ticket  # noqa
 from Products.urban.content.licence import UniqueLicence  # noqa
 from Products.urban.content.licence import UrbanCertificateBase  # noqa
 from Products.urban.content.licence import UrbanCertificateTwo  # noqa
-from Products.urban.content.licence import ExplosivesPossession  # noqa
-from Products.urban.content.licence import RoadDecree  # noqa
 
 import Products
 

@@ -158,13 +158,13 @@
       name="urban.schedule.condition.acknowledgment_created"
       />
 
-    <adapter
-        for="Products.urban.interfaces.ITicket
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.AcknowledgmentDoneCondition"
-        name="urban.schedule.condition.acknowledgment_done"
-    />
+  <adapter
+      factory=".generic.AcknowledgmentDoneCondition"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.ITicket
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.acknowledgment_done"
+      />
 
   <adapter
       factory=".generic.AcknowledgmentDoneCondition"
@@ -174,13 +174,13 @@
       name="urban.schedule.condition.acknowledgment_done"
       />
 
-    <adapter
-        for="Products.urban.interfaces.IBaseAllBuildLicence
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.AcknowledgmentDoneOrComplementsAskedCondition"
-        name="urban.schedule.condition.acknowledgment_or_incomplete"
-    />
+  <adapter
+      factory=".generic.AcknowledgmentDoneOrComplementsAskedCondition"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.IBaseAllBuildLicence
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.acknowledgment_or_incomplete"
+      />
 
   <adapter
       factory=".generic.RubricsChoiceDone"
@@ -569,13 +569,13 @@
       name="urban.schedule.condition.followup_ticket_is_closed"
       />
 
-    <adapter
-        for="Products.urban.interfaces.IInspection
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.FollowUpWithDelayOverdue"
-        name="urban.schedule.condition.followup_with_delay_overdue"
-    />
+  <adapter
+      factory=".generic.FollowUpWithDelayOverdue"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.IInspection
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.followup_with_delay_overdue"
+      />
 
   <adapter
       factory=".generic.TicketEventClosed"
@@ -585,37 +585,37 @@
       name="urban.schedule.condition.ticket_redacted"
       />
 
-    <!-- Ticket conditions -->
-    <adapter
-        for="Products.urban.interfaces.ITicket
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.AllInspectionFollowupsAreDone"
-        name="urban.schedule.condition.all_followups_done"
-    />
+  <!-- Ticket conditions -->
+  <adapter
+      factory=".generic.AllInspectionFollowupsAreDone"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.ITicket
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.all_followups_done"
+      />
 
-    <adapter
-        for="Products.urban.interfaces.ITicket
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.AllInspectionFollowupsAreWritten"
-        name="urban.schedule.condition.all_followups_written"
-    />
+  <adapter
+      factory=".generic.AllInspectionFollowupsAreWritten"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.ITicket
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.all_followups_written"
+      />
 
-    <adapter
-        for="Products.urban.interfaces.ITicket
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.NoInspectionFollowupsToValidate"
-        name="urban.schedule.condition.followups_validated"
-    />
+  <adapter
+      factory=".generic.NoInspectionFollowupsToValidate"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.ITicket
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.followups_validated"
+      />
 
-    <adapter
-        for="Products.urban.interfaces.ITicket
-             imio.schedule.content.task.IAutomatedTask"
-        provides="imio.schedule.interfaces.IEndCondition"
-        factory=".generic.NoInspectionFollowupsToSend"
-        name="urban.schedule.condition.followups_done"
-    />
+  <adapter
+      factory=".generic.NoInspectionFollowupsToSend"
+      provides="imio.schedule.interfaces.IEndCondition"
+      for="Products.urban.interfaces.ITicket
+           imio.schedule.content.task.IAutomatedTask"
+      name="urban.schedule.condition.followups_done"
+      />
 
 </configure>

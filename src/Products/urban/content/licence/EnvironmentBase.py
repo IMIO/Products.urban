@@ -45,8 +45,8 @@ from datetime import date
 from plone import api
 from zope.interface import implements
 
-
 import logging
+
 
 logger = logging.getLogger("EnvironmentBase.py : ")
 

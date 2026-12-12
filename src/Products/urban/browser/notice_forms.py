@@ -1,21 +1,4 @@
 # -*- coding: utf-8 -*-
-from datetime import datetime
-from z3c.form import button
-from z3c.form import field
-from z3c.form.browser.checkbox import CheckBoxFieldWidget
-from z3c.form.browser.radio import RadioFieldWidget
-from z3c.form.interfaces import ActionExecutionError
-from z3c.form.form import Form
-from zope import schema
-from zope.annotation.interfaces import IAnnotations
-from zope.event import notify
-from zope.i18n import translate
-from zope.interface import Interface
-from zope.interface import Invalid
-from zope.interface import implementer
-from zope.schema.interfaces import IContextSourceBinder
-from zope.schema.vocabulary import SimpleTerm
-from zope.schema.vocabulary import SimpleVocabulary
 from Products.statusmessages.interfaces import IStatusMessage
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeResponseFailedEvent
@@ -24,11 +7,28 @@ from Products.urban.notice.exceptions import NoPreviousEventFoundException
 from Products.urban.notice.exceptions import NoticeResponseException
 from Products.urban.notice.response import clean_accents
 from Products.urban.utils import get_ws_meetingitem_infos
+from datetime import datetime
 from plone import api
 from plone.app.textfield import RichText
 from plone.app.textfield.value import RichTextValue
 from plone.stringinterp.interfaces import IContextWrapper
 from plone.z3cform.layout import wrap_form
+from z3c.form import button
+from z3c.form import field
+from z3c.form.browser.checkbox import CheckBoxFieldWidget
+from z3c.form.browser.radio import RadioFieldWidget
+from z3c.form.form import Form
+from z3c.form.interfaces import ActionExecutionError
+from zope import schema
+from zope.annotation.interfaces import IAnnotations
+from zope.event import notify
+from zope.i18n import translate
+from zope.interface import implementer
+from zope.interface import Interface
+from zope.interface import Invalid
+from zope.schema.interfaces import IContextSourceBinder
+from zope.schema.vocabulary import SimpleTerm
+from zope.schema.vocabulary import SimpleVocabulary
 
 import logging
 
@@ -252,7 +252,9 @@ class NoticeResponseActionForm(Form):
                 self.context.transfer_notice_file(incoming_notice_id, file_path)
             except Exception as e:
                 IStatusMessage(self.request).addStatusMessage(
-                    _(u"Couldn't send one of the files. Please contact an administrator."),
+                    _(
+                        u"Couldn't send one of the files. Please contact an administrator."
+                    ),
                     "error",
                 )
                 logger.exception(u"%s", e)
@@ -289,7 +291,9 @@ class NoticeResponseActionForm(Form):
         response_body_result = response_body.get("result", {}) or {}
         reception_date_str = response_body_result.get("receptionDate")
         if reception_date_str:
-            reception_date = datetime.strptime(reception_date_str[:19], "%Y-%m-%dT%H:%M:%S")
+            reception_date = datetime.strptime(
+                reception_date_str[:19], "%Y-%m-%dT%H:%M:%S"
+            )
         else:
             reception_date = datetime.now()
 
@@ -314,7 +318,7 @@ class ITransferFolderToDPAActionForm(ITransferBaseActionForm):
                 "TRANSFERT_DOSSIER_DRC",
                 "TRANSFERT_DOSSIER_PM",
             ],
-            ["transfer_folder_to_dpa"]
+            ["transfer_folder_to_dpa"],
         ),
     )
 
@@ -345,7 +349,7 @@ class ITransferDatesTicketActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
             ],
-            ["transfer_dates"]
+            ["transfer_dates"],
         ),
     )
 
@@ -376,7 +380,7 @@ class ITransferTicketActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
             ],
-            ["transfer_ticket", "transfer_ticket_final"]
+            ["transfer_ticket", "transfer_ticket_final"],
         ),
     )
 
@@ -433,7 +437,7 @@ class ITransferOpinionActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
             ],
-            ["transfer_opinion", "transfer_ticket_final"]
+            ["transfer_opinion", "transfer_ticket_final"],
         ),
     )
 
@@ -485,7 +489,9 @@ class TransferOpinionActionForm(NoticeResponseActionForm):
         incoming_id = data.get("incoming_notification")
         inquiry_event = self._get_inquiry_event(incoming_id)
         college_opinion = self._get_college_opinion_text(data)
-        result = self.context.transfer_opinion(incoming_id, inquiry_event, college_opinion)
+        result = self.context.transfer_opinion(
+            incoming_id, inquiry_event, college_opinion
+        )
         return result
 
     def updateWidgets(self):
@@ -509,7 +515,7 @@ class ITransferDecisionActionForm(ITransferBaseActionForm):
                 "PM_RS_PAS_ENVOYE",
                 "PM_ENVOI_RS_COMMUNE",
             ],
-            ["transfer_decision"]
+            ["transfer_decision"],
         ),
     )
 
@@ -580,7 +586,7 @@ class ITransferDecisionDisplayActionForm(ITransferBaseActionForm):
                 "PM_RS_DECISION_COMMUNE",
                 "PM_REFUS_TACITE_COMMUNE",
             ],
-            ["transfer_decision_display"]
+            ["transfer_decision_display"],
         ),
     )
 
@@ -605,7 +611,9 @@ class TransferDecisionDisplayActionForm(NoticeResponseActionForm):
             outgoings = notice.get("outgoing", [])
             for outgoing in outgoings:
                 matching_notice_id = outgoing["incoming_notice_id"] == incoming_id
-                matching_action_code = outgoing["outgoing_notice_type"] == "transfer_decision"
+                matching_action_code = (
+                    outgoing["outgoing_notice_type"] == "transfer_decision"
+                )
                 if matching_notice_id and matching_action_code:
                     college_decision = outgoing["field_values"]["college_decision"]
                     return event, college_decision
@@ -658,7 +666,7 @@ class ITransferDatesGesperEPActionForm(ITransferBaseActionForm):
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_INITIAL_2_EME_INSTANCE",
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_MODIFIE_2_EME_INSTANCE",
             ],
-            ["transfer_dates_gesper_ep"]
+            ["transfer_dates_gesper_ep"],
         ),
     )
 
@@ -689,7 +697,7 @@ class ITransferTicketGesperEPActionForm(ITransferBaseActionForm):
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_INITIAL_2_EME_INSTANCE",
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_MODIFIE_2_EME_INSTANCE",
             ],
-            ["transfer_ticket_gesper_ep", "transfer_ticket_final_gesper_ep"]
+            ["transfer_ticket_gesper_ep", "transfer_ticket_final_gesper_ep"],
         ),
     )
 
@@ -745,7 +753,7 @@ class ITransferOpinionGesperEPActionForm(ITransferBaseActionForm):
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_INITIAL_2_EME_INSTANCE",
                 "DEMANDE_ENQUETE_PUBLIQUE_PLAN_MODIFIE_2_EME_INSTANCE",
             ],
-            ["transfer_opinion_gesper_ep", "transfer_ticket_final_gesper_ep"]
+            ["transfer_opinion_gesper_ep", "transfer_ticket_final_gesper_ep"],
         ),
     )
 
@@ -801,7 +809,9 @@ class TransferOpinionGesperEPActionForm(NoticeResponseActionForm):
         incoming_id = data.get("incoming_notification")
         inquiry_event = self._get_inquiry_event(incoming_id)
         college_opinion = self._get_college_opinion_text(data)
-        return self.context.transfer_opinion_gesper_ep(incoming_id, inquiry_event, college_opinion)
+        return self.context.transfer_opinion_gesper_ep(
+            incoming_id, inquiry_event, college_opinion
+        )
 
 
 TransferOpinionGesperEPActionWrapper = wrap_form(TransferOpinionGesperEPActionForm)
@@ -817,7 +827,7 @@ class ITransferDatesGesperAPActionForm(ITransferBaseActionForm):
                 "DEMANDE_ANNONCE_PROJET_PLAN_INITIAL_2_EME_INSTANCE",
                 "DEMANDE_ANNONCE_PROJET_PLAN_MODIFIE_2_EME_INSTANCE",
             ],
-            ["transfer_dates_gesper_ap"]
+            ["transfer_dates_gesper_ap"],
         ),
     )
 
@@ -973,7 +983,9 @@ class TransferOpinionGesperAPActionForm(NoticeResponseActionForm):
         incoming_id = data.get("incoming_notification")
         announcement_event = self._get_announcement_event(incoming_id)
         college_opinion = self._get_college_opinion_text(data)
-        return self.context.transfer_opinion_gesper_ap(incoming_id, announcement_event, college_opinion)
+        return self.context.transfer_opinion_gesper_ap(
+            incoming_id, announcement_event, college_opinion
+        )
 
 
 TransferOpinionGesperAPActionWrapper = wrap_form(TransferOpinionGesperAPActionForm)
@@ -1025,7 +1037,11 @@ class TransferOpinionGesperOpinionRequestActionForm(NoticeResponseActionForm):
     def transfer_response(self, data):
         incoming_id = data.get("incoming_notification")
         college_motivation = self._get_college_opinion_text(data)
-        return self.context.transfer_opinion_gesper_opinion_request(incoming_id, college_motivation)
+        return self.context.transfer_opinion_gesper_opinion_request(
+            incoming_id, college_motivation
+        )
 
 
-TransferOpinionGesperOpinionRequestActionWrapper = wrap_form(TransferOpinionGesperOpinionRequestActionForm)
+TransferOpinionGesperOpinionRequestActionWrapper = wrap_form(
+    TransferOpinionGesperOpinionRequestActionForm
+)

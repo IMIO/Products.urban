@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from Products.CMFCore.utils import getToolByName
+from Products.Five import BrowserView
 from Products.contentmigration.basemigrator.walker import registerWalker
 from Products.contentmigration.walker import CustomQueryWalker
-from Products.Five import BrowserView
 from Products.urban.interfaces import IGenericLicence
 from datetime import date
 from datetime import datetime
@@ -54,9 +54,11 @@ def migrate_to_richtext(src_obj, dst_obj, src_fieldname, dst_fieldname):
         new_value = textfield.RichTextValue(old_value)
     setattr(dst_obj, dst_fieldname, new_value)
 
+
 def migrate_to_shore(src_obj, dst_obj, src_fieldname, dst_fieldname):
     value = src_obj.shore
     setattr(dst_obj, "shore", value)
+
 
 def clean_obsolete_portal_type(portal_type_to_remove=None, report="print"):
 
@@ -144,7 +146,13 @@ def uid_catalog_reindex_objects(objects=[]):
 
 # reimplements migration method to be able to define savepoints threshold (transaction_size)
 def migrateCustomAT(
-    fields_mapping, src_type, dst_type, transaction_size=20, dry_run=False, full_transaction=False, use_savepoint=False
+    fields_mapping,
+    src_type,
+    dst_type,
+    transaction_size=20,
+    dry_run=False,
+    full_transaction=False,
+    use_savepoint=False,
 ):
     """
     Try to get types infos from archetype_tool, then set a migrator an pass it
@@ -251,15 +259,16 @@ class UrbanLicenceWalker(CustomQueryWalker):
                     if state is None:
                         obj._p_deactivate()
 
+
 registerWalker(UrbanLicenceWalker)
 
 
 class GenerateContentTypeList(BrowserView):
     last_modified_key = "Products.urban.interfaces.IMigrationIndex.last_modified"
     src_portal_type = None
-    object_provides = IGenericLicence.__identifier__,
-    sort_on = "modified",
-    sort_order = "descending",
+    object_provides = (IGenericLicence.__identifier__,)
+    sort_on = ("modified",)
+    sort_order = ("descending",)
 
     def condition(self, data):
         return None
@@ -286,7 +295,7 @@ class GenerateContentTypeList(BrowserView):
 
     def get_first_element_modified(self):
         with open(self.file, "r") as f:
-            first_element = f.readline().strip('\n')
+            first_element = f.readline().strip("\n")
         obj = api.content.get(path=first_element)
         if obj is None:
             return
@@ -305,18 +314,16 @@ class GenerateContentTypeList(BrowserView):
         paths = []
         sub_object_count = 0
         temp_last_modifed = None
-        for count, brain in enumerate(catalog(
-            object_provides=self.object_provides,
-            sort_on=self.sort_on,
-            sort_order=self.sort_order,
-        )):
+        for count, brain in enumerate(
+            catalog(
+                object_provides=self.object_provides,
+                sort_on=self.sort_on,
+                sort_order=self.sort_order,
+            )
+        ):
             if update and count == 0:
                 temp_last_modifed = brain.modified
-            if (
-                update
-                and count == 0
-                and self.get_last_modified() is None
-            ):
+            if update and count == 0 and self.get_last_modified() is None:
                 self.set_last_modified()
             if (not update) and count == 0:
                 self.set_last_modified(brain.modified)
@@ -333,12 +340,12 @@ class GenerateContentTypeList(BrowserView):
                     if self.condition(obj) is not None and (not self.condition(obj)):
                         continue
                     if sub_object_count > 0 and sub_object_count % 10 == 0:
-                        logger.info("{} : {}".format(
-                            self.src_portal_type, sub_object_count
-                        ))
-                    paths.append('/'.join(obj.getPhysicalPath()))
+                        logger.info(
+                            "{} : {}".format(self.src_portal_type, sub_object_count)
+                        )
+                    paths.append("/".join(obj.getPhysicalPath()))
                     sub_object_count += 1
-        self.write_element('\n'.join(paths), update)
+        self.write_element("\n".join(paths), update)
 
     def init_registry_last_modified(self):
         registry = getUtility(IRegistry)
@@ -473,11 +480,18 @@ class UrbanLicenceToFileWalker(CustomQueryWalker):
                 if global_count != 0 and global_count % self.transaction_size == 0:
                     self.commit(global_count)
 
+
 registerWalker(UrbanLicenceToFileWalker)
 
 # reimplements migration method to be able to define savepoints threshold (transaction_size)
 def migrateCustomAT_trough_licences(
-    fields_mapping, src_type, dst_type, transaction_size=20, dry_run=False, full_transaction=False, use_savepoint=False
+    fields_mapping,
+    src_type,
+    dst_type,
+    transaction_size=20,
+    dry_run=False,
+    full_transaction=False,
+    use_savepoint=False,
 ):
     """
     Try to get types infos from archetype_tool, then set a migrator an pass it

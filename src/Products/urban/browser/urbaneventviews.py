@@ -89,9 +89,11 @@ claimants_columns = (
 )
 
 EXCEL_HEADER_CLAIMANT_WITHOUT_QUOT = ",".join(claimants_columns)
-EXCEL_HEADER_CLAIMANT = ",".join(['{0}'.format(c) for c in claimants_columns])
-EXCEL_HEADER_CLAIMANT_WITHOUT_QUOT_NUM = ",".join(("Numérotation", ) + claimants_columns)
-EXCEL_HEADER_CLAIMANT_NUM = ",".join(['{0}'.format(c) for c in ("Numérotation", ) + claimants_columns])
+EXCEL_HEADER_CLAIMANT = ",".join(["{0}".format(c) for c in claimants_columns])
+EXCEL_HEADER_CLAIMANT_WITHOUT_QUOT_NUM = ",".join(("Numérotation",) + claimants_columns)
+EXCEL_HEADER_CLAIMANT_NUM = ",".join(
+    ["{0}".format(c) for c in ("Numérotation",) + claimants_columns]
+)
 
 EXCEL_HEADER_RECIPIENT = "Titre (sel.),Nom,Prénom,Rue,N° de police,Code postal (num.),Localité,Pays (sel.),N° registre national,CAPAKEY,Nature parcelle,Rue parcelle,N° de police parcelle"
 CARTO_HEADER = '"CAPAKEY";"nature";"datesituation";"proprio"'
@@ -791,11 +793,15 @@ class UrbanEventInquiryBaseView(UrbanEventView, MapView, LicenceView):
         order_index = {name: i for i, name in enumerate(order_fields)}
         return sorted(
             fields_to_show,
-            key=lambda f: order_index.get(f.getName(), len(order_fields))
+            key=lambda f: order_index.get(f.getName(), len(order_fields)),
         )
 
     def import_claimants_from_csv(self):
-        logger.info("Start importing claimant for {}".format("/".join(self.context.getPhysicalPath())))
+        logger.info(
+            "Start importing claimant for {}".format(
+                "/".join(self.context.getPhysicalPath())
+            )
+        )
         portal_urban = api.portal.get_tool("portal_urban")
         plone_utils = api.portal.get_tool("plone_utils")
         site = api.portal.get()
@@ -879,12 +885,12 @@ class UrbanEventInquiryBaseView(UrbanEventView, MapView, LicenceView):
                     safe_id=True,
                     **claimant_arg
                 )
-            logger.info(
-                "imported claimant {title}".format(
-                    title=claimant_arg["title"]
-                )
+            logger.info("imported claimant {title}".format(title=claimant_arg["title"]))
+        logger.info(
+            "Finish importing claimant for {}".format(
+                "/".join(self.context.getPhysicalPath())
             )
-        logger.info("Finish importing claimant for {}".format("/".join(self.context.getPhysicalPath())))
+        )
 
     def handle_claimant_arg(
         self, row, titles_mapping, country_mapping, site, claim_type_mapping
@@ -1011,9 +1017,13 @@ class UrbanEventInquiryBaseView(UrbanEventView, MapView, LicenceView):
         suspension_periods = portal_urban.get_offday_periods("inquiry_suspension")
 
         if self.with_road_adaptation:
-            return self.check_dates_for_suspension_method_with_road_adaptation(suspension_periods, start_date, end_date, licence)
+            return self.check_dates_for_suspension_method_with_road_adaptation(
+                suspension_periods, start_date, end_date, licence
+            )
         else:
-            return self.check_dates_for_suspension_method_classic(suspension_periods, end_date)
+            return self.check_dates_for_suspension_method_classic(
+                suspension_periods, end_date
+            )
 
     def check_dates_for_suspension_method_classic(self, suspension_periods, end_date):
         for suspension_period in suspension_periods:
@@ -1027,7 +1037,9 @@ class UrbanEventInquiryBaseView(UrbanEventView, MapView, LicenceView):
                 )
         return True, "", ""
 
-    def check_dates_for_suspension_method_with_road_adaptation(self, suspension_periods, start_date, end_date, licence):
+    def check_dates_for_suspension_method_with_road_adaptation(
+        self, suspension_periods, start_date, end_date, licence
+    ):
         suspension_delay = 0
         inquiry_duration = 15
         if hasattr(licence, "getRoadAdaptation"):
@@ -1046,6 +1058,7 @@ class UrbanEventInquiryBaseView(UrbanEventView, MapView, LicenceView):
                 if end_date < theorical_end_date + suspension_delay:
                     return False, suspension_period["from"], suspension_period["to"]
         return True, "", ""
+
 
 class UrbanEventAnnouncementView(UrbanEventInquiryBaseView):
     """
@@ -1418,7 +1431,7 @@ class UrbanEventInquiryView(UrbanEventInquiryBaseView):
 
 class UrbanEventInquiryWithRoadAdaptationView(UrbanEventInquiryView):
     with_road_adaptation = True
-   
+
 
 class CanTransferFolderToDpaView(BrowserView):
     @property
@@ -1503,8 +1516,8 @@ class CanTransferTicketView(BrowserView):
     @property
     def is_transmit_to_spw_event(self):
         return (
-                "Products.urban.interfaces.ITransmitToSPWEvent"
-                in self.context.getUrbaneventtypes().getEventType()
+            "Products.urban.interfaces.ITransmitToSPWEvent"
+            in self.context.getUrbaneventtypes().getEventType()
         )
 
     @property
@@ -1529,11 +1542,11 @@ class CanTransferTicketView(BrowserView):
 
     def __call__(self):
         return (
-                self.is_urban_event_inquiry
-                and self.is_transmit_to_spw_event
-                and self.is_notice_setup
-                and self.has_notice_id
-                and self.no_transmit_yet
+            self.is_urban_event_inquiry
+            and self.is_transmit_to_spw_event
+            and self.is_notice_setup
+            and self.has_notice_id
+            and self.no_transmit_yet
         )
 
 
@@ -1545,15 +1558,15 @@ class CanTransferOpinionView(BrowserView):
     @property
     def is_college_opinion_event(self):
         return (
-                "Products.urban.interfaces.ICollegeOpinionEvent"
-                in self.context.getUrbaneventtypes().getEventType()
+            "Products.urban.interfaces.ICollegeOpinionEvent"
+            in self.context.getUrbaneventtypes().getEventType()
         )
 
     @property
     def is_transmit_to_spw_event(self):
         return (
-                "Products.urban.interfaces.ITransmitToSPWEvent"
-                in self.context.getUrbaneventtypes().getEventType()
+            "Products.urban.interfaces.ITransmitToSPWEvent"
+            in self.context.getUrbaneventtypes().getEventType()
         )
 
     @property
@@ -1577,12 +1590,12 @@ class CanTransferOpinionView(BrowserView):
 
     def __call__(self):
         return (
-                self.is_urban_event
-                and self.is_college_opinion_event
-                and self.is_transmit_to_spw_event
-                and self.is_notice_setup
-                and self.has_notice_id
-                and self.no_transmit_yet
+            self.is_urban_event
+            and self.is_college_opinion_event
+            and self.is_transmit_to_spw_event
+            and self.is_notice_setup
+            and self.has_notice_id
+            and self.no_transmit_yet
         )
 
 
@@ -1602,8 +1615,8 @@ class CanTransferDecisionView(BrowserView):
     @property
     def is_transmit_to_spw_event(self):
         return (
-                "Products.urban.interfaces.ITransmitToSPWEvent"
-                in self.context.getUrbaneventtypes().getEventType()
+            "Products.urban.interfaces.ITransmitToSPWEvent"
+            in self.context.getUrbaneventtypes().getEventType()
         )
 
     @property
@@ -1624,12 +1637,12 @@ class CanTransferDecisionView(BrowserView):
 
     def __call__(self):
         return (
-                self.is_urban_event
-                and self.is_college_decision_event
-                and self.is_transmit_to_spw_event
-                and self.is_notice_setup
-                and self.has_notice_id
-                and self.no_transmit_yet
+            self.is_urban_event
+            and self.is_college_decision_event
+            and self.is_transmit_to_spw_event
+            and self.is_notice_setup
+            and self.has_notice_id
+            and self.no_transmit_yet
         )
 
 
@@ -1691,7 +1704,9 @@ class CanTransferDecisionDisplayView(BrowserView):
                     "Products.urban.interfaces.ITheLicenceEvent" in event_types
                     or "Products.urban.interfaces.ILicenceDeliveryEvent" in event_types
                 )
-                event_has_college_decision_data = getattr(event, "_notice_decision", None)
+                event_has_college_decision_data = getattr(
+                    event, "_notice_decision", None
+                )
                 if is_a_college_decision_event and event_has_college_decision_data:
                     return True
 

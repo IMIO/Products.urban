@@ -6,6 +6,7 @@ from datetime import timedelta
 from plone import api
 from zope.component import queryMultiAdapter
 
+
 try:
     from numpy import busday_offset
     from numpy import busdaycalendar

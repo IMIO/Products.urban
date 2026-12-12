@@ -33,7 +33,6 @@ from Products.urban.config import URBAN_CFG_DIR
 from Products.urban.config import URBAN_TYPES
 from Products.urban.config import URBAN_TYPES_ACRONYM
 from Products.urban.config import URBANMAP_CFG
-from Products.urban.utils import switch_config_folder
 from Products.urban.exportimport import updateAllUrbanTemplates
 from Products.urban.interfaces import IContactFolder
 from Products.urban.interfaces import ILicenceConfig
@@ -50,6 +49,7 @@ from Products.urban.utils import getEnvironmentLicenceFolderIds
 from Products.urban.utils import getLicenceFolderId
 from Products.urban.utils import getUrbanOnlyLicenceFolderIds
 from Products.urban.utils import moveElementAfter
+from Products.urban.utils import switch_config_folder
 from collective.eeafaceted.collectionwidget.utils import _updateDefaultCollectionFor
 from datetime import date
 from eea.facetednavigation.layout.interfaces import IFacetedLayout
@@ -1376,7 +1376,7 @@ def setupSchedule(context):
             _set_faceted_view(
                 getattr(schedule_folder, folder_id),
                 switch_config_folder("{}.xml".format(folder_id), "schedule/config"),
-                [schedule_config]
+                [schedule_config],
             )
 
         checkPoint()
@@ -1410,7 +1410,7 @@ def setupOpinionsSchedule(context):
     set_schedule_view(
         schedule_folder,
         switch_config_folder("opinions_schedule.xml", "schedule/config"),
-        schedule_config
+        schedule_config,
     )
 
 
@@ -1949,7 +1949,9 @@ def activateAnnouncementArticlesText(context):
 
 def check_if_type_already_install(urban_type):
     portal_urban = api.portal.get_tool("portal_urban")
-    return urban_type.lower() in portal_urban and ILicenceConfig.providedBy(portal_urban[urban_type.lower()])
+    return urban_type.lower() in portal_urban and ILicenceConfig.providedBy(
+        portal_urban[urban_type.lower()]
+    )
 
 
 def add_new_urban_licence_type(urban_type):
@@ -2036,6 +2038,7 @@ def add_aplication_folder(urban_type, urban_folder=None):
     urban_folder.moveObjectsToBottom([licence_folder_id])
     return licence_folder
 
+
 def set_licence_folder_security(urban_type, urban_folder=None):
     if urban_folder is None:
         site = api.portal.get()
@@ -2051,9 +2054,7 @@ def set_licence_folder_security(urban_type, urban_folder=None):
     environment_folder_names = getEnvironmentLicenceFolderIds() + uniquelicences_names
     try:
         # we try in case we apply the profile again...
-        urban_folder.manage_addProperty(
-            "urbanConfigId", urban_type, "string"
-        )
+        urban_folder.manage_addProperty("urbanConfigId", urban_type, "string")
     except BadRequest:
         pass
     urban_folder.manage_delLocalRoles(["urban_editors"])
@@ -2197,7 +2198,7 @@ def add_schedule(config_folder, urban_type, schedule_folder=None):
         _set_faceted_view(
             getattr(schedule_folder, folder_id),
             switch_config_folder("{}.xml".format(folder_id), "schedule/config"),
-            [schedule_config_folder]
+            [schedule_config_folder],
         )
 
     from Products.urban.profiles.extra.schedule_config import schedule_config

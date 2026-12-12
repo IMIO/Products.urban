@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 
-from eea.facetednavigation.interfaces import ICriteria
-from imio.helpers.catalog import reindexIndexes
-from Products.urban.interfaces import IBaseBuildLicence
+from Products.CMFPlone.utils import safe_unicode
 from Products.urban.browser.create_list_file import GenerateParcelList
 from Products.urban.config import URBAN_TYPES
+from Products.urban.interfaces import IBaseBuildLicence
 from Products.urban.migration.to_DX.migration_utils import UrbanLicenceToFileWalker
 from Products.urban.utils import set_default_optional_field
 from Products.urban.utils import set_eventconfig_optional_field
+from eea.facetednavigation.interfaces import ICriteria
+from imio.helpers.catalog import reindexIndexes
 from plone import api
+from plone.app.textfield import RichTextValue
 from plone.registry import Record
 from plone.registry.field import Choice
 from plone.registry.field import List
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
-from plone.app.textfield import RichTextValue
-from Products.CMFPlone.utils import safe_unicode
 
 import logging
 import transaction
@@ -37,8 +37,8 @@ def set_additional_reference_as_default(context):
 def install_urban_core(context):
     logger = logging.getLogger("urban: install imio.urban.core")
     logger.info("starting migration steps")
-    portal_setup = api.portal.get_tool('portal_setup')
-    portal_setup.runAllImportStepsFromProfile('profile-imio.urban.core:default')
+    portal_setup = api.portal.get_tool("portal_setup")
+    portal_setup.runAllImportStepsFromProfile("profile-imio.urban.core:default")
     logger.info("migration done!")
 
 
@@ -46,9 +46,9 @@ def add_missing_registry_record(context):
     logger = logging.getLogger("urban: add offdays settings")
     logger.info("starting migration steps")
 
-    from collective.z3cform.datagridfield.registry import DictRow
     from Products.urban.browser.offdays_settings import IOffDay
     from Products.urban.browser.offdays_settings import IOffDayPeriod
+    from collective.z3cform.datagridfield.registry import DictRow
 
     registry = getUtility(IRegistry)
 
@@ -56,9 +56,7 @@ def add_missing_registry_record(context):
     registry_field = List(
         title=u"Week off days",
         description=u"",
-        value_type=Choice(
-            title=u"weekdays", vocabulary=u"urban.vocabularies.weekdays"
-        ),
+        value_type=Choice(title=u"weekdays", vocabulary=u"urban.vocabularies.weekdays"),
     )
     registry_record = Record(registry_field)
     registry_record.value = []
@@ -118,15 +116,13 @@ def change_event_config_folder_allowed_types(context):
 
 def reimport_typeinfo(context):
     logger.info("starting migration steps : Import type profile")
-    setup_tool = api.portal.get_tool('portal_setup')
-    setup_tool.runImportStepFromProfile('profile-Products.urban:urbantypes', 'typeinfo')
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:urbantypes", "typeinfo")
     logger.info("migration done!")
 
 
 def fix_parcelling_changesDescription_field(context):
-    logger = logging.getLogger(
-        "urban: Fix parcelling changesDirection"
-    )
+    logger = logging.getLogger("urban: Fix parcelling changesDirection")
     logger.info("starting upgrade steps")
     brains = api.content.find(portal_type="Parcelling")
     for brain in brains:
@@ -142,9 +138,7 @@ def fix_parcelling_changesDescription_field(context):
 
 
 def set_eventconfig_optional_fields(context):
-    logger = logging.getLogger(
-        "urban: set event config default optional fields"
-    )
+    logger = logging.getLogger("urban: set event config default optional fields")
     logger.info("starting upgrade steps")
     updated_event_configs = set_eventconfig_optional_field(
         "inspection",
@@ -156,9 +150,7 @@ def set_eventconfig_optional_fields(context):
 
 
 def fix_tal_style_background_yellow(context):
-    logger = logging.getLogger(
-        "urban: Fix TAL Style background yellow on events"
-    )
+    logger = logging.getLogger("urban: Fix TAL Style background yellow on events")
     logger.info("starting upgrade steps")
     brains = api.content.find(portal_type=["EventConfig", "OpinionEventConfig"])
     for brain in brains:
@@ -173,9 +165,9 @@ def fix_tal_style_background_yellow(context):
                 update = True
                 line["text"] = line["text"].replace(
                     '<span style="background-color:Yellow">',
-                    '<span class="highlight-yellow">'
+                    '<span class="highlight-yellow">',
                 )
-            new_values += (line, )
+            new_values += (line,)
         if update is True:
             logger.info("{0} Updated".format(conf.absolute_url()))
             conf.textDefaultValues = new_values
@@ -184,16 +176,14 @@ def fix_tal_style_background_yellow(context):
 
 
 def set_select_all_attachments_by_default_to_false(context):
-    logger = logging.getLogger(
-        "urban: Set select_all_attachments_by_default to false"
-    )
+    logger = logging.getLogger("urban: Set select_all_attachments_by_default to false")
     logger.info("starting upgrade steps")
     api.portal.set_registry_record(
         name=(
             "imio.pm.wsclient.browser.settings.IWS4PMClientSettings."
             "select_all_attachments_by_default"
         ),
-        value=False
+        value=False,
     )
     logger.info("migration step done!")
 
@@ -205,15 +195,15 @@ def _settransform(**kwargs):
     # at the same time: other values may be present but are not
     # required.
     transform = api.portal.get_tool("portal_transforms").safe_html
-    for k in ('valid_tags', 'nasty_tags'):
+    for k in ("valid_tags", "nasty_tags"):
         if k not in kwargs:
             kwargs[k] = transform.get_parameter_value(k)
 
     for k in list(kwargs):
         if isinstance(kwargs[k], dict):
             v = kwargs[k]
-            kwargs[k + '_key'] = v.keys()
-            kwargs[k + '_value'] = [str(s) for s in v.values()]
+            kwargs[k + "_key"] = v.keys()
+            kwargs[k + "_value"] = [str(s) for s in v.values()]
             del kwargs[k]
     transform.set_parameters(**kwargs)
     transform._p_changed = True
@@ -221,13 +211,11 @@ def _settransform(**kwargs):
 
 
 def add_tags_to_filter_html(context):
-    logger = logging.getLogger(
-        "urban: Add tags to filter html"
-    )
+    logger = logging.getLogger("urban: Add tags to filter html")
     logger.info("starting upgrade steps")
     tag_to_add = "s"
     transforms = api.portal.get_tool("portal_transforms").safe_html
-    valid_tags = transforms.get_parameter_value('valid_tags')
+    valid_tags = transforms.get_parameter_value("valid_tags")
     if tag_to_add in valid_tags:
         return
     valid_tags["s"] = 1
@@ -240,6 +228,7 @@ def migrate_move_basebuildlicence_architects_and_geometricians_to_representative
 ):
     """ """
     from Products.urban.Extensions.migrate_archi_and_geom_field import migrate_fields
+
     logger = logging.getLogger(
         "urban: migrate migrate_move_basebuildlicence_architects_and_geometricians_to_representative_contacts"
     )
@@ -258,37 +247,28 @@ def migrate_move_basebuildlicence_architects_and_geometricians_to_representative
         if change:
             change_count += 1
         if change_count > 0 and change_count % 10 == 0:
-            logger.info("Licence {}/{} commited".format(
-                count+1,
-                total
-            ))
+            logger.info("Licence {}/{} commited".format(count + 1, total))
             transaction.commit()
 
     logger.info("migration step done!")
 
 
 def update_event_workflow(context):
-    logger = logging.getLogger('urban: Update event workflow')
+    logger = logging.getLogger("urban: Update event workflow")
     logger.info("starting migration steps")
-    setup_tool = api.portal.get_tool('portal_setup')
-    setup_tool.runImportStepFromProfile('profile-Products.urban:preinstall', 'workflow')
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:preinstall", "workflow")
     logger.info("migration step done!")
 
 
-class ParcelMigrator():
+class ParcelMigrator:
     src_portal_type = "Parcel"
     dst_portal_type = None
     src_meta_type = None
     dst_meta_type = None
     dry_run_mode = None
 
-    def __init__(
-        self,
-        obj,
-        src_portal_type,
-        dst_portal_type,
-        **kwargs
-    ):
+    def __init__(self, obj, src_portal_type, dst_portal_type, **kwargs):
         self.obj = obj
 
     def migrate(self):

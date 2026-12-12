@@ -5,42 +5,42 @@
     >
 
   <gs:upgradeSteps
+      profile="Products.urban:default"
       source="1206"
       destination="1207"
-      profile="Products.urban:default"
       >
-        <gs:upgradeStep
-          title="Install imio.urban.core"
-          handler=".update_300.install_urban_core"
-          />
-        <gs:upgradeStep
-          title="Migration to DX - PortionOut"
-          handler=".migrate_to_DX.migrate_PortionOut_to_DX"
-          />
-        <gs:upgradeStep
-          title="Migration to DX - ParcellingTerm"
-          handler=".migrate_to_DX.migrate_ParcellingTerm_to_DX"
-          />
-        <gs:upgradeStep
-          title="Migrate parcellings folder allowed type"
-          handler=".migrate_to_250.migrate_parcellings_folder_allowed_type"
-          />
-        <gs:upgradeStep
-          title="Migration to DX - UrbanEventType"
-          handler=".migrate_to_DX.migrate_UrbanEventType_to_DX"
-          />
-        <gs:upgradeStep
-          title="Fix voirie group"
-          handler=".migrate_to_DX.fix_voirie_opinion_group"
-          />
-        <gs:upgradeStep
-          title="Update Catalog"
-          handler=".migrate_to_DX.update_catalog"
-          />
-        <gs:upgradeStep
-          title="Migration urbaneventtypes folder"
-          handler=".migrate_to_250.migrate_urbaneventtypes_folder"
-          />
+    <gs:upgradeStep
+        title="Install imio.urban.core"
+        handler=".update_300.install_urban_core"
+        />
+    <gs:upgradeStep
+        title="Migration to DX - PortionOut"
+        handler=".migrate_to_DX.migrate_PortionOut_to_DX"
+        />
+    <gs:upgradeStep
+        title="Migration to DX - ParcellingTerm"
+        handler=".migrate_to_DX.migrate_ParcellingTerm_to_DX"
+        />
+    <gs:upgradeStep
+        title="Migrate parcellings folder allowed type"
+        handler=".migrate_to_250.migrate_parcellings_folder_allowed_type"
+        />
+    <gs:upgradeStep
+        title="Migration to DX - UrbanEventType"
+        handler=".migrate_to_DX.migrate_UrbanEventType_to_DX"
+        />
+    <gs:upgradeStep
+        title="Fix voirie group"
+        handler=".migrate_to_DX.fix_voirie_opinion_group"
+        />
+    <gs:upgradeStep
+        title="Update Catalog"
+        handler=".migrate_to_DX.update_catalog"
+        />
+    <gs:upgradeStep
+        title="Migration urbaneventtypes folder"
+        handler=".migrate_to_250.migrate_urbaneventtypes_folder"
+        />
   </gs:upgradeSteps>
 
   <gs:upgradeStep
@@ -153,19 +153,19 @@
 
   <gs:upgradeStep
       title="Update event workflow"
+      profile="Products.urban:default"
       source="3002"
       destination="3003"
       handler=".update_300.update_event_workflow"
-      profile="Products.urban:default"
       />
 
   <gs:upgradeStep
-    title="Add rubrics index and filters"
-    description=""
-    source="3003"
-    destination="3004"
-    handler=".update_300.add_rubrics_index_and_filters"
-    profile="Products.urban:default"
-    />
+      title="Add rubrics index and filters"
+      description=""
+      profile="Products.urban:default"
+      source="3003"
+      destination="3004"
+      handler=".update_300.add_rubrics_index_and_filters"
+      />
 
 </configure>

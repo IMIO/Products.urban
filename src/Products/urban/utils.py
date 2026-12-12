@@ -15,11 +15,11 @@ from zope.annotation import IAnnotations
 from zope.component import getMultiAdapter
 
 import hashlib
+import os
 import pkg_resources
 import random
 import string
 import time
-import os
 
 
 WIDGET_DATE_END_YEAR = datetime.now().year + 25
@@ -422,12 +422,7 @@ def switch_config_folder(config_file, base_folder="dashboard/config"):
     current_path = os.path.dirname(os.path.abspath(__file__))
     config = os.environ.get("URBAN_DASHBOARD_CONFIGS", "classic")
     return os.path.normpath(
-        os.path.join(
-            current_path,
-            base_folder,
-            config,
-            str(config_file)
-        )
+        os.path.join(current_path, base_folder, config, str(config_file))
     )
 
 
@@ -446,7 +441,7 @@ def set_eventconfig_optional_field(config_folder, event_portal_type, fieldnames)
         added_values = ()
         for fieldname in fieldnames:
             if fieldname not in event_config.activatedFields:
-                added_values += (fieldname, )
+                added_values += (fieldname,)
         if added_values:
             event_config.activatedFields += added_values
             updated.append(event_config.absolute_url())
