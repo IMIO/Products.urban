@@ -36,8 +36,8 @@
     >
       <property name="title">Documentation</property>
       <property name="description" />
-      <property name="url_expr">string:https://docs.imio.be/imio-doc/ia.urban/</property>
-      <property name="link_target">https://docs.imio.be/imio-doc/ia.urban/</property>
+      <property name="url_expr">string:https://docs.imio.be/iaurban/</property>
+      <property name="link_target">https://docs.imio.be/iaurban/</property>
       <property name="icon_expr" />
       <property name="available_expr" />
       <property name="permissions">
@@ -206,181 +206,229 @@
       <property name="description"
                 i18n:translate=""
       />
-      <property name="url_expr">string:$object_url/@@transfer_folder_to_dpa</property>
-      <property name="icon_expr">string:$portal_url/copytoclaymants.png</property>
+      <property name="url_expr">string:$object_url/@@transfer_folder_to_dpa_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
       <property name="available_expr">context/@@can_transfer_folder_to_dpa</property>
       <property name="permissions">
         <element value="View" />
       </property>
       <property name="visible">True</property>
     </object>
+    <object meta_type="CMF Action"
+            name="transfer_dates"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer dates to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_dates_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_dates</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_ticket"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer ticket to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_ticket_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_ticket</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_opinion"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer opinion to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_opinion_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_opinion</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_decision"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer decision to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_decision_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_decision</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_decision_display"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer decision display to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_decision_display_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_decision_display</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_dates_gesper_ep"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer dates to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_dates_gesper_ep_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_dates_gesper_ep</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_ticket_gesper_ep"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer ticket to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_ticket_gesper_ep_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_ticket_gesper_ep</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_opinion_gesper_ep"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer opinion to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_ep_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_opinion_gesper_ep</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_dates_gesper_ap"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer dates to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_dates_gesper_ap_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_dates_gesper_ap</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_ticket_gesper_ap"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer ticket to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_ticket_gesper_ap_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_ticket_gesper_ap</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_opinion_gesper_ap"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer opinion to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_ap_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_opinion_gesper_ap</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+    <object meta_type="CMF Action"
+            name="transfer_opinion_gesper_opinion_request"
+            i18n:domain="urban"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Transfer opinion to the SPW</property>
+      <property name="description"
+                i18n:translate=""
+      />
+      <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_opinion_request_form</property>
+      <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
+      <property name="available_expr">context/@@can_transfer_opinion_gesper_opinion_request</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
   </object>
-  <object name="object_buttons" meta_type="CMF Action Category">
-  <property name="title"></property>
-  <object name="copy_to_claimant" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Copy to claimant</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/copy_recipient_to_claimant</property>
-   <property name="icon_expr">string:$portal_url/copytoclaymants.png</property>
-   <property name="available_expr">python: context.portal_type == 'RecipientCadastre'</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="send_mail_action" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Send mail</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@send-email-to-inquiry-dept</property>
-   <property name="icon_expr">string:$portal_url/getemails.png</property>
-   <property name="available_expr">python: context.portal_urban.check_if_mail_content_rule_applied(context)</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_folder_to_dpa" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer folder to DPA</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_folder_to_dpa_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_folder_to_dpa</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_dates" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer dates to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_dates_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_dates</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_ticket" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer ticket to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_ticket_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_ticket</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_opinion" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer opinion to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_opinion_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_opinion</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_decision" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer decision to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_decision_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_decision</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_decision_display" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer decision display to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_decision_display_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_decision_display</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_dates_gesper_ep" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer dates to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_dates_gesper_ep_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_dates_gesper_ep</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_ticket_gesper_ep" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer ticket to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_ticket_gesper_ep_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_ticket_gesper_ep</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_opinion_gesper_ep" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer opinion to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_ep_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_opinion_gesper_ep</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_dates_gesper_ap" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer dates to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_dates_gesper_ap_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_dates_gesper_ap</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_ticket_gesper_ap" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer ticket to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_ticket_gesper_ap_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_ticket_gesper_ap</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_opinion_gesper_ap" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer opinion to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_ap_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_opinion_gesper_ap</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
-  <object name="transfer_opinion_gesper_opinion_request" meta_type="CMF Action" i18n:domain="urban">
-   <property name="title" i18n:translate="">Transfer opinion to the SPW</property>
-   <property name="description" i18n:translate=""></property>
-   <property name="url_expr">string:$object_url/@@transfer_opinion_gesper_opinion_request_form</property>
-   <property name="icon_expr">string:$portal_url/++resource++Products.urban/coq_wallon.png</property>
-   <property name="available_expr">context/@@can_transfer_opinion_gesper_opinion_request</property>
-   <property name="permissions">
-    <element value="View"/>
-   </property>
-   <property name="visible">True</property>
-  </object>
- </object>
 </object>

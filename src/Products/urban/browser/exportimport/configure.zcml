@@ -39,9 +39,9 @@
       />
 
   <browser:page
+      class=".import_ordering.UrbanConfigImportOrdering"
       name="import_urban_config_ordering"
       for="zope.interface.Interface"
-      class="collective.exportimport.import_other.ImportOrdering"
       template="templates/import_ordering.pt"
       permission="cmf.ManagePortal"
       layer="Products.urban.interfaces.IProductUrbanLayer"

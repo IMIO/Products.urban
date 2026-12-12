@@ -48,6 +48,13 @@
       />
 
   <adapter
+      factory=".housing_workflow.StateRolesMapping"
+      provides="borg.localrole.interfaces.ILocalRoleProvider"
+      for="Products.urban.interfaces.IHousing"
+      name="housing_local_roles"
+      />
+
+  <adapter
       factory=".urbanevent_workflow.StateRolesMapping"
       provides="borg.localrole.interfaces.ILocalRoleProvider"
       for="Products.urban.interfaces.IUrbanEvent"
