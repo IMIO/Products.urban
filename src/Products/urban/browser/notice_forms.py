@@ -1,21 +1,4 @@
 # -*- coding: utf-8 -*-
-from datetime import datetime
-from z3c.form import button
-from z3c.form import field
-from z3c.form.browser.checkbox import CheckBoxFieldWidget
-from z3c.form.browser.radio import RadioFieldWidget
-from z3c.form.interfaces import ActionExecutionError
-from z3c.form.form import Form
-from zope import schema
-from zope.annotation.interfaces import IAnnotations
-from zope.event import notify
-from zope.i18n import translate
-from zope.interface import Interface
-from zope.interface import Invalid
-from zope.interface import implementer
-from zope.schema.interfaces import IContextSourceBinder
-from zope.schema.vocabulary import SimpleTerm
-from zope.schema.vocabulary import SimpleVocabulary
 from Products.statusmessages.interfaces import IStatusMessage
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeResponseFailedEvent
@@ -24,11 +7,28 @@ from Products.urban.notice.exceptions import NoPreviousEventFoundException
 from Products.urban.notice.exceptions import NoticeResponseException
 from Products.urban.notice.response import clean_accents
 from Products.urban.utils import get_ws_meetingitem_infos
+from datetime import datetime
 from plone import api
 from plone.app.textfield import RichText
 from plone.app.textfield.value import RichTextValue
 from plone.stringinterp.interfaces import IContextWrapper
 from plone.z3cform.layout import wrap_form
+from z3c.form import button
+from z3c.form import field
+from z3c.form.browser.checkbox import CheckBoxFieldWidget
+from z3c.form.browser.radio import RadioFieldWidget
+from z3c.form.form import Form
+from z3c.form.interfaces import ActionExecutionError
+from zope import schema
+from zope.annotation.interfaces import IAnnotations
+from zope.event import notify
+from zope.i18n import translate
+from zope.interface import implementer
+from zope.interface import Interface
+from zope.interface import Invalid
+from zope.schema.interfaces import IContextSourceBinder
+from zope.schema.vocabulary import SimpleTerm
+from zope.schema.vocabulary import SimpleVocabulary
 
 import logging
 

@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import logging
-import os
-import requests
-
 from Products.urban import UrbanMessage as _
 from Products.urban.interfaces import IGenericLicence
 from Products.urban.interfaces import IUrbanEvent
@@ -23,6 +19,10 @@ from zope.annotation.interfaces import IAnnotations
 from zope.component import adapter
 from zope.interface import implementer
 from zope.interface import Interface
+
+import logging
+import os
+import requests
 
 
 logger = logging.getLogger("urban: Notice Service")

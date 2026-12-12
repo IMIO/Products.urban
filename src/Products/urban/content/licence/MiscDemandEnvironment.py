@@ -46,8 +46,7 @@ optional_fields = [
 ##/code-section after-local-schema
 
 MiscDemandEnvironment_schema = (
-    BaseFolderSchema.copy()
-    + getattr(MiscDemand, "schema", Schema(())).copy()
+    BaseFolderSchema.copy() + getattr(MiscDemand, "schema", Schema(())).copy()
 )
 
 setOptionalAttributes(MiscDemandEnvironment_schema, optional_fields)

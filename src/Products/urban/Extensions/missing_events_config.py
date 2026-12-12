@@ -6,6 +6,7 @@ from plone import api
 
 import logging
 
+
 logger = logging.getLogger("fix_missing_event_types")
 
 

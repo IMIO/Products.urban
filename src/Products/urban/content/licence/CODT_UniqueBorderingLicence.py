@@ -11,9 +11,9 @@ from Products.urban import UrbanMessage as _
 from Products.urban.config import *
 from Products.urban.content.licence.CODT_UniqueLicence import CODT_UniqueLicence
 from Products.urban.utils import setOptionalAttributes
+from zope.i18n import translate
 from zope.interface import implements
 
-from zope.i18n import translate
 
 optional_fields = []
 

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-import traceback
-
 from Products.urban import UrbanMessage as _
 from zope.globalrequest import getRequest
 from zope.i18n import translate
+
+import traceback
 
 
 def shorten_message(message, max_length=5000, cut_in_middle=True):

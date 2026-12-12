@@ -14,10 +14,6 @@ __author__ = """Gauthier BASTIEN <gbastien@commune.sambreville.be>, Stephan GEUL
 __docformat__ = "plaintext"
 
 
-import datetime
-from collections import OrderedDict
-from time import time
-
 from AccessControl import ClassSecurityInfo
 from Acquisition import aq_parent
 
@@ -43,25 +39,28 @@ from Products.urban.notice import (
 )
 from Products.urban.notice import NoticeOutgoingGesperPublicSurveyOpinionNotification
 from Products.urban.notice import NoticeOutgoingPublicSurveyOpinionNotification
-from Products.urban.notice import NoticeOutgoingSummaryReportDecisionNotification
 from Products.urban.notice import NoticeOutgoingSummaryReportDatesNotification
+from Products.urban.notice import NoticeOutgoingSummaryReportDecisionNotification
 from Products.urban.services.notice import WebserviceNotice
 from Products.urban.utils import is_attachment
 from Products.urban.utils import setOptionalAttributes
 from Products.urban.utils import WIDGET_DATE_END_YEAR
 from Products.urban.widget.select2widget import MultiSelect2Widget
+from collections import OrderedDict
 from collective.plonefinder.browser.interfaces import IFinderUploadCapable
 from collective.quickupload.interfaces import IQuickUploadCapable
 from plone import api
 from plone.contentrules.engine.interfaces import IRuleAssignmentManager
 from plone.contentrules.engine.interfaces import IRuleStorage
 from plone.contentrules.rule.interfaces import IExecutable
+from time import time
 from zope.annotation.interfaces import IAnnotations
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.i18n import translate
 from zope.interface import implements
 
+import datetime
 import interfaces
 
 

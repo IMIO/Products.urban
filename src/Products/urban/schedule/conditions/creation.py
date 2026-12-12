@@ -7,6 +7,7 @@ from datetime import datetime
 from imio.schedule.content.condition import CreationCondition
 from plone import api
 
+
 try:
     from numpy import busday_offset
 except ImportError:

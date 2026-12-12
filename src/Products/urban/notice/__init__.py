@@ -5,8 +5,6 @@ from Products.urban.notice.document import NoticeDocument
 from Products.urban.notice.notification import NoticeNotification
 from Products.urban.notice.parcel import NoticeParcel
 from Products.urban.notice.party import NoticeParty
-from Products.urban.notice.response import NoticeOutgoingNotification
-from Products.urban.notice.sender import NoticeSender
 from Products.urban.notice.response import NoticeOutgoingDecisionNotification
 from Products.urban.notice.response import NoticeOutgoingFileNotification
 from Products.urban.notice.response import (
@@ -36,16 +34,18 @@ from Products.urban.notice.response import (
 from Products.urban.notice.response import (
     NoticeOutgoingGesperPublicSurveyPVNotification,
 )
+from Products.urban.notice.response import NoticeOutgoingNotification
 from Products.urban.notice.response import NoticeOutgoingPublicSurveyDatesNotification
 from Products.urban.notice.response import (
     NoticeOutgoingPublicSurveyFinalWithoutOpinionNotification,
 )
-from Products.urban.notice.response import NoticeOutgoingPublicSurveyPVNotification
 from Products.urban.notice.response import NoticeOutgoingPublicSurveyOpinionNotification
+from Products.urban.notice.response import NoticeOutgoingPublicSurveyPVNotification
 from Products.urban.notice.response import NoticeOutgoingSummaryReportDatesNotification
 from Products.urban.notice.response import (
     NoticeOutgoingSummaryReportDecisionNotification,
 )
+from Products.urban.notice.sender import NoticeSender
 
 
 __all__ = (

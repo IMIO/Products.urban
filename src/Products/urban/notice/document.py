@@ -2,8 +2,8 @@
 
 from Products.urban.notice.base import NoticeElement
 from base64 import b64decode
-from plone.namedfile.file import NamedBlobFile
 from plone.i18n.normalizer import filenamenormalizer
+from plone.namedfile.file import NamedBlobFile
 
 
 class NoticeDocument(NoticeElement):

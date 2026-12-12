@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
-import base64
-
 from Acquisition import aq_parent
 from Products.urban.interfaces import IInquiryEvent
 from Products.urban.interfaces import ITheLicenceEvent
 from Products.urban.notice.base import NoticeElement
 from plone import api
+
+import base64
 
 
 def clean_accents(raw_string):
