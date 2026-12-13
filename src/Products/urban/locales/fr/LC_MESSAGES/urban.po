@@ -17,11 +17,11 @@ msgstr ""
 "X-is-fallback-for: fr-fr fr-be fr-ca\n"
 "X-Generator: Poedit 3.8\n"
 
-#: ../send_mail_action/forms.py:53
+#: ../send_mail_action/forms.py:58
 msgid " and ${last_rule}"
 msgstr " et ${last_rule}"
 
-#: ../content/licence/GenericLicence.py:2080
+#: ../content/licence/GenericLicence.py:2085
 msgid "${nbr} days"
 msgstr "${nbr} jours"
 
@@ -30,64 +30,76 @@ msgid "${tname} has been created."
 msgstr "${tname} a été créé(e)."
 
 #. Default: "urban"
-#: ../setuphandlers.py:378
+#: ../setuphandlers.py:379
 msgid "%s_folder_title"
 msgstr "%s_folder_title"
 
-#: ../setuphandlers.py:314
+#: ../setuphandlers.py:315
 msgid "%s_urbanconfig_title"
 msgstr "%s_urbanconfig_title"
 
-#: ../content/licence/RoadDecree.py:287
+#: ../content/licence/RoadDecree.py:292
 msgid "105 days"
 msgstr "105 jours"
 
-#: ../content/licence/RoadDecree.py:288
+#: ../content/licence/RoadDecree.py:293
 msgid "150 days"
 msgstr "150 jours"
 
-#: ../content/licence/ExplosivesPossession.py:139
+#: ../content/licence/ExplosivesPossession.py:140
 msgid "1st class"
 msgstr "1ère classe : Collège provincial"
 
-#: ../content/licence/RoadDecree.py:289
+#: ../content/licence/RoadDecree.py:294
 msgid "210 days"
 msgstr "210 jours"
 
-#: ../content/licence/ExplosivesPossession.py:140
+#: ../content/licence/ExplosivesPossession.py:141
 msgid "2nd class"
 msgstr "2ème classe : Collège communal"
 
-#: ../content/licence/RoadDecree.py:286
+#: ../content/licence/RoadDecree.py:291
 msgid "75 days"
 msgstr "75 jours"
 
-#: ../browser/cron/notice.py:41
+#: ../browser/cron/notice.py:696
 msgid "<p>${msg} for informations: ${data}</p>"
 msgstr ""
 
 msgid "A opinion to ask condition makes the rule apply only when one of the Opinion to ask slelected correspond to the one of the context"
 msgstr "Une condition d'opinion à demander rend la règle applicable uniquement lorsqu'une des opinions à demander sélectionnées correspond à celle du contexte."
 
+#: ../contentrules/configure.zcml:21
 msgid "A NOTICe notification import failed"
 msgstr "Une notification NOTICe n'a pas pu être importée"
 
+#: ../contentrules/configure.zcml:15
 msgid "A NOTICe notification import succeeded"
 msgstr "Une notification NOTICe a été importée avec succès"
 
+#: ../contentrules/configure.zcml:27
 msgid "A NOTICe notification response failed"
 msgstr "Un formulaire NOTICe n'a pas pu être envoyé"
 
-#: ../browser/urbaneventviews.py:434
+#: ../browser/urbaneventviews.py:485
 msgid "A specially formatted CSV file must be used for import. The CSV file can be created from the ODT template file (can be downloaded <a href='/++resource++Products.urban/destinaires_reimport.ods'>here</a>) by 'save as' in CSV format"
 msgstr "Un fichier CSV spécialement formaté doit être utilisé pour l'importation. Le fichier CSV peut être créé à partir du fichier modèle ODT (téléchargeable <a href='/++resource++Products.urban/destinaires_reimport.ods'>ici</a>) en l'enregistrant sous le format CSV"
 
-#: ../browser/urbaneventviews.py:323
+#: ../browser/urbaneventviews.py:354
 msgid "A specially formatted CSV file must be used for import. The CSV file can be created from the ODT template file (can be downloaded <a href='/++resource++Products.urban/reclamant_reimport.ods'>here</a>) by 'save as' in CSV format"
 msgstr "Un fichier CSV spécialement formaté doit être utilisé pour l'importation. Le fichier CSV peut être créé à partir du fichier modèle ODT (téléchargeable <a href='/++resource++Products.urban/reclamant_reimport.ods'>ici</a>) en l'enregistrant sous le format CSV"
 
 msgid "ABANDON_COMMUNE"
 msgstr "Notification à la commune de l'abandon de la procédure"
+
+msgid "ABANDON_COMMUNE_MANUELLE"
+msgstr "Notification à la commune de l'abandon de la procédure"
+
+msgid "ACTE_CESSION_COMMUNE"
+msgstr "Notification à la commune de l'acte de cession"
+
+msgid "ACTE_CONSTITUTION_SURETE_COMMUNE"
+msgstr ""
 
 msgid "ARRET_PLAN_MODIF_COMMUNE"
 msgstr "Notification à la commune de l'arrêt de la procédure au profit de plans modificatifs"
@@ -113,9 +125,9 @@ msgstr "Article 65 - Notification à la commune de la décision de révision des
 msgid "ART65_REFUS_TACITE_COURRIER_COMMUNE"
 msgstr "Article 65 - Notification à la commune du refus tacite de la demande de révision des CP"
 
-#: ../browser/licence/templates/licenceview.pt:31
-#: ../browser/templates/urbaneventannouncementview.pt:35
-#: ../browser/templates/urbaneventinquiryview.pt:34
+#: ../browser/licence/templates/licenceview.pt:46
+#: ../browser/templates/urbaneventannouncementview.pt:54
+#: ../browser/templates/urbaneventinquiryview.pt:66
 msgid "Actions:"
 msgstr "Actions:"
 
@@ -135,15 +147,15 @@ msgstr "Ajouter une condition de type d'événement"
 msgid "Add Opinion to ask Condition"
 msgstr "Ajouter une condition de demande d'avis"
 
-#: ../browser/portlets.py:137
+#: ../browser/portlets.py:142
 msgid "Add Urban config Portlet"
 msgstr "Ajouter un portlet de configuration iA.Urban"
 
-#: ../browser/portlets.py:206
+#: ../browser/portlets.py:211
 msgid "Add Urban scheduled licences Portlet"
 msgstr "Ajouter un portlet de permis programés iA.Urban"
 
-#: ../browser/portlets.py:74
+#: ../browser/portlets.py:79
 msgid "Add Urban tools Portlet"
 msgstr "Ajouter un portlet d'outils iA.Urban"
 
@@ -160,7 +172,7 @@ msgstr "Ajouter tous les avis"
 msgid "Add an event"
 msgstr "Ajouter un événement"
 
-#: ../contentrules/licence_type.py:86
+#: ../contentrules/licence_type.py:92
 msgid "Add event's parent licence types condition"
 msgstr "Ajouter la condition des types de permis parentes de l'événement"
 
@@ -173,7 +185,7 @@ msgstr "Ajouter cette parcelle"
 
 #. Default: "urban"
 #: ../Extensions/add_deleted_items.py:127
-#: ../setuphandlers.py:1234
+#: ../setuphandlers.py:1235
 msgid "All"
 msgstr "Tous"
 
@@ -185,7 +197,7 @@ msgstr "Type de contenus autorisés"
 msgid "An Event type condition makes the rule apply only if Event type correspond to the one from the context."
 msgstr "Une condition de type d'événement fait que la règle s'applique uniquement si le type d'événement correspond à celui du contexte."
 
-#: ../contentrules/licence_type.py:87
+#: ../contentrules/licence_type.py:93
 msgid "An event's parent licence type condition causes the rule to apply only when one of the selected event's parent licence types matches that of the parent event."
 msgstr "La condition de type de permis parent d'un événement entraîne l'application de la règle uniquement lorsque l'un des types de permis parent de l'événement sélectionné correspond à celui de l'événement parent."
 
@@ -193,28 +205,23 @@ msgstr "La condition de type de permis parent d'un événement entraîne l'appli
 msgid "An opinion to ask condition makes the rule apply only when one of the Opinion to ask selected correspond to the one of the context."
 msgstr "Une condition de demande d'avis fait que la règle s'applique uniquement lorsque l'une des demande d'avis sélectionnés correspond à celle du contexte."
 
-#: ../services/notice.py:134
-msgid "An unexcepted error occured"
-msgstr "Une erreur s'est produite."
-
-#: ../services/notice.py:174
-msgid "An unexcepted error occured, please try again"
-msgstr "Une erreur s'est produite, veuillez réessayer."
-
-#: ../contentrules/configure.zcml:112
+#: ../contentrules/configure.zcml:146
 msgid "Apply only when one of the Opinion to ask selected corresponds to the one of the context"
 msgstr "Appliquer uniquement lorsque l'une des demande d'avis sélectionnée correspond à celle du contexte"
 
-#: ../contentrules/configure.zcml:130
+#: ../contentrules/configure.zcml:176
 msgid "Apply only when one of the licence type selected correspond to the one of the event parent"
 msgstr "S'applique uniquement lorsque l'un des types de permis sélectionnés correspond à celui du parent de l'événement"
 
-#: ../contentrules/configure.zcml:69
+#: ../contentrules/configure.zcml:115
 msgid "Apply only when the Event Type corresponds to the one of the context"
 msgstr "Appliquer uniquement lorsque le type d'événement correspond à celui du contexte"
 
 msgid "Article127"
 msgstr "Article 127"
+
+msgid "Article65"
+msgstr ""
 
 #: ../browser/licence/templates/licencetabsmacros.pt:759
 #: ../browser/licence/templates/licenceview.pt:82
@@ -269,30 +276,26 @@ msgstr "Conditions sectorielles Eau"
 
 msgid "CS_folder_title"
 msgstr "Conditions sectorielles"
- 
+
+#: ../browser/cron/notice.py:536
 msgid "CaPaKey"
 msgstr "CaPaKey"
 
-#: ../browser/cron/notice.py:266
+#: ../browser/cron/notice.py:554
 msgid "Can not find a parcel"
 msgstr "Parcelle introuvable"
 
-#: ../browser/cron/notice.py:280
+#: ../browser/cron/notice.py:578
 msgid "Can not find an address"
 msgstr "Adresse introuvable"
 
-#: ../browser/urbaneventviews.py:1164
+#: ../browser/urbaneventviews.py:1293
 msgid "Can't find the street : ${street}"
 msgstr "Cette rue est introuvable : ${street}"
 
-#: ../browser/notice_forms.py:106
-msgid "Can't send response to event '{}': no Notice ID found for '{}'"
-msgstr ""
-
-#: ../browser/gig_coring_settings.py:72
-#: ../browser/notice_settings.py:67
-#: ../browser/offdays_settings.py:108
-#: ../browser/schedule_settings.py:31
+#: ../browser/notice_settings.py:76
+#: ../browser/offdays_settings.py:109
+#: ../browser/schedule_settings.py:32
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -300,9 +303,9 @@ msgstr "Annuler"
 msgid "Change Owner"
 msgstr "réassigner"
 
-#: ../browser/notice_settings.py:55
-#: ../browser/offdays_settings.py:106
-#: ../browser/schedule_settings.py:29
+#: ../browser/notice_settings.py:74
+#: ../browser/offdays_settings.py:107
+#: ../browser/schedule_settings.py:30
 msgid "Changes saved"
 msgstr "Changements enregistrés"
 
@@ -310,11 +313,11 @@ msgstr "Changements enregistrés"
 msgid "Check parcels"
 msgstr "Vérifier les parcelles"
 
-#: ../browser/notice_forms.py:423
+#: ../browser/notice_forms.py:556
 msgid "College decision"
 msgstr "Décision du collège"
 
-#: ../browser/notice_forms.py:279
+#: ../browser/notice_forms.py:475
 msgid "College opinion"
 msgstr "Avis collège"
 
@@ -323,7 +326,7 @@ msgid "Comment - {0}"
 msgstr "Commentaire - {0}"
 
 #: ../contentrules/event_type.py:92
-#: ../contentrules/licence_type.py:91
+#: ../contentrules/licence_type.py:97
 #: ../contentrules/opinions.py:83
 msgid "Configure element"
 msgstr "Configurer l'élément"
@@ -336,24 +339,24 @@ msgstr "Créer comme réclamant"
 msgid "Coring"
 msgstr "Lien GIG"
 
-#: ../browser/urbaneventviews.py:652
+#: ../browser/urbaneventviews.py:703
 msgid "Couldn't import this(these) owner(s): ${owners}"
 msgstr "Impossible d'importer ce(s) propriétaire(s): ${owners}"
 
-#: ../browser/notice_forms.py:228
-#: ../notice/exceptions.py:145
+#: ../browser/notice_forms.py:281
+#: ../notice/exceptions.py:169
 msgid "Couldn't process your request. Please contact an administrator."
 msgstr "Votre requête n'a pas pu être traitée. Veuillez contacter un administrateur."
 
-#: ../notice/exceptions.py:188
+#: ../notice/exceptions.py:223
 msgid "Couldn't process your request: this notification does not exist in Notice"
 msgstr "Votre requête n'a pas pu être traitée: cette notification n'existe pas dans NOTICe."
 
-#: ../notice/exceptions.py:174
+#: ../notice/exceptions.py:203
 msgid "Couldn't process your request: this notification does not have the correct status in Notice"
 msgstr "Votre requête n'a pas pu être traitée: cette notification a un statut inapproprié dans NOTICe."
 
-#: ../browser/notice_forms.py:260
+#: ../browser/notice_forms.py:255
 msgid "Couldn't send one of the files. Please contact an administrator."
 msgstr "Un des fichiers n'a pas pu être envoyé. Veuillez contacter un administrateur."
 
@@ -362,6 +365,9 @@ msgstr "Décision 1ère instance"
 
 msgid "DECISION_GESPER_2_EME_INSTANCE"
 msgstr "Décision 2ème instance"
+
+msgid "DECISION_REGISTRE_COMMUNE"
+msgstr ""
 
 msgid "DEMANDE_ANNONCE_PROJET_PLAN_INITIAL_1_ERE_INSTANCE"
 msgstr "Demande d'annonce projet sur plan initial 1ère instance"
@@ -481,25 +487,25 @@ msgstr "Modifier la condition de type d'événement"
 msgid "Edit Opinion to ask Condition"
 msgstr "Modifier la condition de demande d'avis"
 
-#: ../browser/portlets.py:146
+#: ../browser/portlets.py:151
 msgid "Edit Urban config Portlet"
 msgstr "Modifier le portlet de configuration iA.Urban"
 
-#: ../browser/portlets.py:215
+#: ../browser/portlets.py:220
 msgid "Edit Urban scheduled licences Portlet"
 msgstr "Modifier le portlet de permis programmés iA.Urban"
 
-#: ../browser/portlets.py:83
+#: ../browser/portlets.py:88
 msgid "Edit Urban tools Portlet"
 msgstr "Modifier le portlet d'outils iA.Urban"
 
-#: ../browser/notice_settings.py:59
-#: ../browser/offdays_settings.py:110
-#: ../browser/schedule_settings.py:33
+#: ../browser/notice_settings.py:78
+#: ../browser/offdays_settings.py:111
+#: ../browser/schedule_settings.py:34
 msgid "Edit cancelled"
 msgstr "Edition annulée"
 
-#: ../contentrules/licence_type.py:103
+#: ../contentrules/licence_type.py:109
 msgid "Edit event's parent licence types condition"
 msgstr "Modifier la condition des types de permis parent de l'événement"
 
@@ -528,13 +534,13 @@ msgstr "Permis d'environnement classe 2"
 msgid "Error sending email from content rule. You must provide a source address for mail actions or enter an email in the portal properties"
 msgstr "Erreur lors de l'envoi de l'e-mail depuis la règle de contenu. Vous devez fournir une adresse source pour les actions par e-mail ou entrer une adresse e-mail dans les propriétés du portail."
 
-#: ../contentrules/configure.zcml:69
+#: ../contentrules/configure.zcml:115
 #: ../contentrules/event_type.py:26
 msgid "Event Type"
 msgstr "Type d'événement"
 
-#: ../contentrules/configure.zcml:130
-#: ../contentrules/licence_type.py:26
+#: ../contentrules/configure.zcml:176
+#: ../contentrules/licence_type.py:28
 msgid "Event's parent licence types"
 msgstr "Types de permis parent de l'événement"
 
@@ -553,15 +559,15 @@ msgstr "Détention d'explosifs"
 msgid "Extension profile for urban."
 msgstr "Profil d'extention pour iA.Urban."
 
-#: ../browser/notice_settings.py:38
+#: ../browser/notice_settings.py:40
 msgid "Failed notifications"
 msgstr "Notifications en erreur"
 
-#: ../browser/templates/coring_update.pt:16
+#: ../browser/templates/coring_update.pt:27
 msgid "Field"
 msgstr "Champ"
 
-#: ../contentrules/stringinterp.py:17
+#: ../contentrules/stringinterp.py:21
 msgid "Folder Manager E-mail"
 msgstr "L'e-mail de l'agent traitant"
 
@@ -595,325 +601,363 @@ msgstr "Historique de la parcelle et dossiers liés"
 msgid "History saved"
 msgstr "Historique sauvegardé"
 
-#: ../browser/notice_forms.py:63
+#: ../browser/notice_forms.py:423
 msgid "I will create a college opinion"
 msgstr "Je créerai une demande d'avis préalable du Collège"
 
-#: ../browser/notice_forms.py:67
+#: ../browser/notice_forms.py:427
 msgid "I will not send a college opinion and I am finalizing the response to the SPW now"
 msgstr "Je ne créerai pas de demande d'avis préalable du Collège, et je finalise la réponse vers le SPW maintenant"
 
 msgid "Housing"
 msgstr "Logement"
 
-#: ../interfaces.py:624
+#: ../interfaces.py:645
 msgid "IAbandonEvent type marker interface"
 msgstr "Abandon"
 
 #. Default: "Acknowledgement"
-#: ../interfaces.py:397
+#: ../interfaces.py:413
 msgid "IAcknowledgment type marker interface"
 msgstr "Accusé de réception"
 
-#: ../interfaces.py:521
+#: ../interfaces.py:846
+msgid "IAcknowledgmentOfTransfer type marker interface"
+msgstr "Prise de connaissance de la cession"
+
+#: ../interfaces.py:557
 msgid "IActivityEndedEvent type marker interface"
 msgstr "Cessation d'activité"
- 
+
+#: ../interfaces.py:421
 msgid "IAmendedPlansAcknowledgmentEvent type marker interface"
 msgstr "Accusé de réception des plans modifiés"
 
-#: ../interfaces.py:437
+#: ../interfaces.py:469
 msgid "IAnnouncement type marker interface"
 msgstr "Annonce de projet"
 
-#: ../interfaces.py:429
+#: ../interfaces.py:862
+msgid "IAppealAcknowledgmentEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:866
+msgid "IAppealAnalysisEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:870
+msgid "IAppealDecisionEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:461
 msgid "ICODTProcedureChoiceNotified type marker interface"
 msgstr "Notification du choix de la procédure"
 
-#: ../interfaces.py:632
+#: ../interfaces.py:617
 msgid "ICessionEvent type marker interface"
 msgstr "Cession"
 
-#: ../interfaces.py:345
+#: ../interfaces.py:373
 msgid "ICollege type marker interface"
 msgstr "Collège"
 
-#: ../interfaces.py:445
+#: ../interfaces.py:477
 msgid "ICollegeOpinionEvent type marker interface"
 msgstr "Avis collège"
 
-#: ../interfaces.py:441
+#: ../interfaces.py:473
 msgid "ICollegeOpinionTransmitToSPWEvent type marker interface"
 msgstr "Transmis de l'avis collège au SPW"
 
 #. Default: "College report"
-#: ../interfaces.py:465
+#: ../interfaces.py:497
 msgid "ICollegeReport type marker interface"
 msgstr "Rapport du collège"
 
 #. Default: "Communal council"
-#: ../interfaces.py:405
+#: ../interfaces.py:425
 msgid "ICommunalCouncil type marker interface"
 msgstr "Conseil communal"
 
-#: ../interfaces.py:449
+#: ../interfaces.py:481
 msgid "IDecisionProjectFromSPWEvent type marker interface"
 msgstr "Projet de décision du SPW"
 
-#: ../interfaces.py:401
+#: ../interfaces.py:417
 msgid "IDefaultCODTAcknowledgmentEvent type marker interface"
 msgstr "Accusé de réception par défaut"
 
 #. Default: "Request deposit"
-#: ../interfaces.py:409
+#: ../interfaces.py:429
 msgid "IDeposit type marker interface"
 msgstr "Dépôt de la demande"
 
-#: ../interfaces.py:489
+#: ../interfaces.py:657
+msgid "IDesignationEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:521
 msgid "IDisplayingTheDecisionEvent type marker interface"
 msgstr "Affichage de la décision"
 
-#: ../interfaces.py:537
+#: ../interfaces.py:573
 msgid "IEnvironmentOnly type marker interface"
 msgstr "Événement exclusif à l'environnement (permis unique)"
 
-#: ../interfaces.py:389
+#: ../interfaces.py:405
 msgid "IEnvironmentSimpleCollegeEvent type marker interface"
 msgstr "Collège simple (environnement)"
 
-#: ../interfaces.py:609
+#: ../interfaces.py:637
 msgid "IEstablishmentEvent type marker interface"
 msgstr "Implantation"
 
-#: ../interfaces.py:537
+#: ../interfaces.py:641
+msgid "IExtensionEvent type marker interface"
+msgstr "Prolongation"
+
+#: ../interfaces.py:561
 msgid "IForcedEndEvent type marker interface"
 msgstr "Fin forcée"
 
-#: ../interfaces.py:517
+#: ../interfaces.py:625
+msgid "IFreeNotificationEvent type marker interface"
+msgstr "Notification libre"
+
+#: ../interfaces.py:553
 msgid "IIILEPrescriptionEvent type marker interface"
 msgstr "Prescription IILE"
 
-#: ../interfaces.py:628
+#: ../interfaces.py:649
 msgid "IInformationEvent type marker interface"
 msgstr "Information"
 
 #. Default: "Inquiry"
-#: ../interfaces.py:433
+#: ../interfaces.py:465
 msgid "IInquiry type marker interface"
 msgstr "Enquête publique"
 
-#: ../interfaces.py:565
+#: ../interfaces.py:601
 msgid "IInspectionReportEvent type marker interface"
 msgstr "Rapport d'inspection"
 
-#: ../interfaces.py:769
+#: ../interfaces.py:838
 msgid "IIntentionToSubmitAmendedPlans type marker interface"
 msgstr "Intention de dépôt de plans modifiés"
 
-#: ../interfaces.py:553
+#: ../interfaces.py:589
 msgid "IInternalPrelimaryAdvice type marker interface"
 msgstr "Avis préliminaire interne"
 
-#: ../interfaces.py:453
+#: ../interfaces.py:485
 msgid "ILicenceDelivery type marker interface"
 msgstr "Délivrance du permis (environnement)"
 
-#: ../interfaces.py:457
+#: ../interfaces.py:489
 msgid "ILicenceEffectiveStart type marker interface"
 msgstr "Début du permis"
 
-#: ../interfaces.py:461
+#: ../interfaces.py:493
 msgid "ILicenceExpiration type marker interface"
 msgstr "Expiration du permis"
 
-#: ../interfaces.py:485
+#: ../interfaces.py:517
 msgid "ILicenceNotification type marker interface"
 msgstr "Notification du permis"
 
-#: ../interfaces.py:385
+#: ../interfaces.py:401
 msgid "IMayorCollegeEvent type marker interface"
 msgstr "Collège e-bourgmestre"
 
 #. Default: "Missing part"
-#: ../interfaces.py:425
+#: ../interfaces.py:457
 msgid "IMissingPart type marker interface"
 msgstr "Pièces manquantes"
 
 #. Default: "Missing part deposit"
-#: ../interfaces.py:413
+#: ../interfaces.py:433
 msgid "IMissingPartDeposit type marker interface"
 msgstr "Dépôt des pièces manquantes"
 
-#: ../interfaces.py:417
+#: ../interfaces.py:437
 msgid "IMissingPartTransmitToSPWEvent type marker interface"
 msgstr "Transmis des compléments au SPW"
 
 #. Default: "Modification deposit"
-#: ../interfaces.py:421
+#: ../interfaces.py:441
 msgid "IModificationDeposit type marker interface"
 msgstr "Dépôt d'un modificatif de la demande"
 
-#: ../interfaces.py:529
+#: ../interfaces.py:858
+msgid "IModificationRegistryDecisionEvent type marker interface"
+msgstr ""
+
+#: ../interfaces.py:565
 msgid "IModificationRegistryEvent type marker interface"
 msgstr "Registre de modification"
 
-#: ../interfaces.py:589
+#: ../interfaces.py:633
 msgid "IObservationEvent type marker interface"
 msgstr "Constat"
 
 #. Default: "Opinion request"
-#: ../interfaces.py:365
+#: ../interfaces.py:381
 msgid "IOpinionRequest type marker interface"
 msgstr "Demande d'avis"
 
-#: ../interfaces.py:561
+#: ../interfaces.py:597
 msgid "IPatrimonyMeetingEvent type marker interface"
 msgstr "Réunion patrimoine"
 
-#: ../interfaces.py:557
+#: ../interfaces.py:593
 msgid "IPrelimaryWarning type marker interface"
 msgstr "Avertissement préalable"
 
-#: ../interfaces.py:573
+#: ../interfaces.py:609
 msgid "IProprietaryChangeEvent type marker interface"
 msgstr "Changement d'exploitant"
 
 #. Default: "Prorogation"
-#: ../interfaces.py:505
+#: ../interfaces.py:537
 msgid "IProrogation type marker interface"
 msgstr "Prorogation"
 
-#: ../interfaces.py:613
-msgid "IExtensionEvent type marker interface"
-msgstr "Prolongation"
+#: ../interfaces.py:850
+msgid "IProvisionOfSecurity type marker interface"
+msgstr ""
 
-#: ../interfaces.py:521
+#: ../interfaces.py:541
 msgid "IProvocationEvent type marker interface"
 msgstr "Provocation"
 
-#: ../interfaces.py:493
+#: ../interfaces.py:525
 msgid "IRecourseEvent type marker interface"
 msgstr "Recours"
 
-#: ../interfaces.py:513
+#: ../interfaces.py:545
 msgid "IRefusedIncompleteness type marker interface"
 msgstr "Refus pour incomplétude"
 
-#: ../interfaces.py:533
+#: ../interfaces.py:854
+msgid "IReleaseOfSecurity type marker interface"
+msgstr ""
+
+#: ../interfaces.py:569
 msgid "ISentToArchivesEvent type marker interface"
 msgstr "Envoi aux archives"
  
 msgid "IFreeNotificationEvent type marker interface"
 msgstr "Notification libre"
 
-#: ../interfaces.py:581
+#: ../interfaces.py:621
 msgid "ISettlementEvent type marker interface"
 msgstr "Règlement transactionnel"
 
-#: ../interfaces.py:381
+#: ../interfaces.py:397
 msgid "ISimpleCollegeEvent type marker interface"
 msgstr "Collège simple"
 
-#: ../interfaces.py:445
+#: ../interfaces.py:453
 msgid "ISpecialConditionsRevisionDecisionEvent type marker interface"
 msgstr "Décision de révision des conditions particulières"
 
-#: ../interfaces.py:437
+#: ../interfaces.py:445
 msgid "ISpecialConditionsRevisionDepositEvent type marker interface"
 msgstr "Dépôt de révision des conditions particulières"
 
-#: ../interfaces.py:441
+#: ../interfaces.py:449
 msgid "ISpecialConditionsRevisionProjectEvent type marker interface"
 msgstr "Projet de révision des conditions particulières"
 
-#: ../interfaces.py:565
+#: ../interfaces.py:613
 msgid "ISuspensionEvent type marker interface"
 msgstr "Suspension"
 
-#: ../interfaces.py:541
+#: ../interfaces.py:549
 msgid "ITacitRefusalEvent type marker interface"
 msgstr "Refus tacite"
 
-#: ../interfaces.py:465
+#: ../interfaces.py:509
 msgid "ITechnicalAnalysis type marker interface"
 msgstr "Analyse technique"
 
 #. Default: "Technical service opinion request"
-#: ../interfaces.py:361
+#: ../interfaces.py:377
 msgid "ITechnicalServiceOpinionRequest type marker interface"
 msgstr "Demande d'avis du service technique"
 
 #. Default: "Licence delivery"
-#: ../interfaces.py:469
+#: ../interfaces.py:501
 msgid "ITheLicence type marker interface"
 msgstr "Délivrance du permis/certificat/..."
 
-#: ../interfaces.py:473
+#: ../interfaces.py:505
 msgid "ITheTicket type marker interface"
 msgstr "Procès verbal"
 
-#: ../interfaces.py:585
+#: ../interfaces.py:629
 msgid "ITransferOfLicence type marker interface"
 msgstr "Transfert de permis"
 
-#: ../interfaces.py:393
+#: ../interfaces.py:409
 msgid "ITransmitToSPWEvent type marker interface"
 msgstr "Transmis du dossier au SPW"
 
-#: ../interfaces.py:545
+#: ../interfaces.py:581
 msgid "IUrbanAndEnvironment type marker interface"
 msgstr "Événement commun à l'urbanisme et l'environnement (permis unique)"
 
-#: ../interfaces.py:199
+#: ../interfaces.py:207
 msgid "IUrbanEventFollowUp type marker interface"
 msgstr "Proposition de suivi (!uniquement pour Inspection!)"
 
-#: ../interfaces.py:569
+#: ../interfaces.py:605
 msgid "IUrbanEventFollowUpWithDelay type marker interface"
 msgstr "Proposition de suivi avec délai"
 
-#: ../interfaces.py:541
+#: ../interfaces.py:577
 msgid "IUrbanOrEnvironment type marker interface"
 msgstr "Événement exclusif au service de la tendance du dossier (permis unique)"
 
-#: ../interfaces.py:377
+#: ../interfaces.py:393
 msgid "IWalloonRegionDecisionEvent type marker interface"
 msgstr "Décision de la la région wallone"
 
 #. Default: "Walloon region opinion request"
-#: ../interfaces.py:373
+#: ../interfaces.py:389
 msgid "IWalloonRegionOpinionRequest type marker interface"
 msgstr "Demande d'avis à la région wallone"
 
 #. Default: "Walloon region primo"
-#: ../interfaces.py:369
+#: ../interfaces.py:385
 msgid "IWalloonRegionPrimo type marker interface"
 msgstr "Envoi du primo dossier"
 
 #. Default: "Work beginning"
-#: ../interfaces.py:497
+#: ../interfaces.py:529
 msgid "IWorkBeginning type marker interface"
 msgstr "Début des travaux"
 
-#: ../interfaces.py:501
+#: ../interfaces.py:533
 msgid "IWorkEnd type marker interface"
 msgstr "Fin des travaux"
 
-#: ../interfaces.py:549
+#: ../interfaces.py:585
 msgid "ImpactStudy event type marker interface"
 msgstr "Étude d'incidence"
  
 msgid "IObservationEvent type marker interface"
 msgstr "Constat"
 
-#: ../browser/urbaneventviews.py:338
+#: ../browser/urbaneventviews.py:369
 msgid "Import"
 msgstr "Import"
 
-#: ../browser/urbaneventviews.py:400
+#: ../browser/urbaneventviews.py:451
 msgid "Import cancel : error with claimant ${claimant} on value ${value}"
 msgstr "Annulation d'importation : erreur avec le demandeur ${claimant} sur la valeur ${value}"
- 
+
+#: ../browser/notice_forms.py:340
 msgid "Incoming notification to answer to"
 msgstr "Notification NOTICe concernée"
 
@@ -923,15 +967,16 @@ msgstr "Inspection"
 msgid "IntegratedLicence"
 msgstr "Permis intégré"
 
-#: ../interfaces.py:677
+#: ../interfaces.py:745
 msgid "Internal opinion services"
 msgstr "Avis de services internes à la ville"
 
-#: ../browser/notice_settings.py:33
+#: ../browser/notice_settings.py:35
 msgid "Last import date from Notice Webservice"
 msgstr "Date du dernier import depuis le WebService de NOTICe"
 
-#: ../send_mail_action/forms.py:26
+#: ../browser/notice_forms.py:132
+#: ../send_mail_action/forms.py:28
 msgid "Licence Files"
 msgstr "Fichiers du permis"
 
@@ -947,19 +992,19 @@ msgstr "Etats de la procédure"
 msgid "Licence Types"
 msgstr "Types de procédures"
 
-#: ../browser/urbaneventviews.py:322
+#: ../browser/urbaneventviews.py:353
 msgid "Listing file (claimants)"
 msgstr "Importer un fichier de réclamants (csv)"
 
-#: ../browser/urbaneventviews.py:433
+#: ../browser/urbaneventviews.py:484
 msgid "Listing file (recipients)"
 msgstr "Importer un fichier de destinataires (csv)"
 
-#: ../browser/urbaneventviews.py:309
+#: ../browser/urbaneventviews.py:340
 msgid "Mail already send for ${title} by ${user}, ${date}"
 msgstr "E-mail déjà envoyé pour ${title} par ${user}, le ${date}"
 
-#: ../interfaces.py:708
+#: ../interfaces.py:776
 msgid "Mailing limit"
 msgstr "Limite d'envoi"
 
@@ -967,7 +1012,7 @@ msgstr "Limite d'envoi"
 msgid "Map"
 msgstr "Carte"
 
-#: ../interfaces.py:709
+#: ../interfaces.py:777
 msgid "Max items allowed for immediate mailing"
 msgstr "Nombre maximal d'éléments autorisés pour un envoi immédiat"
 
@@ -978,7 +1023,10 @@ msgstr "Profil de migration pour iA.Urban"
 msgid "MiscDemand"
 msgstr "Demandes diverses"
 
-#: ../browser/cron/notice.py:283
+msgid "MiscDemandEnvironment"
+msgstr ""
+
+#: ../browser/cron/notice.py:581
 msgid "Multiple results for an address"
 msgstr "Plusieurs résultats trouvés pour une adresse"
 
@@ -986,34 +1034,43 @@ msgstr "Plusieurs résultats trouvés pour une adresse"
 msgid "Municipality ID in Notice"
 msgstr "Identifiant de la commune dans NOTICe"
 
+#: ../contentrules/notice.py:50
 msgid "NOTICe"
 msgstr "NOTICe"
 
+#: ../contentrules/notice.py:71
 msgid "NOTICe Error"
 msgstr "Erreur NOTICe"
 
+#: ../contentrules/notice.py:51
+#: ../viewlets/templates/notice_transmit_state.pt:14
 msgid "NOTICe ID"
 msgstr "Identifiant NOTICe"
 
+#: ../contentrules/notice.py:61
 msgid "NOTICe Type"
 msgstr "Type de notification NOTICe"
 
+#: ../browser/cron/notice.py:715
 msgid "NOTICe notification n° ${noticeId}"
 msgstr "Notification NOTICe n° ${noticeId}"
 
+#: ../viewlets/templates/notice_transmit_state.pt:9
 msgid "NOTICe reception"
 msgstr "Réception (NOTICe)"
 
-#: ../viewlets/templates/notice_transmit_state.pt:3
-msgid "NOTICe reception date"
-msgstr "Date de réception (NOTICe)"
-
-#: ../viewlets/templates/notice_transmit_state.pt:9
+#: ../viewlets/templates/notice_transmit_state.pt:30
 msgid "NOTICe transmits"
 msgstr "Transmissions (NOTICe)"
 
+msgid "NOTIFICATION_ABANDON_COMMUNE"
+msgstr ""
+
 msgid "NOTIFICATION_DECISION_COMMUNE"
 msgstr "Notification à la commune de la décision"
+
+msgid "NOTIFICATION_NON_RECEVABILITE_ART65_COMMUNE"
+msgstr ""
 
 msgid "NOTIFICATION_PAS_ENVOI_RS"
 msgstr "Impossibilité de transmettre un rapport de synthèse dans les délais impartis"
@@ -1036,8 +1093,14 @@ msgstr "Notification à la commune de l'abandon de la procédure"
 msgid "PM_ABANDON_COMMUNE"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs)"
 
+msgid "NOTIFICATION_RECEVABILITE_ART65_COMMUNE"
+msgstr ""
+
 msgid "PM_ABANDON_COMMUNE_FTFD"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs, AC=FTFD)"
+
+msgid "NOTIFICATION_RECEVABILITE_SANSEP_ART65_COMMUNE"
+msgstr ""
 
 msgid "NOTIFICATION_RS_COMMUNE"
 msgstr "Transmission du rapport de synthèse"
@@ -1099,10 +1162,12 @@ msgstr "Nouvel objet"
 #: ../schedule/browser/debug.py:58
 msgid "No"
 msgstr "Non"
- 
+
+#: ../browser/notice_forms.py:318
 msgid "No college decision code was provided in the event; please edit it and select a code first."
 msgstr "La décision n'a pas été cochée dans cet événement; veuillez l'éditer avant de procéder à l'envoi."
- 
+
+#: ../browser/notice_forms.py:331
 msgid "No college opinion code was provided in the event; please edit it and select a code first."
 msgstr "L'avis du collège n'a pas été coché dans cet événement; veuillez l'éditer avant de procéder à l'envoi."
 
@@ -1122,22 +1187,14 @@ msgstr "Pas de modèle."
 msgid "NotaryLetter"
 msgstr "Lettre de notaire"
 
-#: ../browser/longtextview.py:19
-#: ../browser/parcelrecordsview.py:25
+#: ../browser/longtextview.py:20
+#: ../browser/parcelrecordsview.py:28
 msgid "Nothing to show !!!"
 msgstr "Rien à montrer."
 
-#: ../browser/notice_settings.py:48
+#: ../browser/notice_settings.py:57
 msgid "Notice settings"
 msgstr "Paramètres NOTICe"
-
-#: ../services/notice.py:155
-msgid "Notification ${id} does not exist in Notice"
-msgstr "La notification ${id} n'existe pas dans NOTICe"
-
-#: ../services/notice.py:146
-msgid "Notification ${id} does not have the correct status in Notice"
-msgstr "La notification ${id} n'a pas le bon statut dans NOTICe"
 
 #: ../browser/offdays_settings.py:74
 msgid "Off days"
@@ -1147,29 +1204,59 @@ msgstr "Jours de suspension"
 msgid "Off days period"
 msgstr "Périodes de suspension"
 
-#: ../browser/notice_forms.py:132
+#: ../browser/notice_forms.py:244
 msgid "One file is not available anymore, and couldn't be sent."
 msgstr "Un fichier n'est plus disponible et n'a pas pu être envoyé"
 
-#: ../contentrules/configure.zcml:112
+#: ../contentrules/configure.zcml:146
 #: ../contentrules/opinions.py:26
 msgid "Opinion to ask"
 msgstr "Avis à demander"
- 
+
 msgid "PM_ABANDON_COMMUNE"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs)"
+
+msgid "PM_ABANDON_COMMUNE_EP"
+msgstr "Plans modificatifs - Notification à la commune de l'abandon de la procédure"
+
+msgid "PM_ABANDON_COMMUNE_EP_FTFD"
+msgstr "Plans modificatifs - Notification à la commune de l'abandon de la procédure (AC=FTFD)"
 
 msgid "PM_ABANDON_COMMUNE_FTFD"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs, AC=FTFD)"
 
+msgid "PM_ENVOI_DECISION_FT_COURRIER_COMMUNE"
+msgstr "Plans Modificatifs - Notification à la commune de la décision"
+
+msgid "PM_ENVOI_RS_COMMUNE"
+msgstr "Transmission du rapport de synthèse suite aux plans modificatifs"
+
 msgid "PM_ENVOI_RS_HD_COMMUNE"
 msgstr "Notification hors délai à la commune du RS - Plans Modificatifs"
+
+msgid "PM_ENVOI_RS_HD_SFD_COMMUNE"
+msgstr "Transmission hors délai du rapport de synthèse sans le volet urbanisme - Plans Modificatifs"
+
+msgid "PM_EP_COURRIER_COMMUNE"
+msgstr "Demande d'organisation d'une enquête publique - Plans Modificatifs"
 
 msgid "PM_NOTIF_IRRECEVABLE_COMMUNE"
 msgstr "Notification à la commune que le Plan Modificatif est irrecevable"
 
 msgid "PM_PROROGATION_COURRIER_COMMUNE"
 msgstr "Notification à la commune de la prolongation du délai d'instruction (Plans modificatifs)"
+
+msgid "PM_REFUS_TACITE_COMMUNE"
+msgstr "Plans modificatifs - Notification à la commune du refus tacite"
+
+msgid "PM_RS_DECISION_COMMUNE"
+msgstr "Plans Modificatifs - Notification à la commune que le RS vaut décision"
+
+msgid "PM_RS_PAS_ENVOYE"
+msgstr "Impossibilité de transmettre un rapport de synthèse suite aux plans modificatifs dans les délais impartis"
+
+msgid "PPEIE_DESIGNATION_COMMUNES"
+msgstr ""
 
 msgid "ParcelOutLicence"
 msgstr "Permis d'urbanisation"
@@ -1181,20 +1268,20 @@ msgstr "Patrimoine"
 msgid "Period"
 msgstr "Période"
 
-#: ../interfaces.py:697
+#: ../interfaces.py:765
 #: ../migration/update_270.py:385
 msgid "Planned address"
 msgstr ""
 
-#: ../interfaces.py:724
+#: ../interfaces.py:792
 msgid "Planned claimants imports"
 msgstr "Importations de demandeurs prévues"
 
-#: ../interfaces.py:690
+#: ../interfaces.py:758
 msgid "Planned mailings"
 msgstr "Envois de mail prévus"
 
-#: ../browser/notice_forms.py:57
+#: ../browser/notice_forms.py:417
 msgid "Preliminary Opinion"
 msgstr "Demande d'avis préalable"
 
@@ -1220,38 +1307,45 @@ msgstr "Profil pour les types de contenu urban dans iA.Urban"
 msgid "ProjectMeeting"
 msgstr "Réunion de projet"
 
+#: ../browser/cron/notice.py:912
+msgid "Proposed opinion: ${decision_code}"
+msgstr ""
+
 #: ../browser/templates/coring_update.pt:29
 msgid "Proposed value"
 msgstr "Valeur proposée"
+
+msgid "REVISION_CP_FT_ENVOI_COMMUNE"
+msgstr ""
 
 #: ../browser/templates/parcelrecordsview.pt:36
 #: ../browser/templates/parcelsinfo.pt:68
 msgid "Related licences"
 msgstr "Dossiers liés à la parcelle"
 
-#: ../browser/notice_settings.py:82
+#: ../browser/notice_settings.py:91
 msgid "Retry failed notifications"
 msgstr "Tenter d'importer les notifications en erreur"
 
-#: ../browser/notice_settings.py:88
+#: ../browser/notice_settings.py:97
 msgid "Retrying failed notifications"
 msgstr "Tentative d'import des notifications en erreur"
 
 msgid "RoadDecree"
 msgstr "Décret Voirie"
 
-#: ../browser/notice_settings.py:45
-#: ../browser/offdays_settings.py:98
-#: ../browser/schedule_settings.py:21
+#: ../browser/notice_settings.py:64
+#: ../browser/offdays_settings.py:99
+#: ../browser/schedule_settings.py:22
 msgid "Save"
 msgstr "Enregistrer"
 
-#: ../browser/schedule_settings.py:16
+#: ../browser/schedule_settings.py:17
 msgid "Schedule alerts"
 msgstr "Alertes échéancier"
 
 #. Default: "imio.schedule"
-#: ../setuphandlers.py:409
+#: ../setuphandlers.py:410
 msgid "ScheduleConfig"
 msgstr "Configuration d'échéancier"
 
@@ -1263,11 +1357,11 @@ msgstr "Échéancier par procédure"
 msgid "Search parcel(s)"
 msgstr "Chercher des références cadastrales."
 
-#: ../send_mail_action/forms.py:27
+#: ../send_mail_action/forms.py:29
 msgid "Select all files from this event or the parent licence you want to send."
 msgstr "Sélectionnez tous les fichiers de cet événement ou du permis parent que vous souhaitez envoyer."
 
-#: ../browser/notice_forms.py:29
+#: ../browser/notice_forms.py:133
 msgid "Select files from this event or the parent licence you want to send (PDF, XLSX or PNG)."
 msgstr "Sélectionnez tous les fichiers de cet événement ou du permis parent que vous souhaitez envoyer (PDF, XLSX ou PNG)."
 
@@ -1279,15 +1373,16 @@ msgstr "Sélectionner les types de contenues autorisés pour ce modèle"
 msgid "Select to list"
 msgstr "Sélectionner pour lister"
 
-#: ../send_mail_action/forms.py:58
+#: ../browser/notice_forms.py:226
+#: ../send_mail_action/forms.py:63
 msgid "Send"
 msgstr "Envoyer"
 
-#: ../contentrules/configure.zcml:37
+#: ../contentrules/configure.zcml:83
 msgid "Send an email with attachments on the triggering object"
 msgstr "Envoyer un e-mail avec des pièces jointes sur l'objet déclencheur"
 
-#: ../contentrules/configure.zcml:37
+#: ../contentrules/configure.zcml:83
 msgid "Send email with attachment"
 msgstr "Envoyer un e-mail avec pièce jointe"
 
@@ -1295,7 +1390,7 @@ msgstr "Envoyer un e-mail avec pièce jointe"
 msgid "Send mail"
 msgstr "Envoyer l'email"
 
-#: ../browser/notice_settings.py:28
+#: ../browser/notice_settings.py:29
 msgid "Sent On Behalf Of Municipality ID in Notice"
 msgstr "Identifiant Sent-On-Behalf-Of de la commune dans NOTICe"
 
@@ -1307,7 +1402,7 @@ msgstr "Nom du service"
 msgid "Service id"
 msgstr "Identifiant du service"
 
-#: ../interfaces.py:678
+#: ../interfaces.py:746
 msgid "Services that can give their opinion directly through urban"
 msgstr "Services internes à la ville rendant des avis"
 
@@ -1323,20 +1418,24 @@ msgstr "Statistiques"
 msgid "Submit"
 msgstr "Valider"
 
+#: ../browser/notice_settings.py:47
+msgid "Successful NOTICe events to notify by email"
+msgstr ""
+
 #: ../browser/offdays_settings.py:34
-#: ../interfaces.py:738
+#: ../interfaces.py:806
 msgid "Suspension period end date"
 msgstr "Date de fin"
 
-#: ../browser/urbaneventviews.py:996
+#: ../browser/urbaneventviews.py:1094
 msgid "Suspension period from to: please check the end date"
 msgstr "Période de suspension du ${from} au ${to}: CORRIGEZ LA DATE DE FIN DE PUBLICITE."
 
 #: ../browser/offdays_settings.py:28
-#: ../interfaces.py:734
+#: ../interfaces.py:802
 msgid "Suspension period start date"
 msgstr "Date de début"
- 
+
 msgid "TRANSFERT_DOSSIER"
 msgstr "Nouveau dossier à destination de la commune"
 
@@ -1354,19 +1453,19 @@ msgstr "Onglets à copier"
 msgid "Tests Extension profile for urban."
 msgstr "Profil d'extension de tests pour iA.Urban."
 
-#: ../browser/urbaneventviews.py:561
+#: ../browser/urbaneventviews.py:612
 msgid "The CSV file couldn't be read properly. Please verify its structure and try again."
 msgstr "Le fichier CSV n'a pas pu être lu correctement. Veuillez vérifier son contenu et réessayer."
 
-#: ../browser/urbaneventviews.py:983
+#: ../browser/urbaneventviews.py:1081
 msgid "The claimants import will be ready tomorrow!"
 msgstr "L'import des réclamants a bien été enregistré et sera éxécuté cette nuit"
 
-#: ../browser/notice_forms.py:284
+#: ../browser/notice_forms.py:568
 msgid "The decision transfer is done."
 msgstr "L'envoi de la décision est terminé."
 
-#: ../browser/longtextview.py:35
+#: ../browser/longtextview.py:34
 msgid "The field does not exist !!!"
 msgstr "Le champ n'existe pas."
 
@@ -1374,51 +1473,55 @@ msgstr "Le champ n'existe pas."
 msgid "The folder manager '${name}' can't be renamed or removed."
 msgstr "L'agent traitant '${name}' ne peut pas être renommé ou supprimé."
 
-#: ../browser/urbaneventviews.py:1451
+#: ../browser/notice_forms.py:359
 msgid "The folder transfer to DPA is done."
 msgstr "Le transfert vers le DPA est terminé."
 
-#: ../browser/urbaneventviews.py:376
+#: ../browser/urbaneventviews.py:407
 msgid "The imported file (${name}) couldn't be read properly. Please verify its structure and try again."
 msgstr "Le fichier importé (${name}) n'a pas pu être lu correctement. Veuillez vérifier sa structure et réessayer."
 
-#: ../browser/urbaneventviews.py:363
+#: ../browser/urbaneventviews.py:402
 msgid "The imported file (${name}) doesn't appear to be a CSV file."
 msgstr "Le fichier importé (${name}) ne semble pas être un fichier CSV."
 
-#: ../browser/urbaneventviews.py:82
+#: ../browser/urbaneventviews.py:113
 msgid "The mailings will be ready tomorrow!"
 msgstr "Le publipostage a bien été enregistré et sera éxécuté cette nuit"
 
-#: ../browser/urbaneventviews.py:1487
+#: ../browser/notice_forms.py:487
 msgid "The opinion transfer is done."
 msgstr "L'envoi de l'avis est terminé."
 
-#: ../browser/urbaneventviews.py:1005
+#: ../browser/urbaneventviews.py:1134
 msgid "The parcel radius search will be ready tomorrow!"
 msgstr "La recherche des propriétaires concernés par le rayon de cette enquête a bien été enregistrée et sera éxécutée cette nuit."
 
-#: ../browser/urbaneventviews.py:1475
+#: ../browser/notice_forms.py:444
 msgid "The ticket transfer is done."
 msgstr "L'envoi du PV est terminé."
 
-#: ../browser/urbaneventviews.py:1463
+#: ../browser/notice_forms.py:391
 msgid "The transfer of dates is done."
 msgstr "L'envoi des dates est terminé."
 
-#: ../browser/urbaneventviews.py:1598
+#: ../browser/notice_forms.py:629
 msgid "The transfer of decision display dates is done."
 msgstr "L'envoi des dates d'affichage est terminé."
 
-#: ../browser/urbaneventviews.py:998
+#: ../browser/urbaneventviews.py:1127
 msgid "There are parcel owners without any address found! Desactivate them!"
 msgstr "Il y a des propriétaires de parcelle sans adresse trouvée ! Désactivez-les !"
 
-#: ../browser/urbaneventviews.py:976
+#: ../events/urbanEventEvents.py:96
+msgid "There was an error during document generation"
+msgstr ""
+
+#: ../browser/urbaneventviews.py:1074
 msgid "This UrbanEventInquiry is not linked to an existing Inquiry !  Define a new inquiry on the licence !"
 msgstr "Cette UrbanEventInquiry n'est pas liée à une demande existante ! Définissez une nouvelle demande sur la licence !"
 
-#: ../browser/notice_forms.py:58
+#: ../browser/notice_forms.py:418
 msgid "This action cannot be reversed."
 msgstr "Cette action est irréversible"
 
@@ -1426,11 +1529,11 @@ msgstr "Cette action est irréversible"
 msgid "This portlet lists scheduled licences."
 msgstr "Ce portlet liste les licences planifiées."
 
-#: ../browser/portlets.py:138
+#: ../browser/portlets.py:143
 msgid "This portlet lists urban configuration."
 msgstr "Ce portlet liste la configuration iA.Urban."
 
-#: ../browser/portlets.py:75
+#: ../browser/portlets.py:80
 msgid "This portlet lists various urban functionnalities."
 msgstr "Ce portlet liste diverses fonctionnalités iA.Urban."
 
@@ -1449,27 +1552,32 @@ msgstr "Vers les Procédures CODT"
 msgid "To CWATUPE procedures"
 msgstr "Vers les Procédures CWATUP"
 
+#: ../browser/notice_forms.py:386
 #: ../profiles/default/actions.xml
 msgid "Transfer dates to the SPW"
 msgstr "Envoyer les dates de publicité vers le SPW"
 
+#: ../browser/notice_forms.py:624
 #: ../profiles/default/actions.xml
 msgid "Transfer decision display to the SPW"
 msgstr "Envoyer les dates d'affichage vers le SPW"
 
-#: ../browser/notice_forms.py:317
+#: ../browser/notice_forms.py:563
 #: ../profiles/default/actions.xml
 msgid "Transfer decision to the SPW"
 msgstr "Envoyer la décision vers le SPW"
 
+#: ../browser/notice_forms.py:354
 #: ../profiles/default/actions.xml
 msgid "Transfer folder to DPA"
 msgstr "Envoyer le dossier vers le SPW"
 
+#: ../browser/notice_forms.py:482
 #: ../profiles/default/actions.xml
 msgid "Transfer opinion to the SPW"
 msgstr "Envoyer l'avis préalable du Collège vers le SPW"
 
+#: ../browser/notice_forms.py:437
 #: ../profiles/default/actions.xml
 msgid "Transfer ticket to the SPW"
 msgstr "Envoyer le PV et les réclamations vers le SPW"
@@ -1501,8 +1609,8 @@ msgid "Update"
 msgstr "Mettre à jour"
 
 #. Default: "urban"
-#: ../contentrules/stringinterp.py:16
-#: ../setuphandlers.py:1042
+#: ../contentrules/stringinterp.py:20
+#: ../setuphandlers.py:1043
 msgid "Urban"
 msgstr "iA.Urban"
 
@@ -1518,7 +1626,7 @@ msgstr "Certificat d'urbanisme 2"
 msgid "UrbanTool"
 msgstr "UrbanTool"
 
-#: ../content/licence/CODT_BaseBuildLicence.py:570
+#: ../content/licence/CODT_BaseBuildLicence.py:571
 msgid "Value"
 msgstr "Valeur"
 
@@ -1608,7 +1716,7 @@ msgstr "Ceci ajoutera automatiquement les avis suivants :"
 msgid "additional_layers_folder_title"
 msgstr "Configuration des couches supplémentaires"
 
-#: ../interfaces.py:698
+#: ../interfaces.py:766
 #: ../migration/update_270.py:385
 msgid "address planned"
 msgstr ""
@@ -1667,7 +1775,7 @@ msgid "architect_residing"
 msgstr "${name}, dont les bureaux se situent ${address}"
 
 #. Default: "urban"
-#: ../setuphandlers.py:1127
+#: ../setuphandlers.py:1128
 msgid "architects_folder_title"
 msgstr "Architectes"
 
@@ -1676,6 +1784,12 @@ msgstr "Paramètres des Articles 127"
 
 msgid "article127s"
 msgstr "Articles 127"
+
+msgid "article65_urbanconfig_title"
+msgstr ""
+
+msgid "article65s"
+msgstr ""
 
 msgid "articles_folder_title"
 msgstr "Articles"
@@ -1708,7 +1822,7 @@ msgstr "Impossible de supprimer la rue dans la configuration"
 msgid "cannot_remove_urbaneventannouncement_notthelast"
 msgstr "Impossible de supprimer l'annonce d'événement urbain, ce n'est pas la dernière"
 
-#: ../content/UrbanEventInquiry.py:222
+#: ../content/UrbanEventInquiry.py:253
 msgid "cannot_remove_urbaneventinquiry_notthelast"
 msgstr "Impossible de supprimer l'enquête d'événement urbain, ce n'est pas la dernière"
 
@@ -1724,15 +1838,15 @@ msgstr "Cartographie"
 msgid "cartography_map_descr"
 msgstr "Une carte sera affichée lorsque les parcelles concernées auront été définies."
 
-#: ../content/licence/GenericLicence.py:1901
+#: ../content/licence/GenericLicence.py:1903
 msgid "category1"
 msgstr "catégorie 1"
 
-#: ../content/licence/GenericLicence.py:1902
+#: ../content/licence/GenericLicence.py:1904
 msgid "category2"
 msgstr "catégorie 2"
 
-#: ../content/licence/GenericLicence.py:1903
+#: ../content/licence/GenericLicence.py:1905
 msgid "category3"
 msgstr "catégorie 3"
 
@@ -1764,14 +1878,14 @@ msgstr "--- Choisissez ---"
 msgid "classification_order_scope_folder_title"
 msgstr "Portée de l'arrêté de classement"
 
-#: ../UrbanEvent.py:1001
+#: ../UrbanEvent.py:1057
 #: ../content/UrbanEventInspectionReport.py:163
 #: ../dashboard/vocabularies.py:68
 msgid "close_inspection"
 msgstr "clôturer le dossier"
 
 #. Default: "Close prevention area"
-#: ../content/licence/GenericLicence.py:1635
+#: ../content/licence/GenericLicence.py:1636
 msgid "close_prevention_area"
 msgstr "Zone de prévention rapprochée"
 
@@ -1845,9 +1959,9 @@ msgid "contact_no_workslocation_defined"
 msgstr "Attention, aucune adresse de travaux définie"
 
 #. Default: "Aucun(e)"
+#: ../browser/licence/templates/codt_uniqueborderinglicencemacros.pt:58
 #: ../browser/licence/templates/envclassborderingmacros.pt:56
 #: ../browser/licence/templates/licencemacros.pt:12
-#: ../browser/licence/templates/licencetabsmacros.pt:145
 msgid "content_none"
 msgstr "Aucun(e)"
 
@@ -1885,7 +1999,7 @@ msgid "creation date"
 msgstr "Date de création"
 
 #. Default: "urban"
-#: ../setuphandlers.py:914
+#: ../setuphandlers.py:915
 msgid "dashboardtemplates_folder_title"
 msgstr "Modèles tableaux de bord"
 
@@ -1955,12 +2069,12 @@ msgid "divisions"
 msgstr "Divisions"
 
 #. Default: "Some national registry numbers already exist in this list; please remove them from the CSV and try again.\n${ids}"
-#: ../browser/urbaneventviews.py:488
+#: ../browser/urbaneventviews.py:539
 msgid "duplicate_ids_found_msg"
 msgstr "Certains numéros de registre national sont déjà utilisés dans la liste; veuillez les retirer du fichier CSV et réessayer."
 
 #. Default: "Some national registry numbers are used multiple times in the CSV; please remove them and try again.\n${numbers}"
-#: ../browser/urbaneventviews.py:475
+#: ../browser/urbaneventviews.py:526
 msgid "duplicate_numbers_found_msg"
 msgstr "Certains numéros de registre national sont présents plusieurs fois dans le fichier CSV. Veuillez retirer les doublons et réessayer."
 
@@ -1989,7 +2103,7 @@ msgid "envclasstwos"
 msgstr "Permis d'environnement classe 2"
 
 #. Default: "urban"
-#: ../setuphandlers.py:959
+#: ../setuphandlers.py:960
 msgid "environmenttemplates_folder_title"
 msgstr "modèles des procédures d'environnement"
 
@@ -2122,7 +2236,7 @@ msgid "event_linked_documents"
 msgstr "Documents liés à cet événement"
 
 #. Default: "urban"
-#: ../setuphandlers.py:518
+#: ../setuphandlers.py:519
 msgid "eventconfigs_folder_title"
 msgstr "Types d'évènements"
 
@@ -2145,7 +2259,7 @@ msgid "externaldecisions_folder_title"
 msgstr "Décision des avis externes"
 
 #. Default: "Far prevention area"
-#: ../content/licence/GenericLicence.py:1636
+#: ../content/licence/GenericLicence.py:1637
 msgid "far_prevention_area"
 msgstr "Zone de prévention éloignée"
 
@@ -2199,51 +2313,51 @@ msgstr "Sécurisé, fiable et rapide, <a href='http://www.getfirefox.com'>Firefo
 msgid "firefox_viewlet_title"
 msgstr "Cette application fonctionne mieux avec Firefox."
 
-#: ../content/licence/GenericLicence.py:1679
+#: ../content/licence/GenericLicence.py:1680
 msgid "flooding_already_flooded"
 msgstr "Bien ayant déjà été inondé"
 
-#: ../content/licence/GenericLicence.py:1675
+#: ../content/licence/GenericLicence.py:1676
 msgid "flooding_axis_over_10"
 msgstr "Axe de ruisselement concentré - plus de 10 ha"
 
-#: ../content/licence/GenericLicence.py:1671
+#: ../content/licence/GenericLicence.py:1672
 msgid "flooding_axis_under_10"
 msgstr "Axe de ruissellement concentré - moins de 10 ha"
 
 #. Default: "High risk"
-#: ../content/licence/GenericLicence.py:1668
+#: ../content/licence/GenericLicence.py:1669
 msgid "flooding_level_high"
 msgstr "Risque élevé"
 
 #. Default: "Low risk"
-#: ../content/licence/GenericLicence.py:1654
+#: ../content/licence/GenericLicence.py:1655
 msgid "flooding_level_low"
 msgstr "Risque faible"
 
-#: ../content/licence/GenericLicence.py:1661
+#: ../content/licence/GenericLicence.py:1662
 msgid "flooding_level_low_to_high"
 msgstr "Risque faible à élevé"
 
-#: ../content/licence/GenericLicence.py:1657
+#: ../content/licence/GenericLicence.py:1658
 msgid "flooding_level_low_to_moderate"
 msgstr "Risque faible à moyen"
 
 #. Default: "Moderate risk"
-#: ../content/licence/GenericLicence.py:1663
+#: ../content/licence/GenericLicence.py:1664
 msgid "flooding_level_moderate"
 msgstr "Risque moyen"
 
-#: ../content/licence/GenericLicence.py:1666
+#: ../content/licence/GenericLicence.py:1667
 msgid "flooding_level_moderate_to_high"
 msgstr "Risque moyen à élevé"
 
 #. Default: "No"
-#: ../content/licence/GenericLicence.py:1652
+#: ../content/licence/GenericLicence.py:1653
 msgid "flooding_level_no"
 msgstr "Non"
 
-#: ../content/licence/GenericLicence.py:1653
+#: ../content/licence/GenericLicence.py:1654
 msgid "flooding_level_verylow"
 msgstr "Risque très faible"
 
@@ -2303,26 +2417,26 @@ msgstr "${cityName}, le ${formattedDate}"
 
 # this is an HTML content for the front-page
 #. Default: "urban"
-#: ../setuphandlers.py:1002
+#: ../setuphandlers.py:1003
 msgid "front_page_descr"
 msgstr "Bienvenue sur le site vous permettant d'utiliser la gestion des permis d'urbanisme"
 
 # this is an HTML content for the front-page
 #. Default: "urban"
-#: ../setuphandlers.py:1003
+#: ../setuphandlers.py:1004
 msgid "front_page_text"
 msgstr "<p>L'application intègre la gestion des permis d'urbanisme, d'urbanisation, des déclarations, divisions notariales, CU1, CU2, lettres d'informations notariales, rendez-vous, avant-projets et déclarations environnementales :</p><ul><li>gestion de la demande</li><li>gestion des demandeurs, architectes, agents traitants, ...</li><li>production des documents</li><li>workflow de suivi de la demande</li><li>cartographie avec calcul du rayon de 50m, visualisation des parcelles, ...</li><li>échéancier</li><li>...</li></ul><p><a href='urban'>Cliquez ici pour accéder à l'application</a></p><p class='discreet'>Vous devez disposer d'un nom d'utilisateur et d'un mot de passe pour accéder à l'application</p>"
 
 # title of the front-page
 #. Default: "urban"
-#: ../setuphandlers.py:1001
+#: ../setuphandlers.py:1002
 msgid "front_page_title"
 msgstr "Gestion de l'Urbanisme"
 
 msgid "ftSolicitOpinionsTo_folder_title"
 msgstr "Instances sollicitées par le FT"
 
-#: ../UrbanEvent.py:1028
+#: ../UrbanEvent.py:1084
 msgid "full_transfer"
 msgstr "Complet"
 
@@ -2346,13 +2460,13 @@ msgid "generate_a_linked_doc"
 msgstr "Générer un document lié au dossier"
 
 #. Default: "urban"
-#: ../setuphandlers.py:1146
+#: ../setuphandlers.py:1147
 msgid "geometricians_folder_title"
 msgstr "Géomètres"
 
 #. Default: "Global templates"
 #: ../browser/templates/templatessummary.pt:32
-#: ../setuphandlers.py:926
+#: ../setuphandlers.py:927
 msgid "globaltemplates_folder_title"
 msgstr "Modèles généraux"
 
@@ -2379,7 +2493,7 @@ msgstr "Paramètres logements"
 msgid "inadmissibilityreasons_folder_title"
 msgstr "Motifs d'irrecevabilité"
 
-#: ../interfaces.py:725
+#: ../interfaces.py:793
 msgid "inquiries planned for claimants imports"
 msgstr "enquêtes prévues pour les importations de demandeurs"
 
@@ -2598,11 +2712,11 @@ msgstr "Particularités du bien (urbanisme)"
 msgid "lotusages_folder_title"
 msgstr "Destination"
 
-#: ../interfaces.py:691
+#: ../interfaces.py:759
 msgid "mailings planned"
 msgstr "envois prévus"
 
-#: ../interfaces.py:714
+#: ../interfaces.py:782
 msgid "mailings planned for radius search"
 msgstr "envois prévus pour la recherche par rayon"
 
@@ -2641,6 +2755,12 @@ msgstr "${name}, domicilié ${address}"
 msgid "miscdemand_urbanconfig_title"
 msgstr "Paramètres des 'divers'"
 
+msgid "miscdemandenvironment_urbanconfig_title"
+msgstr ""
+
+msgid "miscdemandenvironments"
+msgstr ""
+
 msgid "miscdemands"
 msgstr "Divers"
 
@@ -2675,7 +2795,7 @@ msgstr "Pluriel"
 msgid "multiplicity_single"
 msgstr "Singulier"
 
-#: ../browser/cron/notice.py:111
+#: ../browser/cron/notice.py:568
 msgid "municipality"
 msgstr "Commune"
 
@@ -2723,7 +2843,7 @@ msgid "not_permitted_to_add_urbanevent"
 msgstr "Vous ne pouvez pas générer de documents"
 
 #. Default: "urban"
-#: ../setuphandlers.py:1165
+#: ../setuphandlers.py:1166
 msgid "notaries_folder_title"
 msgstr "Notaires"
 
@@ -2767,7 +2887,7 @@ msgid "outdated_parcels_in_use"
 msgstr "Permis en cours contenant une parcelle à mettre jour"
 
 #. Default: "Outside catchment"
-#: ../content/licence/GenericLicence.py:1638
+#: ../content/licence/GenericLicence.py:1639
 msgid "outside_catchment"
 msgstr "Hors captage"
 
@@ -2775,7 +2895,7 @@ msgid "parcelLinkedLicences"
 msgstr "Dossier(s) lié(s)"
 
 #. Default: "urban"
-#: ../setuphandlers.py:1184
+#: ../setuphandlers.py:1185
 msgid "parcellings_folder_title"
 msgstr "Lotissements"
 
@@ -2785,7 +2905,7 @@ msgstr "Paramètres des Permis d'urbanisation"
 msgid "parceloutlicences"
 msgstr "Permis d'urbanisation"
 
-#: ../UrbanEvent.py:1029
+#: ../UrbanEvent.py:1085
 msgid "partial_transfer"
 msgstr "Partiel"
 
@@ -2864,6 +2984,7 @@ msgstr "RCU"
 
 #. Default: "Lire la suite"
 #: ../browser/templates/urbaneventmacros.pt:40
+#: ../viewlets/templates/notice_transmit_state.pt:50
 msgid "read_more"
 msgstr "Lire la suite"
 
@@ -2980,10 +3101,6 @@ msgstr "SSC"
 msgid "stop_worksite"
 msgstr "Arrêt de chantier"
 
-#: ../browser/cron/notice.py:369
-msgid "street"
-msgstr "rue"
-
 #. Default: "When adding manually a new street, please let the default value"
 #: Street.py
 msgid "street_best_address_key_descr"
@@ -3010,7 +3127,7 @@ msgid "subdivision_fieldset_legend"
 msgstr "Lotissement"
 
 #. Default: "Supervision area"
-#: ../content/licence/GenericLicence.py:1637
+#: ../content/licence/GenericLicence.py:1638
 msgid "supervision_area"
 msgstr "Zone de surveillance"
 
@@ -3043,7 +3160,7 @@ msgstr "Liste des modèles définis dans la configuration"
 msgid "tenants"
 msgstr "Locataires"
 
-#: ../UrbanEvent.py:1002
+#: ../UrbanEvent.py:1058
 #: ../content/UrbanEventInspectionReport.py:164
 #: ../dashboard/vocabularies.py:69
 msgid "ticket"
@@ -3073,14 +3190,14 @@ msgstr "Liste des sentiers et chemins vicinaux de la commune"
 msgid "transfer_dates"
 msgstr "Envoyer les dates d'enquête vers le SPW"
 
-msgid "transfer_decision"
-msgstr "Envoyer la décision vers le SPW"
- 
 msgid "transfer_dates_gesper_ap"
 msgstr "Envoyer les dates d'annonce vers le SPW"
 
 msgid "transfer_dates_gesper_ep"
 msgstr "Envoyer les dates d'enquête vers le SPW"
+
+msgid "transfer_decision"
+msgstr "Envoyer la décision vers le SPW"
 
 msgid "transfer_decision_display"
 msgstr "Envoyer les dates d'affichage vers le SPW"
@@ -3119,26 +3236,27 @@ msgid "transfer_ticket_gesper_ep"
 msgstr "Envoyer le PV et les réclamations vers le SPW"
 
 #. Default: "Action"
-#: ../viewlets/templates/notice_transmit_state.pt:13
+#: ../viewlets/templates/notice_transmit_state.pt:36
 msgid "transmit_action"
 msgstr "Action"
 
 #. Default: "When"
-#: ../viewlets/templates/notice_transmit_state.pt:14
+#: ../viewlets/templates/notice_transmit_state.pt:12
 msgid "transmit_date"
 msgstr "Le"
 
 #. Default: "Form data"
-#: ../viewlets/templates/notice_transmit_state.pt:17
+#: ../viewlets/templates/notice_transmit_state.pt:38
 msgid "transmit_form_data"
 msgstr "Données du formulaire"
- 
+
 #. Default: "Type"
+#: ../viewlets/templates/notice_transmit_state.pt:13
 msgid "transmit_type"
 msgstr "Type"
 
 #. Default: "User"
-#: ../viewlets/templates/notice_transmit_state.pt:15
+#: ../viewlets/templates/notice_transmit_state.pt:35
 msgid "transmit_user"
 msgstr "Par"
 
@@ -3148,7 +3266,7 @@ msgstr "Paramètres des permis uniques"
 msgid "units_folder_title"
 msgstr "Unités"
 
-#: ../content/licence/RoadDecree.py:285
+#: ../content/licence/RoadDecree.py:290
 msgid "unknown"
 msgstr "Non déterminé"
 
@@ -3247,7 +3365,7 @@ msgstr "Chercher dans les anciennes parcelles (Par référence cadastrale unique
 msgid "urban_button_search"
 msgstr "Recherche"
 
-#: ../browser/contactview.py:133
+#: ../browser/contactview.py:134
 msgid "urban_claimant_already_exists"
 msgstr "Ce réclamant existe déjà!"
 
@@ -3261,7 +3379,7 @@ msgid "urban_descr_states_to_end_all_tasks"
 msgstr "Sélectionnez les états pour lesquels toutes les tâches se terminent."
 
 #. Default: "Number of the lots, ..."
-#: ../content/licence/GenericLicence.py:834
+#: ../content/licence/GenericLicence.py:835
 msgid "urban_descr_subdivisionDetails"
 msgstr "Numéro des lots, ..."
 
@@ -3332,7 +3450,7 @@ msgstr "Si ce champ n'est pas rempli, l'identifiant de ce terme sera utilisé"
 msgid "urban_help_townshipCouncilFolder"
 msgstr "Si coché, un paragraphe supplémentaire apparaîtra dans le permis"
 
-#: ../browser/urbaneventviews.py:531
+#: ../browser/urbaneventviews.py:582
 msgid "urban_imported_recipients"
 msgstr "Destinataires importés"
 
@@ -3357,22 +3475,22 @@ msgid "urban_label_LinkedOpinionRequestEvent"
 msgstr "Événement de demande d'avis lié"
 
 #. Default: "Prenu"
-#: ../content/licence/GenericLicence.py:1043
+#: ../content/licence/GenericLicence.py:1044
 msgid "urban_label_PRenU"
 msgstr "Périmètre de Rénovation Urbaine"
 
 #. Default: "Prevu"
-#: ../content/licence/GenericLicence.py:1065
+#: ../content/licence/GenericLicence.py:1066
 msgid "urban_label_PRevU"
 msgstr "Périmètre de Revitalisation Urbaine"
 
 #. Default: "Rcu"
-#: ../content/licence/GenericLicence.py:1021
+#: ../content/licence/GenericLicence.py:1022
 msgid "urban_label_RCU"
 msgstr "Guide Communal d'Urbanisme"
 
 #. Default: "sar"
-#: ../content/licence/GenericLicence.py:900
+#: ../content/licence/GenericLicence.py:901
 msgid "urban_label_SAR"
 msgstr "Périmètre d'un site à réaménager "
 
@@ -3394,7 +3512,7 @@ msgid "urban_label_SDC_divergence"
 msgstr "dossier en écart au Schéma de développement communal"
 
 #. Default: "Ssc"
-#: ../content/licence/GenericLicence.py:999
+#: ../content/licence/GenericLicence.py:1000
 msgid "urban_label_SSC"
 msgstr "Schéma de Développement Communal (SDC)"
 
@@ -3431,14 +3549,14 @@ msgid "urban_label_additionalHabitationsGiven"
 msgstr "Nombre de logements octroyés"
 
 #. Default: "Additionallegalconditions"
-#: ../content/licence/CODT_UniqueLicence.py:184
-#: ../content/licence/EnvironmentBase.py:158
-#: ../content/licence/GenericLicence.py:1408
+#: ../content/licence/CODT_UniqueLicence.py:185
+#: ../content/licence/EnvironmentBase.py:171
+#: ../content/licence/GenericLicence.py:1409
 msgid "urban_label_additionalLegalConditions"
 msgstr "Conditions intégrales et sectorielles supplémentaires"
 
 #. Default: "Additionalreference"
-#: ../content/licence/GenericLicence.py:257
+#: ../content/licence/GenericLicence.py:258
 msgid "urban_label_additionalReference"
 msgstr "Référence supplémentaire"
 
@@ -3459,17 +3577,17 @@ msgid "urban_label_adr2"
 msgstr "Rue et numéro (cadastre)"
 
 #. Default: "Adviceagreementlevel"
-#: ../UrbanEvent.py:221
+#: ../UrbanEvent.py:237
 msgid "urban_label_adviceAgreementLevel"
 msgstr "Niveau de l'avis"
 
 #. Default: "Airportnoisezone"
-#: ../content/licence/GenericLicence.py:1133
+#: ../content/licence/GenericLicence.py:1134
 msgid "urban_label_airportNoiseZone"
 msgstr "Zones de bruit de l'aéroport"
 
 #. Default: "Airportnoisezonedetails"
-#: ../content/licence/GenericLicence.py:1144
+#: ../content/licence/GenericLicence.py:1145
 msgid "urban_label_airportNoiseZoneDetails"
 msgstr "Détails concernant les zones de bruit de l'aéroport"
 
@@ -3484,25 +3602,25 @@ msgid "urban_label_alsoCalled"
 msgstr "Synonymes"
 
 #. Default: "Amount_collected"
-#: ../UrbanEvent.py:416
+#: ../UrbanEvent.py:432
 msgid "urban_label_amount_collected"
 msgstr "Montant perçu"
 
 #. Default: "Analysis"
-#: ../UrbanEvent.py:261
+#: ../UrbanEvent.py:277
 msgid "urban_label_analysis"
 msgstr "Analyse"
 
 #. Default: "Annonceddelay"
 #: ../content/licence/BaseBuildLicence.py:200
-#: ../content/licence/EnvironmentBase.py:234
+#: ../content/licence/EnvironmentBase.py:247
 #: ../content/licence/UrbanCertificateBase.py:331
 msgid "urban_label_annoncedDelay"
 msgstr "Délai annoncé"
 
 #. Default: "Annonceddelaydetails"
 #: ../content/licence/BaseBuildLicence.py:212
-#: ../content/licence/EnvironmentBase.py:246
+#: ../content/licence/EnvironmentBase.py:259
 #: ../content/licence/UrbanCertificateBase.py:343
 msgid "urban_label_annoncedDelayDetails"
 msgstr "Détails concernant le délai annoncé"
@@ -3523,7 +3641,7 @@ msgid "urban_label_applicants"
 msgstr "Demandeur"
 
 #. Default: "Applicationreasons"
-#: ../content/licence/EnvironmentBase.py:172
+#: ../content/licence/EnvironmentBase.py:185
 msgid "urban_label_applicationReasons"
 msgstr "Motif de la demande"
 
@@ -3534,7 +3652,7 @@ msgstr "Date d'approbation"
 
 #. Default: "Archeological_site"
 #: ../content/licence/CODT_BaseBuildLicence.py:316
-#: ../content/licence/Division.py:154
+#: ../content/licence/Division.py:152
 #: ../content/licence/EnvClassThree.py:233
 msgid "urban_label_archeological_site"
 msgstr "Site archéologique"
@@ -3547,7 +3665,7 @@ msgid "urban_label_architects"
 msgstr "Architecte(s)"
 
 #. Default: "Areparcelsverified"
-#: ../content/licence/GenericLicence.py:1193
+#: ../content/licence/GenericLicence.py:1194
 msgid "urban_label_areParcelsVerified"
 msgstr "Les parcelles ont été vérifiées ?"
 
@@ -3572,13 +3690,13 @@ msgid "urban_label_asyncInquiryRadius"
 msgstr "Délayer les rayons d'enquêtes importants"
 
 #. Default: "Auditiondate"
-#: ../UrbanEvent.py:147
+#: ../UrbanEvent.py:163
 msgid "urban_label_auditionDate"
 msgstr "Date de la séance d'audition"
 
 #. Default: "Authority"
-#: ../content/licence/CODT_UniqueLicence.py:101
-#: ../content/licence/EnvironmentLicence.py:180
+#: ../content/licence/CODT_UniqueLicence.py:102
+#: ../content/licence/EnvironmentLicence.py:181
 #: ../content/licence/UniqueLicence.py:80
 msgid "urban_label_authority"
 msgstr "Autorité compétente"
@@ -3594,12 +3712,12 @@ msgid "urban_label_availableParkings"
 msgstr "Place de parkings disponibles"
 
 #. Default: "Bank_account"
-#: ../UrbanEvent.py:402
+#: ../UrbanEvent.py:418
 msgid "urban_label_bank_account"
 msgstr "N° de compte"
 
 #. Default: "Bank_account_owner"
-#: ../UrbanEvent.py:409
+#: ../UrbanEvent.py:425
 msgid "urban_label_bank_account_owner"
 msgstr "Titulaire du compte"
 
@@ -3624,6 +3742,7 @@ msgid "urban_label_bestAddressKey"
 msgstr "Clé BestAddress"
 
 #. Default: "Bis"
+#: ../browser/cron/notice.py:546
 #: ../browser/templates/searchparcels.pt:111
 msgid "urban_label_bis"
 msgstr "Bis"
@@ -3634,13 +3753,13 @@ msgid "urban_label_bound_inspection"
 msgstr "Dossier d'inspection lié"
 
 #. Default: "Bound licence"
-#: ../content/licence/RoadDecree.py:66
+#: ../content/licence/RoadDecree.py:68
 msgid "urban_label_bound_licence"
 msgstr "Dossier lié"
 
 #. Default: "Bound licences"
 #: ../content/licence/CODT_BaseBuildLicence.py:548
-#: ../content/licence/EnvironmentLicence.py:268
+#: ../content/licence/EnvironmentLicence.py:269
 #: ../content/licence/Inspection.py:165
 msgid "urban_label_bound_licences"
 msgstr "Dossiers liés"
@@ -3652,17 +3771,17 @@ msgid "urban_label_box"
 msgstr "Boîte"
 
 #. Default: "buildingPart"
-#: ../content/licence/Housing.py:53
+#: ../content/licence/Housing.py:54
 msgid "urban_label_buildingPart"
 msgstr "Partie de l'immeuble concernée"
 
 #. Default: "buildingType"
-#: ../content/licence/Housing.py:41
+#: ../content/licence/Housing.py:42
 msgid "urban_label_buildingType"
 msgstr "Nature de l'immeuble"
 
 #. Default: "Businessdescription"
-#: ../content/licence/EnvironmentBase.py:209
+#: ../content/licence/EnvironmentBase.py:222
 msgid "urban_label_businessDescription"
 msgstr "Description de l'exploitation"
 
@@ -3672,17 +3791,17 @@ msgstr "Adresse de l'exploitation"
 
 #. Default: "Old business location"
 #: ../browser/licence/templates/worklocation_macro.pt:39
-#: ../content/licence/EnvironmentBase.py:197
+#: ../content/licence/EnvironmentBase.py:210
 msgid "urban_label_businessOldLocation"
 msgstr "Ancienne adresse de l'exploitation"
 
 #. Default: "Catchmentarea"
-#: ../content/licence/GenericLicence.py:532
+#: ../content/licence/GenericLicence.py:533
 msgid "urban_label_catchmentArea"
 msgstr "Zone de captage"
 
 #. Default: "Catchmentareadetails"
-#: ../content/licence/GenericLicence.py:542
+#: ../content/licence/GenericLicence.py:543
 msgid "urban_label_catchmentAreaDetails"
 msgstr "Détails concernant la zone de captage"
 
@@ -3692,9 +3811,14 @@ msgid "urban_label_category"
 msgstr "Catégorie"
 
 #. Default: "Centrality"
-#: ../content/licence/GenericLicence.py:726
+#: ../content/licence/GenericLicence.py:727
 msgid "urban_label_centrality"
 msgstr "Centralité"
+
+#. Default: "Cessiontype"
+#: ../UrbanEvent.py:622
+msgid "urban_label_cessionType"
+msgstr "Type de cession"
 
 #. Default: "Changes"
 #: PcaTerm.py
@@ -3707,7 +3831,8 @@ msgid "urban_label_changesDescription"
 msgstr "Modifications du lotissement"
 
 #. Default: "City"
-#: ../content/licence/EnvClassBordering.py:45
+#: ../content/licence/CODT_UniqueBorderingLicence.py:43
+#: ../content/licence/EnvClassBordering.py:46
 msgid "urban_label_city"
 msgstr "Localité"
 
@@ -3722,7 +3847,7 @@ msgid "urban_label_claimDate"
 msgstr "Date de réception"
 
 #. Default: "Claimendsdate"
-#: ../content/UrbanEventInquiry.py:110
+#: ../content/UrbanEventInquiry.py:131
 msgid "urban_label_claimEndSDate"
 msgstr "Date de fin de la séance de réclamations"
 
@@ -3737,19 +3862,19 @@ msgid "urban_label_claimingText"
 msgstr "Texte de la réclamation"
 
 #. Default: "Claimsdate"
-#: ../content/UrbanEventInquiry.py:99
+#: ../content/UrbanEventInquiry.py:120
 msgid "urban_label_claimsDate"
 msgstr "Date de début de la séance de réclamations"
 
 #. Default: "Claimssynthesis"
-#: ../content/licence/CODT_UniqueLicence.py:212
-#: ../content/licence/EnvironmentLicence.py:279
-#: ../content/licence/GenericLicence.py:1422
+#: ../content/licence/CODT_UniqueLicence.py:213
+#: ../content/licence/EnvironmentLicence.py:280
+#: ../content/licence/GenericLicence.py:1423
 msgid "urban_label_claimsSynthesis"
 msgstr "Synthèse des réclamations"
 
 #. Default: "Claimstext"
-#: ../content/UrbanEventInquiry.py:118
+#: ../content/UrbanEventInquiry.py:139
 msgid "urban_label_claimsText"
 msgstr "Texte des réclamations"
 
@@ -3760,7 +3885,7 @@ msgstr "Classe"
 
 #. Default: "Classification_order_scope"
 #: ../content/licence/CODT_BaseBuildLicence.py:445
-#: ../content/licence/Division.py:283
+#: ../content/licence/Division.py:281
 #: ../content/licence/EnvClassThree.py:362
 msgid "urban_label_classification_order_scope"
 msgstr "Portée de l'arrêté de classement"
@@ -3771,7 +3896,7 @@ msgid "urban_label_collegeHolidays"
 msgstr "Vacances du Collège"
 
 #. Default: "Collegeopinion"
-#: ../UrbanEvent.py:175
+#: ../UrbanEvent.py:191
 msgid "urban_label_collegeOpinion"
 msgstr "Avis du collège"
 
@@ -3794,9 +3919,9 @@ msgid "urban_label_comments"
 msgstr "Commentaires"
 
 #. Default: "Commentsonspwopinion"
-#: ../content/licence/CODT_UniqueLicence.py:237
-#: ../content/licence/EnvironmentLicence.py:304
-#: ../content/licence/GenericLicence.py:1447
+#: ../content/licence/CODT_UniqueLicence.py:238
+#: ../content/licence/EnvironmentLicence.py:305
+#: ../content/licence/GenericLicence.py:1448
 msgid "urban_label_commentsOnSPWOpinion"
 msgstr "Commentaires sur la décision du SPW"
 
@@ -3806,17 +3931,17 @@ msgstr "Commentaires sur le projet de décision"
 
 #. Default: "Communal_inventory"
 #: ../content/licence/CODT_BaseBuildLicence.py:354
-#: ../content/licence/Division.py:192
+#: ../content/licence/Division.py:190
 #: ../content/licence/EnvClassThree.py:271
 msgid "urban_label_communal_inventory"
 msgstr "Inventaire communal"
 
-#: ../content/licence/EnvironmentLicence.py:505
+#: ../content/licence/EnvironmentLicence.py:506
 msgid "urban_label_complement"
 msgstr "Compléments"
 
 #. Default: "Complementary Delay"
-#: ../content/licence/GenericLicence.py:326
+#: ../content/licence/GenericLicence.py:327
 msgid "urban_label_complementary_delay"
 msgstr "Prorogation complémentaire"
 
@@ -3826,12 +3951,12 @@ msgid "urban_label_composition"
 msgstr "Composition"
 
 #. Default: "concentratedrunoffsrisk"
-#: ../content/licence/GenericLicence.py:580
+#: ../content/licence/GenericLicence.py:581
 msgid "urban_label_concentratedRunoffSRisk"
 msgstr "Risque de ruissellement concentré"
 
 #. Default: "concentratedrunoffsriskdetails"
-#: ../content/licence/GenericLicence.py:596
+#: ../content/licence/GenericLicence.py:597
 msgid "urban_label_concentratedRunoffSRiskDetails"
 msgstr "Détails concernant le risque de ruissellement concentré"
 
@@ -3841,14 +3966,14 @@ msgid "urban_label_concernedOutsideDirections"
 msgstr "Directions extérieures concernées"
 
 #. Default: "Concertationdate"
-#: ../content/UrbanEventInquiry.py:131
+#: ../content/UrbanEventInquiry.py:162
 msgid "urban_label_concertationDate"
 msgstr "Date de réunion de concertation"
 
 #. Default: "Conclusions"
-#: ../content/licence/CODT_UniqueLicence.py:250
-#: ../content/licence/EnvironmentLicence.py:317
-#: ../content/licence/GenericLicence.py:1460
+#: ../content/licence/CODT_UniqueLicence.py:251
+#: ../content/licence/EnvironmentLicence.py:318
+#: ../content/licence/GenericLicence.py:1461
 msgid "urban_label_conclusions"
 msgstr "Conclusions"
 
@@ -3908,7 +4033,7 @@ msgid "urban_label_coupleperson2name"
 msgstr "Nom personne 2"
 
 #. Default: "COVID19"
-#: ../content/licence/GenericLicence.py:1301
+#: ../content/licence/GenericLicence.py:1302
 msgid "urban_label_covid"
 msgstr "COVID-19"
 
@@ -3923,22 +4048,22 @@ msgid "urban_label_d67copat"
 msgstr "D.67 CoPat"
 
 #. Default: "DeadEndBuilding"
-#: ../content/licence/GenericLicence.py:1293
+#: ../content/licence/GenericLicence.py:1294
 msgid "urban_label_deadEndBuilding"
 msgstr "Immeuble en impasse"
 
 #. Default: "Decision"
-#: ../UrbanEvent.py:165
+#: ../UrbanEvent.py:181
 msgid "urban_label_decision"
 msgstr "Décision"
 
 #. Default: "Decisiondate"
-#: ../UrbanEvent.py:158
+#: ../UrbanEvent.py:174
 msgid "urban_label_decisionDate"
 msgstr "Date de la décision"
 
 #. Default: "Decisionproject"
-#: ../UrbanEvent.py:446
+#: ../UrbanEvent.py:462
 msgid "urban_label_decisionProject"
 msgstr "Projet de décision"
 
@@ -3948,12 +4073,12 @@ msgid "urban_label_decisionTerm"
 msgstr "Décision"
 
 #. Default: "Decisiontext"
-#: ../UrbanEvent.py:186
+#: ../UrbanEvent.py:202
 msgid "urban_label_decisionText"
 msgstr "Détails de la décision"
 
 #. Default: "DecisionalDelay"
-#: ../content/licence/RoadDecree.py:118
+#: ../content/licence/RoadDecree.py:120
 msgid "urban_label_decisional_delay"
 msgstr "Délai de décision du conseil"
 
@@ -3982,7 +4107,7 @@ msgstr "Agent traitant par défaut"
 
 #. Default: "Delay"
 #: ../ComplementaryDelayTerm.py:34
-#: ../UrbanEvent.py:539
+#: ../UrbanEvent.py:555
 #: ../content/UrbanEventInspectionReport.py:123
 msgid "urban_label_delay"
 msgstr "Délai"
@@ -4003,7 +4128,7 @@ msgid "urban_label_delayComputation"
 msgstr "Calcul de la date limite"
 
 #. Default: "Delegatesignatures"
-#: ../UrbanEvent.py:382
+#: ../UrbanEvent.py:398
 msgid "urban_label_delegateSignatures"
 msgstr "Déléguer la signature à"
 
@@ -4018,7 +4143,7 @@ msgid "urban_label_denomination"
 msgstr "Dénomination ou raison sociale"
 
 #. Default: "Deposittype"
-#: ../UrbanEvent.py:87
+#: ../UrbanEvent.py:103
 #: ../content/licence/EnvClassThree.py:154
 msgid "urban_label_depositType"
 msgstr "Type de dépôt"
@@ -4034,14 +4159,14 @@ msgid "urban_label_derogationDetails"
 msgstr "Détails concernant les dérogations"
 
 #. Default: "Description"
-#: ../UrbanEvent.py:457
-#: ../content/licence/EnvironmentBase.py:321
-#: ../content/licence/GenericLicence.py:385
+#: ../UrbanEvent.py:473
+#: ../content/licence/EnvironmentBase.py:334
+#: ../content/licence/GenericLicence.py:386
 msgid "urban_label_description"
 msgstr "Observations"
 
 #. Default: "dgrim"
-#: ../content/licence/GenericLicence.py:1250
+#: ../content/licence/GenericLicence.py:1251
 msgid "urban_label_dgrim"
 msgstr "Puits de mines (DGRIM)"
 
@@ -4056,12 +4181,12 @@ msgid "urban_label_dispatchSInformation"
 msgstr "Informations de dispatch"
 
 #. Default: "Displaydate"
-#: ../UrbanEvent.py:427
+#: ../UrbanEvent.py:443
 msgid "urban_label_displayDate"
 msgstr "Date d'affichage"
 
 #. Default: "Displaydateiend"
-#: ../UrbanEvent.py:438
+#: ../UrbanEvent.py:454
 msgid "urban_label_displayDateEnd"
 msgstr "Date de fin d'affichage"
 
@@ -4081,6 +4206,7 @@ msgid "urban_label_divergenceDetails"
 msgstr "Détails concernant l'écart"
 
 #. Default: "Division"
+#: ../browser/cron/notice.py:538
 #: ../browser/templates/searchparcels.pt:65
 msgid "urban_label_division"
 msgstr "Division"
@@ -4122,42 +4248,42 @@ msgid "urban_label_endValidity"
 msgstr "Fin de validité"
 
 #. Default: "enoughRoadEquipment"
-#: ../content/licence/GenericLicence.py:919
+#: ../content/licence/GenericLicence.py:920
 msgid "urban_label_enoughRoadEquipment"
 msgstr "Voirie suffisamment équipée"
 
 #. Default: "Enoughroadequipmentdetails"
-#: ../content/licence/GenericLicence.py:929
+#: ../content/licence/GenericLicence.py:930
 msgid "urban_label_enoughRoadEquipmentDetails"
 msgstr "Détails concernant l'équipement suffisant de la voirie"
 
 #. Default: "Environmenttechnicaladviceafterinquiry"
-#: ../content/licence/CODT_UniqueLicence.py:223
-#: ../content/licence/EnvironmentLicence.py:290
-#: ../content/licence/GenericLicence.py:1433
+#: ../content/licence/CODT_UniqueLicence.py:224
+#: ../content/licence/EnvironmentLicence.py:291
+#: ../content/licence/GenericLicence.py:1434
 msgid "urban_label_environmentTechnicalAdviceAfterInquiry"
 msgstr "Avis technique après enquête (environnement)"
 
 #. Default: "Environmenttechnicalremarks"
-#: ../content/licence/CODT_UniqueLicence.py:261
-#: ../content/licence/EnvironmentBase.py:334
-#: ../content/licence/GenericLicence.py:1471
+#: ../content/licence/CODT_UniqueLicence.py:262
+#: ../content/licence/EnvironmentBase.py:347
+#: ../content/licence/GenericLicence.py:1472
 msgid "urban_label_environmentTechnicalRemarks"
 msgstr "Observations"
 
 #. Default: "Equipmentandroadrequirements"
-#: ../content/licence/GenericLicence.py:677
+#: ../content/licence/GenericLicence.py:678
 msgid "urban_label_equipmentAndRoadRequirements"
 msgstr "Prescriptions relatives à la voirie et aux équipements"
 
 # UrbanEvent
 #. Default: "Eventdate"
-#: ../UrbanEvent.py:80
+#: ../UrbanEvent.py:96
 msgid "urban_label_eventDate"
 msgstr "Date"
 
 #. Default: "Destinataire"
-#: ../UrbanEvent.py:271
+#: ../UrbanEvent.py:287
 msgid "urban_label_eventRecipient"
 msgstr "Destinataire du document"
 
@@ -4176,12 +4302,12 @@ msgid "urban_label_exemptFDArticleModifiedBp"
 msgstr "Dispense d'avis FD avec plans modificatifs"
 
 #. Default: "Explanationendsdate"
-#: ../content/UrbanEventInquiry.py:86
+#: ../content/UrbanEventInquiry.py:107
 msgid "urban_label_explanationEndSDate"
 msgstr "Date de fin de la séance d'explications"
 
 #. Default: "Explanationstartsdate"
-#: ../content/UrbanEventInquiry.py:73
+#: ../content/UrbanEventInquiry.py:94
 msgid "urban_label_explanationStartSDate"
 msgstr "Date de début de la séance d'explications"
 
@@ -4191,11 +4317,12 @@ msgid "urban_label_explanationsDate"
 msgstr "Date de debut de la séance d'explications"
 
 #. Default: "Exploitationcondition"
-#: ../EnvironmentRubricTerm.py:52
+#: ../EnvironmentRubricTerm.py:53
 msgid "urban_label_exploitationCondition"
 msgstr "Condition d'exploitation liée"
 
 #. Default: "Explosive Possession Reference"
+#: ../content/licence/Article65.py:38
 #: ../content/licence/EnvClassOne.py:35
 #: ../content/licence/EnvClassTwo.py:45
 msgid "urban_label_explosive_reference"
@@ -4207,22 +4334,23 @@ msgid "urban_label_exponent"
 msgstr "Exposant"
 
 #. Default: "Exposant"
+#: ../browser/cron/notice.py:548
 #: ../browser/templates/searchparcels.pt:125
 msgid "urban_label_exposant"
 msgstr "Exposant"
 
 #. Default: "expropriation"
-#: ../content/licence/GenericLicence.py:860
+#: ../content/licence/GenericLicence.py:861
 msgid "urban_label_expropriation"
 msgstr "Plan d'expropriation"
 
 #. Default: "Expropriationdetails"
-#: ../content/licence/GenericLicence.py:868
+#: ../content/licence/GenericLicence.py:869
 msgid "urban_label_expropriationDetails"
 msgstr "Détails concernant le plan d'expropriation"
 
 #. Default: "Advice"
-#: ../UrbanEvent.py:239
+#: ../UrbanEvent.py:255
 #: ../browser/licence/templates/licencetabsmacros.pt:497
 msgid "urban_label_externalDecision"
 msgstr " Avis"
@@ -4243,22 +4371,22 @@ msgid "urban_label_financial_caution"
 msgstr "Garantie financière"
 
 #. Default: "Floodinglevel"
-#: ../content/licence/GenericLicence.py:654
+#: ../content/licence/GenericLicence.py:655
 msgid "urban_label_floodingLevel"
 msgstr "Zone inondable (Fiche Voirie)"
 
 #. Default: "Floodingleveldetails"
-#: ../content/licence/GenericLicence.py:664
+#: ../content/licence/GenericLicence.py:665
 msgid "urban_label_floodingLevelDetails"
 msgstr "Détails concernant la zone inondable"
 
 #. Default: "Foldercategory"
-#: ../content/licence/GenericLicence.py:290
+#: ../content/licence/GenericLicence.py:291
 msgid "urban_label_folderCategory"
 msgstr "Type de dossier"
 
 #. Default: "Foldercategorytownship"
-#: ../content/licence/GenericLicence.py:1175
+#: ../content/licence/GenericLicence.py:1176
 msgid "urban_label_folderCategoryTownship"
 msgstr "Catégorie du dossier communal"
 
@@ -4271,27 +4399,27 @@ msgid "urban_label_folderReference"
 msgstr "Numéro de dossier"
 
 #. Default: "Foldertendency"
-#: ../content/licence/CODT_UniqueLicence.py:113
+#: ../content/licence/CODT_UniqueLicence.py:114
 msgid "urban_label_folderTendency"
 msgstr "Tendance du dossier"
 
 #. Default: "Folderzone"
-#: ../content/licence/GenericLicence.py:763
+#: ../content/licence/GenericLicence.py:764
 msgid "urban_label_folderZone"
 msgstr "Zonage au plan de secteur"
 
 #. Default: "Folderzonedetails"
-#: ../content/licence/GenericLicence.py:774
+#: ../content/licence/GenericLicence.py:775
 msgid "urban_label_folderZoneDetails"
 msgstr "Détails concernant le zonage"
 
 #. Default: "Foldermanagers"
-#: ../content/licence/GenericLicence.py:1206
+#: ../content/licence/GenericLicence.py:1207
 msgid "urban_label_foldermanagers"
 msgstr "Agent(s) traitant(s)"
 
 #. Default: "Followup_proposition"
-#: ../UrbanEvent.py:515
+#: ../UrbanEvent.py:531
 #: ../content/UrbanEventInspectionReport.py:99
 msgid "urban_label_followup_proposition"
 msgstr "Proposition de suivi"
@@ -4302,8 +4430,8 @@ msgid "urban_label_form_composition"
 msgstr "Composition (formulaire(s) de demande)"
 
 #. Default: "Ftsolicitopinionsto"
-#: ../content/licence/CODT_UniqueLicence.py:124
-#: ../content/licence/EnvironmentLicence.py:249
+#: ../content/licence/CODT_UniqueLicence.py:125
+#: ../content/licence/EnvironmentLicence.py:250
 #: ../content/licence/UniqueLicence.py:92
 msgid "urban_label_ftSolicitOpinionsTo"
 msgstr "Instances sollicitées par le FT"
@@ -4314,7 +4442,7 @@ msgid "urban_label_function_department"
 msgstr "Fonction, Département"
 
 #. Default: "Futureroadcoating"
-#: ../content/licence/GenericLicence.py:459
+#: ../content/licence/GenericLicence.py:460
 msgid "urban_label_futureRoadCoating"
 msgstr "Revêtement futur"
 
@@ -4325,7 +4453,7 @@ msgstr "Genre"
 
 #. Default: "General_disposition"
 #: ../content/licence/CODT_BaseBuildLicence.py:460
-#: ../content/licence/Division.py:298
+#: ../content/licence/Division.py:296
 #: ../content/licence/EnvClassThree.py:377
 msgid "urban_label_general_disposition"
 msgstr "Disposition générale"
@@ -4348,12 +4476,12 @@ msgid "urban_label_grade"
 msgstr "Grade"
 
 #. Default: "Groundstatestatus"
-#: ../content/licence/GenericLicence.py:702
+#: ../content/licence/GenericLicence.py:703
 msgid "urban_label_groundStateStatus"
 msgstr "Repris à la banque de données d'état des sols"
 
 #. Default: "Groundstatestatusdetails"
-#: ../content/licence/GenericLicence.py:712
+#: ../content/licence/GenericLicence.py:713
 msgid "urban_label_groundStateStatusDetails"
 msgstr "Détails concernant les données d'état des sols"
 
@@ -4380,7 +4508,7 @@ msgid "urban_label_hasAdditionalConditions"
 msgstr "Des conditions complémentaires sont requises"
 
 #. Default: "Hasenvironmentimpactstudy"
-#: ../content/licence/EnvironmentLicence.py:230
+#: ../content/licence/EnvironmentLicence.py:231
 msgid "urban_label_hasEnvironmentImpactStudy"
 msgstr "Étude d'incidences sur l'environnement"
 
@@ -4419,7 +4547,7 @@ msgid "urban_label_inadmissibilityreasonsDetails"
 msgstr "Détails concernant les motifs d'irrecevabilité"
 
 #. Default: "Infrabel"
-#: ../content/licence/GenericLicence.py:1285
+#: ../content/licence/GenericLicence.py:1286
 msgid "urban_label_infrabel"
 msgstr "Infrabel"
 
@@ -4480,7 +4608,7 @@ msgid "urban_label_investigationDetails"
 msgstr "Observations"
 
 #. Default: "Investigationend"
-#: ../content/UrbanEventInquiry.py:62
+#: ../content/UrbanEventInquiry.py:83
 msgid "urban_label_investigationEnd"
 msgstr "Date de fin"
 
@@ -4495,7 +4623,7 @@ msgid "urban_label_investigationReasons"
 msgstr "Caractéristique du projet (annexe 25)"
 
 #. Default: "Investigationstart"
-#: ../content/UrbanEventInquiry.py:52
+#: ../content/UrbanEventInquiry.py:73
 msgid "urban_label_investigationStart"
 msgstr "Date de début"
 
@@ -4520,12 +4648,12 @@ msgid "urban_label_isDefaultValue"
 msgstr "Est une valeur par défaut"
 
 #. Default: "Isinpca"
-#: ../content/licence/GenericLicence.py:786
+#: ../content/licence/GenericLicence.py:787
 msgid "urban_label_isInPCA"
 msgstr "Le bien se situe dans un SOL"
 
 #. Default: "Isinsubdivision"
-#: ../content/licence/GenericLicence.py:826
+#: ../content/licence/GenericLicence.py:827
 msgid "urban_label_isInSubdivision"
 msgstr "Le bien se situe dans un permis d'urbanisation"
 
@@ -4536,7 +4664,7 @@ msgid "urban_label_isModification"
 msgstr "Modification d'un permis d'urbanisation existant"
 
 #. Default: "Isoptional"
-#: ../UrbanEvent.py:233
+#: ../UrbanEvent.py:249
 msgid "urban_label_isOptional"
 msgstr "Facultatif"
 
@@ -4546,19 +4674,19 @@ msgid "urban_label_isSameAddressAsWorks"
 msgstr "Adresse identique à l'adresse du bien?"
 
 #. Default: "Isseveso"
-#: ../content/licence/EnvironmentLicence.py:241
+#: ../content/licence/EnvironmentLicence.py:242
 msgid "urban_label_isSeveso"
 msgstr "Établissement SEVESO"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:924
 #: ../content/licence/CODT_UrbanCertificateBase.py:80
-#: ../content/licence/Division.py:424
+#: ../content/licence/Division.py:423
 msgid "urban_label_is_in_parceloutlicences"
 msgstr "Le bien se situe dans un permis d'urbanisation"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:934
 #: ../content/licence/CODT_UrbanCertificateBase.py:90
-#: ../content/licence/Division.py:434
+#: ../content/licence/Division.py:433
 msgid "urban_label_is_in_sol"
 msgstr "Le bien se situe dans un SOL"
 
@@ -4568,17 +4696,17 @@ msgid "urban_label_is_internal_service"
 msgstr "Réponse via service interne à la ville"
 
 #. Default: "IsTransferOfLicence"
-#: ../content/licence/EnvironmentBase.py:348
+#: ../content/licence/EnvironmentBase.py:361
 msgid "urban_label_istransferoflicence"
 msgstr "Cession de permis"
 
 #. Default: "Karstconstraints"
-#: ../content/licence/GenericLicence.py:555
+#: ../content/licence/GenericLicence.py:556
 msgid "urban_label_karstConstraints"
 msgstr "Contraintes karstiques"
 
 #. Default: "Karstconstraintsdetails"
-#: ../content/licence/GenericLicence.py:566
+#: ../content/licence/GenericLicence.py:567
 msgid "urban_label_karstConstraintsDetails"
 msgstr "Détails concernant les contraintes karstiques"
 
@@ -4628,7 +4756,7 @@ msgid "urban_label_linkedCU2s"
 msgstr "CU2(s) lié(s) à la parcelle"
 
 #. Default: "Linkedinquiry"
-#: ../content/UrbanEventInquiry.py:163
+#: ../content/UrbanEventInquiry.py:194
 msgid "urban_label_linkedInquiry"
 msgstr "Enquête liée"
 
@@ -4643,8 +4771,7 @@ msgid "urban_label_linked_inquiry"
 msgstr "Enquête liée"
 
 #. Default: "Locality"
-#: Address.py
-#: Contact.py
+#: ../browser/cron/notice.py:565
 msgid "urban_label_locality"
 msgstr "Localité"
 
@@ -4654,7 +4781,7 @@ msgid "urban_label_localityName"
 msgstr "Nom généralement constaté pour le lieu-dit"
 
 #. Default: "Natura2000location"
-#: ../content/licence/EnvironmentBase.py:267
+#: ../content/licence/EnvironmentBase.py:280
 msgid "urban_label_location"
 msgstr "Emplacement"
 
@@ -4664,17 +4791,17 @@ msgid "urban_label_locationDgrneUnderground"
 msgstr "DGRNE Sous-sol (joindre annexe 2 et 3) (Fiche Urbanisme)"
 
 #. Default: "Locationfloodinglevel"
-#: ../content/licence/GenericLicence.py:848
+#: ../content/licence/GenericLicence.py:849
 msgid "urban_label_locationFloodingLevel"
 msgstr "Zone inondable (Fiche Urbanisme)"
 
 #. Default: "Locationmissingparts"
-#: ../content/licence/GenericLicence.py:736
+#: ../content/licence/GenericLicence.py:737
 msgid "urban_label_locationMissingParts"
 msgstr "Pièces manquantes (Fiche Urbanisme)"
 
 #. Default: "Locationmissingpartsdetails"
-#: ../content/licence/GenericLicence.py:749
+#: ../content/licence/GenericLicence.py:750
 msgid "urban_label_locationMissingPartsDetails"
 msgstr "Détails concernant pièces manquantes (Fiche Urbanisme)"
 
@@ -4690,12 +4817,12 @@ msgstr "Détails"
 
 #. Default: "Locationtechnicaladvice"
 #: ../content/licence/BaseBuildLicence.py:445
-#: ../content/licence/EnvironmentBase.py:308
+#: ../content/licence/EnvironmentBase.py:321
 msgid "urban_label_locationTechnicalAdvice"
 msgstr "Avis technique urbanisme"
 
 #. Default: "Environmenttechnicaladviceafterinquiry"
-#: ../content/licence/CODT_UniqueLicence.py:198
+#: ../content/licence/CODT_UniqueLicence.py:199
 #: ../content/licence/UniqueLicence.py:166
 msgid "urban_label_locationTechnicalAdviceAfterInquiry"
 msgstr "Avis technique après enquête (urbanisme)"
@@ -4706,7 +4833,7 @@ msgid "urban_label_locationTechnicalConditions"
 msgstr "Conditions d'octroi du permis"
 
 #. Default: "Locationtechnicalremarks"
-#: ../content/licence/GenericLicence.py:943
+#: ../content/licence/GenericLicence.py:944
 msgid "urban_label_locationTechnicalRemarks"
 msgstr "Remarques techniques (Fiche Urbanisme)"
 
@@ -4716,7 +4843,7 @@ msgid "urban_label_logMapRequests"
 msgstr "Logger les accès à la cartographie avec collective.fingerpointing"
 
 #. Default: "Mainsignatures"
-#: ../UrbanEvent.py:393
+#: ../UrbanEvent.py:409
 msgid "urban_label_mainSignatures"
 msgstr "Signatures principales"
 
@@ -4731,7 +4858,8 @@ msgid "urban_label_managed_by_prosecutor"
 msgstr "Prise en charge procureur"
 
 #. Default: "Manualparcels"
-#: ../content/licence/EnvClassBordering.py:56
+#: ../content/licence/CODT_UniqueBorderingLicence.py:54
+#: ../content/licence/EnvClassBordering.py:57
 msgid "urban_label_manualParcels"
 msgstr "Parcelles"
 
@@ -4747,9 +4875,9 @@ msgid "urban_label_mayNeedLocationLicence"
 msgstr "Possibilité de permis de location"
 
 #. Default: "Minimumlegalconditions"
-#: ../content/licence/CODT_UniqueLicence.py:165
-#: ../content/licence/EnvironmentBase.py:139
-#: ../content/licence/GenericLicence.py:1389
+#: ../content/licence/CODT_UniqueLicence.py:166
+#: ../content/licence/EnvironmentBase.py:152
+#: ../content/licence/GenericLicence.py:1390
 msgid "urban_label_minimumLegalConditions"
 msgstr "Conditions intégrales et sectorielles"
 
@@ -4762,12 +4890,12 @@ msgid "urban_label_missingPartDate"
 msgstr "Date dossier incomplet"
 
 #. Default: "Missingparts"
-#: ../content/licence/GenericLicence.py:344
+#: ../content/licence/GenericLicence.py:345
 msgid "urban_label_missingParts"
 msgstr "Pièces manquantes"
 
 #. Default: "Missingpartsdetails"
-#: ../content/licence/GenericLicence.py:355
+#: ../content/licence/GenericLicence.py:356
 msgid "urban_label_missingPartsDetails"
 msgstr "Détails concernant les pièces manquantes"
 
@@ -4808,19 +4936,24 @@ msgid "urban_label_nationalRegisterperson2"
 msgstr "Registre national personne 2"
 
 #. Default: "Natura2000"
-#: ../content/licence/EnvironmentBase.py:260
+#: ../content/licence/EnvironmentBase.py:273
 msgid "urban_label_natura2000"
 msgstr "Situé en Zone Natura 2000"
 
 #. Default: "Natura2000details"
-#: ../content/licence/EnvironmentBase.py:276
+#: ../content/licence/EnvironmentBase.py:289
 msgid "urban_label_natura2000Details"
 msgstr "Détails concernant la zone Natura 2000"
 
 #. Default: "natura_2000"
-#: ../content/licence/GenericLicence.py:643
+#: ../content/licence/GenericLicence.py:644
 msgid "urban_label_natura_2000"
 msgstr "Périmètre d'un site NATURA 2000 (ou proximité)"
+
+#. Default: "NewOperator"
+#: ../UrbanEvent.py:585
+msgid "urban_label_newOperator"
+msgstr "Nouvel exploitant"
 
 #. Default: "Noapplication"
 #: ../content/licence/BaseBuildLicence.py:284
@@ -4831,28 +4964,22 @@ msgstr "Non applicable"
 #. Default: "Notary(ies)"
 #: ../browser/licence/templates/licencemacros.pt:130
 #: ../content/licence/CODT_UrbanCertificateTwo.py:75
-#: ../content/licence/Division.py:131
+#: ../content/licence/Division.py:129
 msgid "urban_label_notaryContact"
 msgstr "Notaire(s)"
 
-#: ../content/licence/UrbanCertificateBase.py:956
+#: ../content/licence/UrbanCertificateBase.py:957
 msgid "urban_label_notaryReference"
 msgstr "Référence notaire"
 
 #. Default: "Noteworthytrees"
-#: ../content/licence/GenericLicence.py:1239
+#: ../content/licence/GenericLicence.py:1240
 msgid "urban_label_noteworthyTrees"
 msgstr "Arbres et haies remarquables"
 
-#. Default: "noticeId"
-#: ../content/licence/CODT_UniqueLicence.py:275
-#: ../content/licence/EnvClassOne.py:50
-#: ../content/licence/EnvClassTwo.py:60
-msgid "urban_label_noticeId"
-msgstr ""
-
 #. Default: "Number"
-#: ../EnvironmentRubricTerm.py:40
+#: ../EnvironmentRubricTerm.py:41
+#: ../browser/cron/notice.py:574
 msgid "urban_label_number"
 msgstr "Numéro"
 
@@ -4887,12 +5014,12 @@ msgid "urban_label_offense_articles_details"
 msgstr "Détails sur les articles du CoDT visés"
 
 #. Default: "Officecoordinate"
-#: ../UrbanEvent.py:349
+#: ../UrbanEvent.py:365
 msgid "urban_label_officeCoordinate"
 msgstr "Coordonnées du bureau d'études"
 
 #. Default: "Opiniontext"
-#: ../UrbanEvent.py:250
+#: ../UrbanEvent.py:266
 msgid "urban_label_opinionText"
 msgstr "Texte de l'avis / conditions"
 
@@ -4907,7 +5034,7 @@ msgid "urban_label_organization"
 msgstr "Organisation"
 
 #. Default: "other_followup_proposition"
-#: ../UrbanEvent.py:526
+#: ../UrbanEvent.py:542
 #: ../content/UrbanEventInspectionReport.py:110
 msgid "urban_label_other_followup_proposition"
 msgstr "Autre proposition de suivi"
@@ -4925,19 +5052,19 @@ msgid "urban_label_owner"
 msgstr "Propriétaire"
 
 #. Default: "Parcellings"
-#: ../content/licence/GenericLicence.py:1228
+#: ../content/licence/GenericLicence.py:1229
 msgid "urban_label_parcellings"
 msgstr "Permis d'urbanisation"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:923
 #: ../content/licence/CODT_UrbanCertificateBase.py:79
-#: ../content/licence/Division.py:423
+#: ../content/licence/Division.py:422
 msgid "urban_label_parceloutlicences"
 msgstr "Permis d'urbanisation"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:925
 #: ../content/licence/CODT_UrbanCertificateBase.py:81
-#: ../content/licence/Division.py:425
+#: ../content/licence/Division.py:424
 msgid "urban_label_parceloutlicences_details"
 msgstr "Détails sur le permis d'urbanisation"
 
@@ -4952,88 +5079,88 @@ msgid "urban_label_partie"
 msgstr "Partie"
 
 #. Default: "Pash"
-#: ../content/licence/GenericLicence.py:510
+#: ../content/licence/GenericLicence.py:511
 msgid "urban_label_pash"
 msgstr "PASH"
 
 #. Default: "Pashdetails"
-#: ../content/licence/GenericLicence.py:520
+#: ../content/licence/GenericLicence.py:521
 msgid "urban_label_pashDetails"
 msgstr "Détails concernant le PASH"
 
 #. Default: "Patrimony"
 #: ../content/licence/CODT_BaseBuildLicence.py:307
-#: ../content/licence/Division.py:145
+#: ../content/licence/Division.py:143
 #: ../content/licence/EnvClassThree.py:224
 msgid "urban_label_patrimony"
 msgstr "Patrimoine"
 
 #. Default: "Patrimony_analysis"
 #: ../content/licence/CODT_BaseBuildLicence.py:369
-#: ../content/licence/Division.py:207
+#: ../content/licence/Division.py:205
 #: ../content/licence/EnvClassThree.py:286
 msgid "urban_label_patrimony_analysis"
 msgstr "Analyse patrimoine"
 
 #. Default: "Patrimony_archaeological_map"
 #: ../content/licence/CODT_BaseBuildLicence.py:401
-#: ../content/licence/Division.py:239
+#: ../content/licence/Division.py:237
 #: ../content/licence/EnvClassThree.py:318
 msgid "urban_label_patrimony_archaeological_map"
 msgstr "Carte archéologique"
 
 #. Default: "Patrimony_architectural_complex"
 #: ../content/licence/CODT_BaseBuildLicence.py:382
-#: ../content/licence/Division.py:220
+#: ../content/licence/Division.py:218
 #: ../content/licence/EnvClassThree.py:299
 msgid "urban_label_patrimony_architectural_complex"
 msgstr "Ensemble architectural"
 
 #. Default: "Patrimony_monument"
 #: ../content/licence/CODT_BaseBuildLicence.py:423
-#: ../content/licence/Division.py:261
+#: ../content/licence/Division.py:259
 #: ../content/licence/EnvClassThree.py:340
 msgid "urban_label_patrimony_monument"
 msgstr "Monument"
 
 #. Default: "Patrimony_observation"
 #: ../content/licence/CODT_BaseBuildLicence.py:430
-#: ../content/licence/Division.py:268
+#: ../content/licence/Division.py:266
 #: ../content/licence/EnvClassThree.py:347
 msgid "urban_label_patrimony_observation"
 msgstr "Observations"
 
 #. Default: "Patrimony_project_gtoret_1ha"
 #: ../content/licence/CODT_BaseBuildLicence.py:412
-#: ../content/licence/Division.py:250
+#: ../content/licence/Division.py:248
 #: ../content/licence/EnvClassThree.py:329
 msgid "urban_label_patrimony_project_gtoret_1ha"
 msgstr "Projet ⩾ 1ha"
 
 #. Default: "Patrimony_site"
 #: ../content/licence/CODT_BaseBuildLicence.py:393
-#: ../content/licence/Division.py:231
+#: ../content/licence/Division.py:229
 #: ../content/licence/EnvClassThree.py:310
 msgid "urban_label_patrimony_site"
 msgstr "Site"
 
 #. Default: "PaymentDeadline"
-#: ../UrbanEvent.py:495
+#: ../UrbanEvent.py:511
 msgid "urban_label_paymentDeadline"
 msgstr "Date limite de paiement"
 
 #. Default: "Pca"
-#: ../content/licence/GenericLicence.py:793
+#: ../content/licence/GenericLicence.py:794
 msgid "urban_label_pca"
 msgstr "Schéma d'Orientation Local"
 
 #. Default: "Pcadetails"
-#: ../content/licence/GenericLicence.py:803
+#: ../content/licence/GenericLicence.py:804
 msgid "urban_label_pcaDetails"
 msgstr "Détails concernant le Schéma d'Orientation Local"
 
 #. Default: "Pcazone"
-#: ../content/licence/GenericLicence.py:814
+#: ../content/licence/GenericLicence.py:815
 msgid "urban_label_pcaZone"
 msgstr "Zone de sol"
 
@@ -5078,17 +5205,17 @@ msgid "urban_label_phone"
 msgstr "Téléphone"
 
 #. Default: "Photos"
-#: ../content/licence/GenericLicence.py:378
+#: ../content/licence/GenericLicence.py:379
 msgid "urban_label_photos"
 msgstr "Image"
 
 #. Default: "pipelines"
-#: ../content/licence/GenericLicence.py:621
+#: ../content/licence/GenericLicence.py:622
 msgid "urban_label_pipelines"
 msgstr "Canalisations"
 
 #. Default: "Pipelinesdetails"
-#: ../content/licence/GenericLicence.py:632
+#: ../content/licence/GenericLicence.py:633
 msgid "urban_label_pipelinesDetails"
 msgstr "Détails sur les canalisations"
 
@@ -5098,22 +5225,22 @@ msgid "urban_label_ploneUserId"
 msgstr "Identifiant de l'utilisateur Plone lié"
 
 #. Default: "Pmdecision"
-#: ../UrbanEvent.py:337
+#: ../UrbanEvent.py:353
 msgid "urban_label_pmDecision"
 msgstr "Décision du point PloneMeeting"
 
 #. Default: "Pmdescription"
-#: ../UrbanEvent.py:312
+#: ../UrbanEvent.py:328
 msgid "urban_label_pmDescription"
 msgstr "Description du point PloneMeeting"
 
 #. Default: "Pmmotivation"
-#: ../UrbanEvent.py:324
+#: ../UrbanEvent.py:340
 msgid "urban_label_pmMotivation"
 msgstr "Motivation du point PloneMeeting"
 
 #. Default: "Pmtitle"
-#: ../UrbanEvent.py:300
+#: ../UrbanEvent.py:316
 msgid "urban_label_pmTitle"
 msgstr "Titre du point PloneMeeting"
 
@@ -5134,33 +5261,33 @@ msgid "urban_label_postcode_locality"
 msgstr "Code postal et localité"
 
 #. Default: "preemption"
-#: ../content/licence/GenericLicence.py:881
+#: ../content/licence/GenericLicence.py:882
 msgid "urban_label_preemption"
 msgstr "Droit de préemption"
 
 #. Default: "Preemptiondetails"
-#: ../content/licence/GenericLicence.py:889
+#: ../content/licence/GenericLicence.py:890
 msgid "urban_label_preemptionDetails"
 msgstr "Détails concernant le droit de préemption"
 
 #. Default: "Prenudetails"
-#: ../content/licence/GenericLicence.py:1054
+#: ../content/licence/GenericLicence.py:1055
 msgid "urban_label_prenuDetails"
 msgstr "Détails concernant le Périmètre de Rénovation Urbaine"
 
 #. Default: "Previouslicences"
-#: ../content/licence/EnvironmentLicence.py:189
+#: ../content/licence/EnvironmentLicence.py:190
 msgid "urban_label_previousLicences"
 msgstr "Permissions, enregistrements et déclarations existantes"
 
 #. Default: "Prevudetails"
-#: ../content/licence/GenericLicence.py:1076
+#: ../content/licence/GenericLicence.py:1077
 msgid "urban_label_prevuDetails"
 msgstr "Détails concernant le Périmètre de Revitalisation Urbaine"
 
 #. Default: "Procedurechoice"
 #: ../content/licence/BaseBuildLicence.py:535
-#: ../content/licence/EnvironmentBase.py:223
+#: ../content/licence/EnvironmentBase.py:236
 msgid "urban_label_procedureChoice"
 msgstr "Choix de la procédure"
 
@@ -5176,7 +5303,7 @@ msgstr "Infraction(s)/preuve(s)"
 
 #. Default: "Prorogation"
 #: ../content/licence/CODT_BaseBuildLicence.py:193
-#: ../content/licence/EnvironmentBase.py:359
+#: ../content/licence/EnvironmentBase.py:372
 msgid "urban_label_prorogation"
 msgstr "Prorogation"
 
@@ -5186,55 +5313,57 @@ msgid "urban_label_prorogationModifiedBp"
 msgstr "Prorogation avec plans modificatifs"
 
 #. Default: "Protectedbuilding"
-#: ../content/licence/GenericLicence.py:974
+#: ../content/licence/GenericLicence.py:975
 msgid "urban_label_protectedBuilding"
 msgstr "Bien classé ou assimilé"
 
 #. Default: "Protectedbuildingdetails"
-#: ../content/licence/GenericLicence.py:985
+#: ../content/licence/GenericLicence.py:986
 msgid "urban_label_protectedBuildingDetails"
 msgstr "Détails concernant le bien (classé ou assimilé)"
 
 #. Default: "Protection_zone"
 #: ../content/licence/CODT_BaseBuildLicence.py:324
-#: ../content/licence/Division.py:162
+#: ../content/licence/Division.py:160
 #: ../content/licence/EnvClassThree.py:241
 msgid "urban_label_protection_zone"
 msgstr "Zone de protection"
 
 #. Default: "PublicHealthRecord"
-#: ../content/licence/GenericLicence.py:1269
+#: ../content/licence/GenericLicence.py:1270
 msgid "urban_label_publicHealthRecord"
 msgstr "Concerné par un dossier de salubrités publique"
 
 #. Default: "Publicroadmodifications"
-#: ../content/licence/EnvironmentLicence.py:217
+#: ../content/licence/EnvironmentLicence.py:218
 msgid "urban_label_publicRoadModifications"
 msgstr "Modifications souhaitées au tracé et à l'équipement des voiries publiques"
 
 #. Default: "Puissance"
+#: ../browser/cron/notice.py:551
 #: ../browser/templates/searchparcels.pt:139
 msgid "urban_label_puissance"
 msgstr "Puissance"
 
 #. Default: "Radical"
+#: ../browser/cron/notice.py:544
 #: ../browser/templates/searchparcels.pt:98
 msgid "urban_label_radical"
 msgstr "Radical"
 
 #. Default: "Rcudetails"
-#: ../content/licence/GenericLicence.py:1032
+#: ../content/licence/GenericLicence.py:1033
 msgid "urban_label_rcuDetails"
 msgstr "Détails concernant le GCU"
 
 #. Default: "Receipt date"
-#: ../UrbanEvent.py:126
+#: ../UrbanEvent.py:142
 #: ../browser/licence/templates/licencetabsmacros.pt:496
 msgid "urban_label_receiptDate"
 msgstr "Date de réception"
 
 #. Default: "Receiveddocumentreference"
-#: ../UrbanEvent.py:133
+#: ../UrbanEvent.py:149
 msgid "urban_label_receivedDocumentReference"
 msgstr "Référence du document reçu"
 
@@ -5249,26 +5378,26 @@ msgid "urban_label_recipients"
 msgstr "Destinataires"
 
 #. Default: "Recoursedecision"
-#: ../UrbanEvent.py:210
+#: ../UrbanEvent.py:226
 msgid "urban_label_recourseDecision"
 msgstr "Décision du recours"
 
 #. Default: "Recoursedecisiondisplaydate"
-#: ../UrbanEvent.py:200
+#: ../UrbanEvent.py:216
 msgid "urban_label_recourseDecisionDisplayDate"
 msgstr "Date d'affichage de la décision du recours"
 
 #. Default: "Reference"
-#: ../content/licence/GenericLicence.py:240
+#: ../content/licence/GenericLicence.py:241
 msgid "urban_label_reference"
 msgstr "Référence"
 
 #. Default: "Referencedgatlp"
-#: ../content/licence/GenericLicence.py:249
+#: ../content/licence/GenericLicence.py:250
 msgid "urban_label_referenceDGATLP"
 msgstr "Référence FD (TLPE)"
 
-#: ../content/licence/EnvironmentBase.py:390
+#: ../content/licence/EnvironmentBase.py:403
 msgid "urban_label_referenceDGO3"
 msgstr "Référence ARNE"
 
@@ -5277,15 +5406,21 @@ msgid "urban_label_referenceDGO6"
 msgstr "Référence SPW Economie, Emploi, Recherche"
 
 #. Default: "Referenceft"
-#: ../content/licence/CODT_UniqueLicence.py:93
-#: ../content/licence/EnvironmentBase.py:103
+#: ../content/licence/CODT_UniqueLicence.py:94
+#: ../content/licence/EnvironmentBase.py:108
+#: ../content/licence/MiscDemandEnvironment.py:54
 msgid "urban_label_referenceFT"
 msgstr "Référence FT (ARNE)"
 
 #. Default: "reference FT PM"
-#: ../content/licence/EnvironmentBase.py:112
+#: ../content/licence/EnvironmentBase.py:116
 msgid "urban_label_referenceFT_PM"
 msgstr "Référence FT (Plans modifiés)"
+
+#. Default: "referenceIaDocs"
+#: ../UrbanEvent.py:634
+msgid "urban_label_referenceIaDocs"
+msgstr ""
 
 #. Default: "Referenceprosecution"
 #: ../content/licence/Inspection.py:139
@@ -5294,7 +5429,7 @@ msgid "urban_label_referenceProsecution"
 msgstr "Référence Parquet"
 
 #. Default: "Referencespe"
-#: ../content/licence/CODT_UniqueLicence.py:84
+#: ../content/licence/CODT_UniqueLicence.py:85
 #: ../content/licence/UniqueLicence.py:71
 msgid "urban_label_referenceSPE"
 msgstr "Référence SPE"
@@ -5341,14 +5476,14 @@ msgstr "Détails concernant le guide régional d'urbanisme"
 
 #. Default: "Regional_inventory"
 #: ../content/licence/CODT_BaseBuildLicence.py:362
-#: ../content/licence/Division.py:200
+#: ../content/licence/Division.py:198
 #: ../content/licence/EnvClassThree.py:279
 msgid "urban_label_regional_inventory"
 msgstr "Inventaire regional"
 
 #. Default: "Regional_inventory_building"
 #: ../content/licence/CODT_BaseBuildLicence.py:332
-#: ../content/licence/Division.py:170
+#: ../content/licence/Division.py:168
 #: ../content/licence/EnvClassThree.py:249
 msgid "urban_label_regional_inventory_building"
 msgstr "Bien pastillé à l’inventaire régional du patrimoine"
@@ -5364,12 +5499,12 @@ msgid "urban_label_relatedFields"
 msgstr "Champs liés"
 
 #. Default: "Prevu"
-#: ../content/licence/GenericLicence.py:1087
+#: ../content/licence/GenericLicence.py:1088
 msgid "urban_label_reparcelling"
 msgstr "Périmètre de Remembrement"
 
 #. Default: "Reparcellingdetails"
-#: ../content/licence/GenericLicence.py:1098
+#: ../content/licence/GenericLicence.py:1099
 msgid "urban_label_reparcellingDetails"
 msgstr "Détails concernant le Périmètre de Remembrement"
 
@@ -5379,7 +5514,7 @@ msgid "urban_label_report"
 msgstr "Rapport"
 
 #. Default: "ReportCreationDate"
-#: ../UrbanEvent.py:471
+#: ../UrbanEvent.py:487
 msgid "urban_label_reportCreationDate"
 msgstr "Date de création du PV"
 
@@ -5389,12 +5524,12 @@ msgid "urban_label_reportDate"
 msgstr "Date du rapport"
 
 #. Default: "ReportReceptionDate"
-#: ../UrbanEvent.py:482
+#: ../UrbanEvent.py:498
 msgid "urban_label_reportReceptionDate"
 msgstr "Date de réception du PV"
 
 #. Default: "reporttext"
-#: ../content/UrbanEventInquiry.py:134
+#: ../content/UrbanEventInquiry.py:149
 msgid "urban_label_reportText"
 msgstr "PV de l'enquête (NOTICe)"
 
@@ -5438,12 +5573,12 @@ msgid "urban_label_reverseTitle"
 msgstr "Titre inversé"
 
 #. Default: "Rgbsr"
-#: ../content/licence/GenericLicence.py:1110
+#: ../content/licence/GenericLicence.py:1111
 msgid "urban_label_rgbsr"
 msgstr "Guide Régional d'Urbanisme"
 
 #. Default: "Rgbsrdetails"
-#: ../content/licence/GenericLicence.py:1122
+#: ../content/licence/GenericLicence.py:1123
 msgid "urban_label_rgbsrDetails"
 msgstr "Détails concernant le Guide Régional d'Urbanisme"
 
@@ -5453,12 +5588,12 @@ msgid "urban_label_roadAdaptation"
 msgstr "Ouverture, modification, suppression de la voirie"
 
 #. Default: "Roadanalysis"
-#: ../content/licence/GenericLicence.py:436
+#: ../content/licence/GenericLicence.py:437
 msgid "urban_label_roadAnalysis"
 msgstr "Analyse technique voirie"
 
 #. Default: "Roadcoating"
-#: ../content/licence/GenericLicence.py:447
+#: ../content/licence/GenericLicence.py:448
 msgid "urban_label_roadCoating"
 msgstr "Revêtement"
 
@@ -5468,7 +5603,7 @@ msgid "urban_label_roadDgrneUnderground"
 msgstr "SPW DGO 3 Mines (joindre annexe 2 et 3)"
 
 #. Default: "Roadequipments"
-#: ../content/licence/GenericLicence.py:478
+#: ../content/licence/GenericLicence.py:479
 msgid "urban_label_roadEquipments"
 msgstr "Equipement de la voirie au droit du bien"
 
@@ -5478,12 +5613,12 @@ msgid "urban_label_roadMiscDescription"
 msgstr "Descriptions diverses"
 
 #. Default: "Roadmissingparts"
-#: ../content/licence/GenericLicence.py:398
+#: ../content/licence/GenericLicence.py:399
 msgid "urban_label_roadMissingParts"
 msgstr "Pièces manquantes (Fiche Voirie)"
 
 #. Default: "Roadmissingpartsdetails"
-#: ../content/licence/GenericLicence.py:409
+#: ../content/licence/GenericLicence.py:410
 msgid "urban_label_roadMissingPartsDetails"
 msgstr "Détails concernant les pièces manquantes (Fiche Voirie)"
 
@@ -5499,31 +5634,31 @@ msgstr "Particularités du bien (Fiche Voirie)"
 
 #. Default: "Roadtechnicaladvice"
 #: ../content/licence/BaseBuildLicence.py:419
-#: ../content/licence/EnvironmentBase.py:295
+#: ../content/licence/EnvironmentBase.py:308
 msgid "urban_label_roadTechnicalAdvice"
 msgstr "Avis technique voirie"
 
 #. Default: "Roadtype"
-#: ../content/licence/GenericLicence.py:423
+#: ../content/licence/GenericLicence.py:424
 msgid "urban_label_roadType"
 msgstr "Type de voirie"
 
 #. Default: "Rubrics"
-#: ../content/licence/CODT_UniqueLicence.py:144
-#: ../content/licence/EnvironmentBase.py:118
-#: ../content/licence/GenericLicence.py:1368
+#: ../content/licence/CODT_UniqueLicence.py:145
+#: ../content/licence/EnvironmentBase.py:131
+#: ../content/licence/GenericLicence.py:1369
 msgid "urban_label_rubrics"
 msgstr "Rubrique(s)"
 
 #. Default: "Rubricsdetails"
-#: ../content/licence/CODT_UniqueLicence.py:154
-#: ../content/licence/EnvironmentBase.py:128
-#: ../content/licence/GenericLicence.py:1378
+#: ../content/licence/CODT_UniqueLicence.py:155
+#: ../content/licence/EnvironmentBase.py:141
+#: ../content/licence/GenericLicence.py:1379
 msgid "urban_label_rubricsDetails"
 msgstr "Explications sur les rubriques"
 
 #. Default: "Sardetails"
-#: ../content/licence/GenericLicence.py:908
+#: ../content/licence/GenericLicence.py:909
 msgid "urban_label_sarDetails"
 msgstr "Détails concernant le périmètre du site à réaménager"
 
@@ -5540,27 +5675,28 @@ msgid "urban_label_sdcDetails"
 msgstr "Détails concernant le schéma de développement communal"
 
 #. Default: "Section"
+#: ../browser/cron/notice.py:541
 #: ../browser/templates/searchparcels.pt:84
 msgid "urban_label_section"
 msgstr "Section"
 
 #. Default: "SetbackArea"
-#: ../content/licence/GenericLicence.py:1277
+#: ../content/licence/GenericLicence.py:1278
 msgid "urban_label_setbackArea"
 msgstr "Zone de recul"
 
 #. Default: "sevesosite"
-#: ../content/licence/GenericLicence.py:610
+#: ../content/licence/GenericLicence.py:611
 msgid "urban_label_sevesoSite"
 msgstr "Sites Seveso"
 
 #. Default: "Sewers"
-#: ../content/licence/GenericLicence.py:487
+#: ../content/licence/GenericLicence.py:488
 msgid "urban_label_sewers"
 msgstr "Réseau d'égouttage"
 
 #. Default: "Sewersdetails"
-#: ../content/licence/GenericLicence.py:498
+#: ../content/licence/GenericLicence.py:499
 msgid "urban_label_sewersDetails"
 msgstr "Détails concernant le réseau d'égouttage"
 
@@ -5576,15 +5712,15 @@ msgid "urban_label_signatureNumber"
 msgstr "Nombre de signature"
 
 #. Default: "Situation"
+#: ../browser/licence/templates/codt_uniqueborderinglicencemacros.pt:35
 #: ../browser/licence/templates/envclassborderingmacros.pt:33
 #: ../browser/licence/templates/worklocation_macro.pt:24
-#: ../content/licence/EnvironmentBase.py:391
 msgid "urban_label_situation"
 msgstr "Situation"
 
 #. Default: "Small_popular_patrimony"
 #: ../content/licence/CODT_BaseBuildLicence.py:343
-#: ../content/licence/Division.py:181
+#: ../content/licence/Division.py:179
 #: ../content/licence/EnvClassThree.py:260
 msgid "urban_label_small_popular_patrimony"
 msgstr "Petit patrimoine populaire"
@@ -5596,24 +5732,24 @@ msgstr "Société"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:931
 #: ../content/licence/CODT_UrbanCertificateBase.py:87
-#: ../content/licence/Division.py:431
+#: ../content/licence/Division.py:430
 msgid "urban_label_sol"
 msgstr "SOL"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:933
 #: ../content/licence/CODT_UrbanCertificateBase.py:89
-#: ../content/licence/Division.py:433
+#: ../content/licence/Division.py:432
 msgid "urban_label_solZone"
 msgstr "Zone de SOL"
 
 #: ../content/licence/CODT_BaseBuildLicence.py:935
 #: ../content/licence/CODT_UrbanCertificateBase.py:91
-#: ../content/licence/Division.py:435
+#: ../content/licence/Division.py:434
 msgid "urban_label_sol_details"
 msgstr "Détails concernant le SOL"
 
 #. Default: "Solicitlocationopinionsto"
-#: ../content/licence/GenericLicence.py:1158
+#: ../content/licence/GenericLicence.py:1159
 msgid "urban_label_solicitLocationOpinionsTo"
 msgstr "Un avis sera sollicité par l'urbanisme à"
 
@@ -5629,7 +5765,7 @@ msgid "urban_label_solicitOpinionsToOptional"
 msgstr "Avis sollicité(s) facultatif(s)"
 
 #. Default: "Solicitroadopinionsto"
-#: ../content/licence/GenericLicence.py:957
+#: ../content/licence/GenericLicence.py:958
 msgid "urban_label_solicitRoadOpinionsTo"
 msgstr "Un avis sera sollicité par la voirie à"
 
@@ -5639,7 +5775,7 @@ msgid "urban_label_specificFeatures"
 msgstr "Particularité(s) du bien"
 
 #. Default: "Sscdetails"
-#: ../content/licence/GenericLicence.py:1010
+#: ../content/licence/GenericLicence.py:1011
 msgid "urban_label_sscDetails"
 msgstr "Détails concernant le SDC"
 
@@ -5661,8 +5797,7 @@ msgid "urban_label_states_to_end_all_tasks"
 msgstr "États terminant toutes les tâches du dossier"
 
 #. Default: "Street"
-#: Contact.py
-#: RecipientCadastre.py
+#: ../browser/cron/notice.py:562
 msgid "urban_label_street"
 msgstr "Rue"
 
@@ -5688,7 +5823,7 @@ msgid "urban_label_subdividerName"
 msgstr "Nom du lotisseur"
 
 #. Default: "Subdivisiondetails"
-#: ../content/licence/GenericLicence.py:837
+#: ../content/licence/GenericLicence.py:838
 msgid "urban_label_subdivisionDetails"
 msgstr "Détails sur le permis d'urbanisation"
 
@@ -5718,22 +5853,22 @@ msgid "urban_label_surfaceLightBusiness"
 msgstr "m² de commerce léger"
 
 #. Default: "Suspension"
-#: ../content/UrbanEventInquiry.py:140
+#: ../content/UrbanEventInquiry.py:171
 msgid "urban_label_suspension"
 msgstr "Suspension"
 
 #. Default: "suspensionEndDate"
-#: ../UrbanEvent.py:374
+#: ../UrbanEvent.py:390
 msgid "urban_label_suspensionEndDate"
 msgstr "Date de fin de suspension"
 
 #. Default: "Suspensionreason"
-#: ../UrbanEvent.py:360
+#: ../UrbanEvent.py:376
 msgid "urban_label_suspensionReason"
 msgstr "Raison de la suspension"
 
 #. Default: "Suspension_period"
-#: ../content/UrbanEventInquiry.py:148
+#: ../content/UrbanEventInquiry.py:179
 msgid "urban_label_suspension_period"
 msgstr "Période de suspension"
 
@@ -5743,27 +5878,27 @@ msgid "urban_label_tabsConfig"
 msgstr "Onglets"
 
 #. Default: "Tax"
-#: ../content/licence/GenericLicence.py:301
+#: ../content/licence/GenericLicence.py:302
 msgid "urban_label_tax"
 msgstr "Redevance"
 
 #. Default: "Taxdetails"
-#: ../content/licence/GenericLicence.py:319
+#: ../content/licence/GenericLicence.py:320
 msgid "urban_label_taxDetails"
 msgstr "Détails redevance"
 
 #. Default: "taxation"
-#: ../content/licence/Housing.py:30
+#: ../content/licence/Housing.py:31
 msgid "urban_label_taxation"
 msgstr "Taxation"
 
 #. Default: "technicaladvice"
-#: ../content/licence/RoadDecree.py:322
+#: ../content/licence/RoadDecree.py:327
 msgid "urban_label_technicalAdvice"
 msgstr "Avis technique"
 
 #. Default: "Technicalremarks"
-#: ../content/licence/GenericLicence.py:691
+#: ../content/licence/GenericLicence.py:692
 msgid "urban_label_technicalRemarks"
 msgstr "Remarques techniques"
 
@@ -5820,37 +5955,37 @@ msgid "urban_label_township_guide_details"
 msgstr "Détails concernant le guide communal d'urbanisme"
 
 #. Default: "Townships_and_alignment"
-#: ../content/licence/RoadDecree.py:106
+#: ../content/licence/RoadDecree.py:108
 msgid "urban_label_townships_and_alignment"
 msgstr "Commune(s) concernée(s) et modification du plan d'alignement"
 
 #. Default: "Trail"
-#: ../content/licence/GenericLicence.py:1336
+#: ../content/licence/GenericLicence.py:1337
 msgid "urban_label_trail"
 msgstr "Sentiers et chemins vicinaux"
 
 #. Default: "TrailDetails"
-#: ../content/licence/GenericLicence.py:1350
+#: ../content/licence/GenericLicence.py:1351
 msgid "urban_label_trailDetails"
 msgstr "Détails concernant sentiers et chemins vicinaux"
 
 #. Default: "TransferDescription"
-#: ../UrbanEvent.py:557
+#: ../UrbanEvent.py:573
 msgid "urban_label_transferdescription"
 msgstr "Détails concernant la cession"
 
 #. Default: "TransferType"
-#: ../UrbanEvent.py:548
+#: ../UrbanEvent.py:564
 msgid "urban_label_transfertype"
 msgstr "Type de cession"
 
 #. Default: "Transmitdate"
-#: ../UrbanEvent.py:101
+#: ../UrbanEvent.py:117
 msgid "urban_label_transmitDate"
 msgstr "Date de transmis"
 
 #. Default: "Transmittoclaimantsdate"
-#: ../UrbanEvent.py:112
+#: ../UrbanEvent.py:128
 msgid "urban_label_transmitToClaimantsDate"
 msgstr "Date de transmis aux réclamants"
 
@@ -5871,14 +6006,19 @@ msgid "urban_label_typeAndStreetName_number_box"
 msgstr "Type et nom de rue, numéro et boîte"
 
 #. Default: "UltimeDate"
-#: ../UrbanEvent.py:506
+#: ../UrbanEvent.py:522
 msgid "urban_label_ultimeDate"
 msgstr "Date ultime"
 
 #. Default: "Urbaneventtypes"
-#: ../UrbanEvent.py:290
+#: ../UrbanEvent.py:306
 msgid "urban_label_urbaneventtypes"
 msgstr "Types d'événements"
+
+#. Default: "urlIaDocs"
+#: ../UrbanEvent.py:641
+msgid "urban_label_urlIaDocs"
+msgstr ""
 
 #. Default: "Usage"
 #: ../content/licence/BaseBuildLicence.py:191
@@ -5907,7 +6047,7 @@ msgstr "Prendre les données de l'inspection liée"
 
 #. Default: "Use_bound_licence_infos"
 #: ../content/licence/Inspection.py:189
-#: ../content/licence/RoadDecree.py:94
+#: ../content/licence/RoadDecree.py:96
 msgid "urban_label_use_bound_licence_infos"
 msgstr "Prendre les données du permis lié"
 
@@ -5917,17 +6057,17 @@ msgid "urban_label_usedAttributes"
 msgstr "Champs optionnels utilisés"
 
 #. Default: "Validitydelay"
-#: ../content/licence/EnvironmentBase.py:287
+#: ../content/licence/EnvironmentBase.py:300
 msgid "urban_label_validityDelay"
 msgstr "Durée de validité du permis"
 
 #. Default: "validityEndDate"
-#: ../UrbanEvent.py:586
+#: ../UrbanEvent.py:615
 msgid "urban_label_validityEndDate"
 msgstr "Date de fin de validité"
 
 #. Default: "videoConferencedate"
-#: ../UrbanEvent.py:573
+#: ../UrbanEvent.py:602
 msgid "urban_label_videoConferenceDate"
 msgstr "Date de vidéo-conférence"
 
@@ -5940,19 +6080,19 @@ msgid "urban_label_water"
 msgstr "Eau"
 
 #. Default: "Watercourse"
-#: ../content/licence/GenericLicence.py:1310
+#: ../content/licence/GenericLicence.py:1311
 msgid "urban_label_watercourse"
 msgstr "Cours d'eau"
 
 #. Default: "WatercourseCategories"
-#: ../content/licence/GenericLicence.py:1324
+#: ../content/licence/GenericLicence.py:1325
 msgid "urban_label_watercourseCategories"
 msgstr "Catégories de cours d'eau"
 
 #. Default: "Work locations"
 #: ../browser/licence/templates/worklocation_macro.pt:4
-#: ../content/licence/EnvClassBordering.py:29
-#: ../content/licence/GenericLicence.py:280
+#: ../content/licence/CODT_UniqueBorderingLicence.py:27
+#: ../content/licence/EnvClassBordering.py:30
 msgid "urban_label_workLocations"
 msgstr "Adresse(s) des travaux"
 
@@ -5961,17 +6101,18 @@ msgstr "Adresse(s) des travaux"
 msgid "urban_label_workType"
 msgstr "Nature des travaux (liste 220)"
 
-#: City.py
+#: ../browser/cron/notice.py:571
 msgid "urban_label_zipCode"
 msgstr "Code Postal"
 
 #. Default: "Zipcode"
-#: ../content/licence/EnvClassBordering.py:38
+#: ../content/licence/CODT_UniqueBorderingLicence.py:36
+#: ../content/licence/EnvClassBordering.py:39
 msgid "urban_label_zipcode"
 msgstr "Code Postal"
 
 #. Default: "Zoning"
-#: ../content/licence/GenericLicence.py:1258
+#: ../content/licence/GenericLicence.py:1259
 msgid "urban_label_zoning"
 msgstr "Zoning"
 
@@ -5990,7 +6131,7 @@ msgstr "Événement lié"
 msgid "urban_no_eventtype_defined"
 msgstr "Aucun type d'événement n'est défini dans la configuration pour cet élément"
 
-#: ../browser/contactview.py:139
+#: ../browser/contactview.py:140
 msgid "urban_recipient_copied_to_claimants"
 msgstr "Propriétaire copié comme réclamant"
 
@@ -6067,7 +6208,7 @@ msgid "urbancertificatetwos"
 msgstr "Certificats d'urbanisme 2"
 
 #. Default: "urban"
-#: ../setuphandlers.py:943
+#: ../setuphandlers.py:944
 msgid "urbantemplates_folder_title"
 msgstr "modèles des procédures d'urbanisme"
 
@@ -6094,9 +6235,9 @@ msgid "warning_add_a_parcel"
 msgstr "Veuillez renseigner la ou les parcelles concernée(s)"
 
 #. Default: "You must encode proprietary(ies)"
+#: ../browser/licence/article65view.py:18
 #: ../browser/licence/divisionview.py:20
 #: ../browser/licence/envclassborderingview.py:21
-#: ../browser/licence/envclassoneview.py:20
 msgid "warning_add_a_proprietary"
 msgstr "Veuillez renseigner le ou les propriétaire(s)"
 
