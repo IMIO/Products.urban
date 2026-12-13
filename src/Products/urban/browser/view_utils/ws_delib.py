@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 
+from Products.Five import BrowserView
+from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from imio.pm.wsclient.config import WS4PMCLIENT_ANNOTATION_KEY
 from plone.protect import CheckAuthenticator
 from plone.protect import PostOnly
-from Products.Five import BrowserView
-from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from zExceptions import BadRequest
 from zope.annotation import IAnnotations
 
 import re
+
 
 PATTERN = re.compile(r"^[A-Za-z0-9_.-]+$")
 

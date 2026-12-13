@@ -27,10 +27,10 @@
       />
 
   <browser:page
-     for="Products.urban.interfaces.IUrbanEvent"
-     name="ws-delib-utils"
-     class=".ws_delib.WSDelibUtilsView"
-     permission="cmf.ManagePortal"
-  />
+      name="ws-delib-utils"
+      for="Products.urban.interfaces.IUrbanEvent"
+      class=".ws_delib.WSDelibUtilsView"
+      permission="cmf.ManagePortal"
+      />
 
 </configure>
