@@ -4,8 +4,11 @@ from AccessControl import ClassSecurityInfo
 from Products.Archetypes.atapi import *
 from Products.CMFDynamicViewFTI.browserdefault import BrowserDefaultMixin
 from Products.urban import interfaces
+from Products.urban import UrbanMessage as _
 from Products.urban.config import *
-from Products.urban.content.licence.MiscDemand import finalizeSchema
+from Products.urban.content.licence.MiscDemand import (
+    finalizeSchema as finalizeSchema_miscdemand,
+)
 from Products.urban.content.licence.MiscDemand import MiscDemand
 
 ##code-section module-header #fill in your manual code here
@@ -42,11 +45,26 @@ optional_fields = [
 ]
 ##/code-section module-header
 
+schema = Schema(
+    (
+        StringField(
+            name="referenceFT",
+            widget=StringField._properties["widget"](
+                size=30,
+                label=_("urban_label_referenceFT", default="Referenceft"),
+            ),
+            schemata="urban_description",
+        ),
+    ),
+)
+
 ##code-section after-local-schema #fill in your manual code here
 ##/code-section after-local-schema
 
 MiscDemandEnvironment_schema = (
-    BaseFolderSchema.copy() + getattr(MiscDemand, "schema", Schema(())).copy()
+    BaseFolderSchema.copy()
+    + getattr(MiscDemand, "schema", Schema(())).copy()
+    + schema.copy()
 )
 
 setOptionalAttributes(MiscDemandEnvironment_schema, optional_fields)
@@ -78,5 +96,14 @@ registerType(MiscDemandEnvironment, PROJECTNAME)
 
 
 ##code-section module-footer
+def finalizeSchema(schema, folderish=False, moveDiscussion=True):
+    """
+    Finalizes the type schema to alter some fields
+    """
+    schema.moveField("referenceFT", after="reference")
+    return schema
+
+
+finalizeSchema_miscdemand(MiscDemandEnvironment_schema)
 finalizeSchema(MiscDemandEnvironment_schema)
 ##/code-section module-footer
