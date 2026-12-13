@@ -189,6 +189,21 @@
       />
 
   <browser:page
+      name="codt_uniqueborderinglicenceview"
+      for="Products.urban.interfaces.ICODT_UniqueBorderingLicence"
+      class=".codt_uniqueborderinglicenceview.CODTUniqueBorderingLicenceView"
+      template="templates/codt_uniqueborderinglicenceview.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="codt_uniqueborderinglicence-macros"
+      for="Products.urban.interfaces.ICODT_UniqueBorderingLicence"
+      template="templates/codt_uniqueborderinglicencemacros.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
       name="codt_integratedlicenceview"
       for="Products.urban.interfaces.ICODT_IntegratedLicence"
       class=".codt_integratedlicenceview.CODTIntegratedLicenceView"

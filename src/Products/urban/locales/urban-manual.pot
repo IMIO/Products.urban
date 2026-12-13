@@ -20,6 +20,9 @@ msgstr ""
 msgid "Article127"
 msgstr ""
 
+msgid "Article65"
+msgstr ""
+
 msgid "BuildLicence"
 msgstr ""
 
@@ -90,6 +93,9 @@ msgstr ""
 msgid "MiscDemand"
 msgstr ""
 
+msgid "MiscDemandEnvironment"
+msgstr ""
+
 msgid "NotaryLetter"
 msgstr ""
 
@@ -155,6 +161,12 @@ msgid "article127_urbanconfig_title"
 msgstr ""
 
 msgid "article127s"
+msgstr ""
+
+msgid "article65_urbanconfig_title"
+msgstr ""
+
+msgid "article65s"
 msgstr ""
 
 msgid "articles_folder_title"
@@ -579,7 +591,13 @@ msgstr ""
 msgid "miscdemand_urbanconfig_title"
 msgstr ""
 
+msgid "miscdemandenvironment_urbanconfig_title"
+msgstr ""
+
 msgid "miscdemands"
+msgstr ""
+
+msgid "miscdemandenvironments"
 msgstr ""
 
 msgid "missingparts_folder_title"
@@ -1549,12 +1567,46 @@ msgstr ""
 msgid "transfer_decision_display"
 msgstr ""
 
+msgid "transfer_dates_gesper_ep"
+msgstr ""
+
+msgid "transfer_ticket_gesper_ep"
+msgstr ""
+
+msgid "transfer_ticket_final_gesper_ep"
+msgstr ""
+
+msgid "transfer_opinion_gesper_ep"
+msgstr ""
+
+msgid "transfer_dates_gesper_ap"
+msgstr ""
+
+msgid "transfer_ticket_gesper_ap"
+msgstr ""
+
+msgid "transfer_ticket_final_gesper_ap"
+msgstr ""
+
+msgid "transfer_opinion_gesper_ap"
+msgstr ""
+
+msgid "transfer_opinion_gesper_opinion_request"
+msgstr ""
+
 msgid "college_opinion"
 msgstr ""
 
 msgid "college_decision"
 msgstr ""
 
+msgid "TRANSFERT_DOSSIER"
+msgstr ""
+
+msgid "TRANSFERT_DOSSIER_DRC"
+msgstr ""
+
+msgid "TRANSFERT_DOSSIER_PM"
 msgid "Housing"
 msgstr ""
 
@@ -1687,6 +1739,9 @@ msgstr ""
 msgid "DECISION_GESPER_2_EME_INSTANCE"
 msgstr ""
 
+msgid "PM_ENVOI_RS_HD_COMMUNE"
+msgstr ""
+
 msgid "PM_ENVOI_RS_HD_SFD_COMMUNE"
 msgstr ""
 
@@ -1717,6 +1772,36 @@ msgstr ""
 msgid "NOTIF_LIBRE_SANS_REPONSE_2_EME_INSTANCE"
 msgstr ""
 
+msgid "REVISION_CP_FT_ENVOI_COMMUNE"
+msgstr ""
+
+msgid "NOTIFICATION_RECEVABILITE_ART65_COMMUNE"
+msgstr ""
+
+msgid "NOTIFICATION_RECEVABILITE_SANSEP_ART65_COMMUNE"
+msgstr ""
+
+msgid "NOTIFICATION_NON_RECEVABILITE_ART65_COMMUNE"
+msgstr ""
+
+msgid "ART65_ENVOI_PROJET_COMMUNE"
+msgstr ""
+
+msgid "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE"
+msgstr ""
+
+msgid "ART65_FTAC_DECISION_COURRIER_COMMUNE"
+msgstr ""
+
+msgid "ART65_AVIS_FT_COURRIER_COMMUNE"
+msgstr ""
+
+msgid "ART65_REFUS_TACITE_COURRIER_COMMUNE"
+msgstr ""
+
+msgid "ART65_ABANDON_COMMUNE"
+msgstr ""
+
 msgid "ABANDON_COMMUNE_MANUELLE"
 msgstr ""
 
@@ -1729,5 +1814,17 @@ msgstr ""
 msgid "ACTE_CESSION_COMMUNE"
 msgstr ""
 
+msgid "NOTIFICATION_ABANDON_COMMUNE"
+msgstr ""
+
 msgid "PM_EP_COURRIER_COMMUNE"
+msgstr ""
+
+msgid "ACTE_CONSTITUTION_SURETE_COMMUNE"
+msgstr ""
+
+msgid "DECISION_REGISTRE_COMMUNE"
+msgstr ""
+
+msgid "PPEIE_DESIGNATION_COMMUNES"
 msgstr ""

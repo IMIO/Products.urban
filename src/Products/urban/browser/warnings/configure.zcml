@@ -19,4 +19,11 @@
       name="urban.warnings.bound_ticket_settlement"
       />
 
+  <adapter
+      factory=".conditions.NoticeWarning"
+      provides="Products.urban.interfaces.IUrbanWarningCondition"
+      for="Products.urban.interfaces.IGenericLicence"
+      name="urban.warnings.notice"
+      />
+
 </configure>

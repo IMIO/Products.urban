@@ -21,6 +21,7 @@ URBAN_TYPES_INTERFACES = {
     "CODT_UrbanCertificateOne": interfaces.ICODT_UrbanCertificateOne,
     "CODT_UrbanCertificateTwo": interfaces.ICODT_UrbanCertificateTwo,
     "Article127": interfaces.IArticle127,
+    "Article65": interfaces.IArticle65,
     "Base BuildLicence (PU, 127, CU2)": interfaces.IBaseBuildLicence,
     "All Base BuildLicence (PU, 127, CU2 CWATUP and CODT)": interfaces.IBaseAllBuildLicence,
     "Urban and environment BuildLicences (PU, 127, CU2 CWATUP/CODT, PE1, PE2)": (
@@ -38,6 +39,7 @@ URBAN_TYPES_INTERFACES = {
     "Inspection": interfaces.IInspection,
     "IntegratedLicence": interfaces.IIntegratedLicence,
     "MiscDemand": interfaces.IMiscDemand,
+    "MiscDemandEnvironment": interfaces.IMiscDemandEnvironment,
     "NotaryLetter": interfaces.INotaryLetter,
     "ParcelOutLicence": interfaces.IParcelOutLicence,
     "PatrimonyCertificate": interfaces.IPatrimonyCertificate,

@@ -41,6 +41,9 @@
     <type type_id="Article127">
       <bound-workflow workflow_id="urban_licence_workflow" />
     </type>
+    <type type_id="Article65">
+      <bound-workflow workflow_id="env_licence_workflow" />
+    </type>
     <type type_id="BuildLicence">
       <bound-workflow workflow_id="urban_licence_workflow" />
     </type>
@@ -124,6 +127,9 @@
     </type>
     <type type_id="MiscDemand">
       <bound-workflow workflow_id="urban_licence_workflow" />
+    </type>
+    <type type_id="MiscDemandEnvironment">
+      <bound-workflow workflow_id="env_licence_workflow" />
     </type>
     <type type_id="OpinionRequestEventType">
       <bound-workflow workflow_id="activation_workflow" />

@@ -561,6 +561,7 @@ class LicenceConfig(BaseFolder, BrowserDefaultMixin, OrderedContainer):
         types = {
             "buildlicence": buildlicence_tabs_config,
             "article127": buildlicence_tabs_config,
+            "article65": env_inquiry_tabs_config,
             "uniquelicence": uniquelicence_tabs_config,
             "integratedlicence": buildlicence_tabs_config,
             "parceloutlicence": inquiry_tabs_config,
@@ -587,6 +588,7 @@ class LicenceConfig(BaseFolder, BrowserDefaultMixin, OrderedContainer):
             "roaddecree": buildlicence_tabs_config,
             "division": certificatebase_tabs_config,
             "miscdemand": miscdemand_tabs_config,
+            "miscdemandenvironment": miscdemand_tabs_config,
             "projectmeeting": miscdemand_tabs_config,
             "preliminarynotice": miscdemand_tabs_config,
         }

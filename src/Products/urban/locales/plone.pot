@@ -21,6 +21,9 @@ msgstr ""
 msgid "Architect"
 msgstr ""
 
+msgid "Article65"
+msgstr ""
+
 msgid "Claimant"
 msgstr ""
 
@@ -187,6 +190,9 @@ msgid "workLocationStreet"
 msgstr ""
 
 msgid "MiscDemand"
+msgstr ""
+
+msgid "MiscDemandEnvironment"
 msgstr ""
 
 msgid "EnvironmentRubricTerm"
@@ -557,6 +563,8 @@ msgstr ""
 msgid "ComplementaryDelayTerm"
 msgstr ""
 
+msgid "warning_add_a_proprietary"
+msgstr ""
 #: ../contentrules/event_type.py:70
 msgid "A Event type condition makes the rule apply only if Event type correspond to the one from the context."
 msgstr ""

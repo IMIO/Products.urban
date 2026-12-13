@@ -211,4 +211,103 @@
       handler=".update_290.add_cessiontype_vocabulary"
       />
 
+  <gs:upgradeStep
+      title="Add Article 65 type"
+      description=""
+      profile="Products.urban:default"
+      source="2923"
+      destination="2924"
+      handler=".update_290.add_article65_type"
+      />
+
+  <gs:upgradeStep
+      title="Add notice warning"
+      description=""
+      profile="Products.urban:default"
+      source="2924"
+      destination="2925"
+      handler=".update_290.add_notice_warning"
+      />
+
+  <gs:upgradeStep
+      title="Add async notice mail list in registry"
+      description=""
+      profile="Products.urban:default"
+      source="2925"
+      destination="2926"
+      handler=".update_290.add_async_notice_mails"
+      />
+
+  <gs:upgradeStep
+      title="Update Notice API URL"
+      description=""
+      profile="Products.urban:default"
+      source="2926"
+      destination="2927"
+      handler=".update_290.update_api_url"
+      />
+
+  <gs:upgradeStep
+      title="Reindex `getDecisionDate` as DateTime"
+      description=""
+      profile="Products.urban:default"
+      source="2927"
+      destination="2928"
+      handler=".update_290.reindex_decision_date"
+      />
+
+  <gs:upgradeStep
+      title="Setup cron4plone notice import"
+      description=""
+      profile="Products.urban:default"
+      source="2928"
+      destination="2929"
+      handler=".update_290.setup_cron4plone_notice_import"
+      />
+
+  <gs:upgradeStep
+      title="Import buttons for NOTICe forms"
+      description=""
+      profile="Products.urban:default"
+      source="2929"
+      destination="2930"
+      handler=".update_290.import_notice_form_buttons"
+      />
+
+  <gs:upgradeStep
+      title="Unhide CODT_UniqueBorderingLicences folder"
+      description=""
+      profile="Products.urban:default"
+      source="2930"
+      destination="2931"
+      handler=".update_290.unhide_CODT_UniqueBorderingLicences"
+      />
+
+  <gs:upgradeStep
+      title="Set cession TAL condition and mark transferred licences"
+      description=""
+      profile="Products.urban:default"
+      source="2931"
+      destination="2932"
+      handler=".update_290.upgrade_cession_transfer_of_licence"
+      />
+
+  <gs:upgradeStep
+      title="Add MiscDemandEnvironment type"
+      description=""
+      profile="Products.urban:default"
+      source="2932"
+      destination="2933"
+      handler=".update_290.add_MiscDemandEnvironment_type"
+      />
+
+  <gs:upgradeStep
+      title="Mark licences created via NOTICE"
+      description=""
+      profile="Products.urban:default"
+      source="2933"
+      destination="2934"
+      handler=".update_290.mark_licences_created_via_notice"
+      />
+
 </configure>
