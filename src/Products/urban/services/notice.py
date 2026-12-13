@@ -21,6 +21,7 @@ from zope.interface import implementer
 from zope.interface import Interface
 
 import logging
+import os
 import requests
 
 
@@ -66,9 +67,9 @@ class NoticeGet(Service):
 class WebserviceNotice(WebService):
     """Webservice to interract with Notice"""
 
-    def __init__(self, user="", password=""):
-        self.user = user
-        self.password = password
+    def __init__(self):
+        self.user = "iaurban"
+        self.password = os.getenv("NOTICE_API_PASSWORD")
 
     @property
     def url(self):
@@ -95,12 +96,15 @@ class WebserviceNotice(WebService):
 
     @property
     def is_setup(self):
-        return self.url and self.instance_code and self.sent_on_behalf_of
+        return (
+            self.url and self.instance_code and self.sent_on_behalf_of and self.password
+        )
 
     @property
     def _auth(self):
-        if self.user and self.password:
-            return (self.user, self.password)
+        if not self.password:
+            raise ValueError("Authentication password for NOTICe Webservice is missing")
+        return (self.user, self.password)
 
     def _get(self, endpoint, **parameters):
         return requests.get(

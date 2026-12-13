@@ -153,6 +153,10 @@ class NoticeNotification(NoticeElement):
                     "PU": "CODT_UniqueBorderingLicence",
                     "PE": "EnvClassBordering",
                 }.get(self.notification_subtype)
+            elif self.notification_type == "ARTICLE65":
+                self._licence_type = "Article65"
+            elif self.notification_type == "PPEIE":
+                self._licence_type = "MiscDemandEnvironment"
             else:
                 existing_licence = self.licence
                 if existing_licence:
@@ -186,10 +190,16 @@ class NoticeNotification(NoticeElement):
             "PM_ABANDON_COMMUNE": "ns3:TwiceDefaultRequest",
             "PM_ABANDON_COMMUNE_FTFD": "ns3:TwiceDefaultRequest",
             "ACTE_CESSION_COMMUNE": "ns3:TwiceDefaultRequest",
+            "REVISION_CP_FT_ENVOI_COMMUNE": "ns3:TwiceDefaultRequest",
+            "NOTIFICATION_RECEVABILITE_SANSEP_ART65_COMMUNE": "ns3:TwiceDefaultRequest",
+            "NOTIFICATION_NON_RECEVABILITE_ART65_COMMUNE": "ns3:TwiceDefaultRequest",
+            "ART65_ABANDON_COMMUNE": "ns3:TwiceDefaultRequest",
+            "ACTE_CONSTITUTION_SURETE_COMMUNE": "ns3:TwiceDefaultRequest",
             # Public Survey
             "DEMANDE_EP": "ns3:PublicSurveyRequest",
             "DEMANDE_EP_DOSSIER_PRECEDENT": "ns3:PublicSurveyRequest",
             "DEMANDE_EP_EXTRA": "ns3:PublicSurveyRequest",
+            "NOTIFICATION_RECEVABILITE_ART65_COMMUNE": "ns3:PublicSurveyRequest",
             # Summary Report
             "NOTIFICATION_RS_COMMUNE": "ns3:SummaryReportRequest",
             "NOTIFICATION_RS_COMMUNE_RETARD": "ns3:SummaryReportRequest",
@@ -198,8 +208,11 @@ class NoticeNotification(NoticeElement):
             "NOTIFICATION_PAS_ENVOI_RS_SFD": "ns3:SummaryReportRequest",
             "PM_RS_PAS_ENVOYE": "ns3:SummaryReportRequest",
             "PM_ENVOI_RS_COMMUNE": "ns3:SummaryReportRequest",
+            "PM_ENVOI_RS_HD_COMMUNE": "ns3:SummaryReportRequest",
             "PM_ENVOI_RS_HD_SFD_COMMUNE": "ns3:SummaryReportRequest",
             "PM_RS_PAS_ENVOYE_SFD": "ns3:SummaryReportRequest",
+            "ART65_ENVOI_PROJET_COMMUNE": "ns3:SummaryReportRequest",
+            "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE": "ns3:SummaryReportRequest",
             # Decision
             "NOTIFICATION_DECISION_COMMUNE": "ns3:DecisionRequest",
             "NOTIFICATION_DEC_RS_COMMUNE": "ns3:DecisionRequest",
@@ -207,6 +220,13 @@ class NoticeNotification(NoticeElement):
             "PM_ENVOI_DECISION_FT_COURRIER_COMMUNE": "ns3:DecisionRequest",
             "PM_REFUS_TACITE_COMMUNE": "ns3:DecisionRequest",
             "PM_RS_DECISION_COMMUNE": "ns3:DecisionRequest",
+            "ART65_FTAC_DECISION_COURRIER_COMMUNE": "ns3:DecisionRequest",
+            "ART65_AVIS_FT_COURRIER_COMMUNE": "ns3:DecisionRequest",
+            "ART65_REFUS_TACITE_COURRIER_COMMUNE": "ns3:DecisionRequest",
+            # Registre des modifications
+            "NOTIFICATION_ABANDON_COMMUNE": "ns3:TwiceDefaultRequest",
+            # Modification log
+            "DECISION_REGISTRE_COMMUNE": "ns3:TwiceDefaultRequest",
         }
         return specific.get(self.notice_type)
 

@@ -137,51 +137,6 @@
       />
 
   <interface
-      interface=".interfaces.ITechnicalServiceOpinionRequestEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IOpinionRequestEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IWalloonRegionDecisionEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IWalloonRegionOpinionRequestEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IWalloonRegionPrimoEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.ITransmitToSPWEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IAcknowledgmentEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.ICollegeReportEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
-      interface=".interfaces.IModificationDepositEvent"
-      type=".interfaces.IEventTypeType"
-      />
-
-  <interface
       interface=".interfaces.ISpecialConditionsRevisionDepositEvent"
       type=".interfaces.IEventTypeType"
       />
@@ -486,6 +441,26 @@
       type=".interfaces.IEventTypeType"
       />
 
+  <interface
+      interface=".interfaces.IModificationRegistryDecisionEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealAcknowledgmentEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealAnalysisEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealDecisionEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
   <adapter
       factory="plone.indexer.wrapper.IndexableObjectWrapper"
       provides="plone.indexer.interfaces.IIndexableObject"
@@ -515,7 +490,22 @@
       />
 
   <interface
+      interface=".interfaces.IDesignationEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
       interface=".interfaces.IAcknowledgmentOfTransfer"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IProvisionOfSecurity"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IReleaseOfSecurity"
       type=".interfaces.IEventTypeType"
       />
 

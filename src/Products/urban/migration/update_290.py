@@ -1,19 +1,26 @@
 # encoding: utf-8
 
 from Products.CMFCore.utils import getToolByName
+from Products.cron4plone.browser.configlets.cron_configuration import ICronConfiguration
 from Products.urban import URBAN_TYPES
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import INoticeImportFailedEvent
 from Products.urban.contentrules.notice import INoticeImportSucceededEvent
 from Products.urban.contentrules.notice import INoticeResponseFailedEvent
 from Products.urban.contentrules.utils import ContentRulesUtils
+from Products.urban.interfaces import ICessionEvent
+from Products.urban.interfaces import IEnvironmentBase
+from Products.urban.interfaces import IGenericLicence
 from Products.urban.migration.utils import cook_javascript_resources
+from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.services.notice import WebserviceNotice
 from Products.urban.setuphandlers import add_new_urban_licence_type
+from Products.urban.setuphandlers import addNoticeWarning
 from Products.urban.setuphandlers import createFolderDefaultValues
 from Products.urban.setuphandlers import createVocabularyFolder
 from Products.urban.setuphandlers import set_licence_folder_security
+from Products.urban.utils import getLicenceSchema
 from Products.urban.utils import moveElementAfter
 from dm.historical import getHistory
 from imio.helpers.catalog import reindexIndexes
@@ -24,6 +31,7 @@ from plone.registry import Record
 from plone.registry.interfaces import IRegistry
 from textwrap import dedent
 from zope.component import getUtility
+from zope.component import queryUtility
 from zope.event import notify
 
 import logging
@@ -67,6 +75,18 @@ def initialize_notice_settings(context):
         registry_record = Record(registry_field)
         registry_record.value = []
         registry.records["{0}.failed_notifications".format(base)] = registry_record
+    if (
+        "{0}.successful_notice_events_to_notify_by_email".format(base)
+        not in registry.records
+    ):
+        registry_field = field.List(
+            title=INoticeSettings["successful_notice_events_to_notify_by_email"].title
+        )
+        registry_record = Record(registry_field)
+        registry_record.value = []
+        registry.records[
+            "{0}.successful_notice_events_to_notify_by_email".format(base)
+        ] = registry_record
     logger.info("Upgrade done!")
 
 
@@ -780,3 +800,166 @@ def add_cessiontype_vocabulary(context):
     )
     createFolderDefaultValues(cessiontype_folder, cessiontype_values[1:], allowedtypes)
     logger.info("upgrade step done!")
+
+
+def add_article65_type(context):
+    """
+    Note: the events must be added by upgrade step in `urban.events`
+    """
+
+    logger = logging.getLogger("urban: Add Article 65 licences")
+
+    portal_setup = api.portal.get_tool("portal_setup")
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "workflow"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "update-workflow-rolemap"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "typeinfo"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "factorytool"
+    )
+
+    add_new_urban_licence_type("Article65")
+
+    logger.info("Upgrade done!")
+
+
+def add_notice_warning(context):
+    """
+    Add notice warning on portal_urban warnings field.
+    """
+    logger = logging.getLogger("urban: Add notice warning")
+    logger.info("starting upgrade steps")
+    addNoticeWarning(context)
+    markLicencesCreatedViaNotice()
+    logger.info("upgrade done!")
+
+
+def add_async_notice_mails(context):
+    initialize_notice_settings(context)
+
+
+def update_api_url(context):
+    record = "Products.urban.browser.notice_settings.INoticeSettings.url"
+
+    api.portal.set_registry_record(record, u"https://ipa.imio.be/spw/notice/v1/")
+
+
+def reindex_decision_date(context):
+    logger = logging.getLogger("urban: Reindex `getDecisionDate`")
+
+    catalog = api.portal.get_tool("portal_catalog")
+    brains = catalog(object_provides=IGenericLicence.__identifier__)
+    total = len(brains)
+    logger.info("Reindexing getDecisionDate on {0} licences".format(total))
+    for i, brain in enumerate(brains, 1):
+        licence = brain.getObject()
+        licence.reindexObject(idxs=["getDecisionDate"])
+    logger.info("upgrade step done!")
+
+
+def setup_cron4plone_notice_import(context):
+    logger = logging.getLogger("urban: Setup cron4plone notice import")
+
+    cron_cfg = queryUtility(
+        ICronConfiguration, name="cron4plone_config", context=api.portal.get()
+    )
+
+    line_to_add = u"0 * * * portal/@@import-from-notice"
+    if line_to_add not in cron_cfg.cronjobs:
+        new_list = list(cron_cfg.cronjobs) + [line_to_add]
+        cron_cfg.cronjobs = new_list
+
+    logger.info("upgrade step done!")
+
+
+def import_notice_form_buttons(context):
+    logger = logging.getLogger("urban: Import buttons for NOTICe forms")
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:default", "actions")
+    logger.info("upgrade step done!")
+
+
+def unhide_CODT_UniqueBorderingLicences(context):
+    logger = logging.getLogger("urban: Unhide CODT_UniqueBorderingLicences folder")
+    portal = api.portal.get()
+    urban = portal["urban"]
+    codt_uniqueborderinglicences = urban.get("codt_uniqueborderinglicences", None)
+    if codt_uniqueborderinglicences is None:
+        logger.warning("codt_uniqueborderinglicences folder is not present")
+        return
+    if codt_uniqueborderinglicences.getExcludeFromNav():
+        codt_uniqueborderinglicences.setExcludeFromNav(False)
+    logger.info("upgrade step done!")
+
+
+def upgrade_cession_transfer_of_licence(context):
+    """
+    Add TAL condition on cession event configs and check "isTransferOfLicence"
+    on licences that already have a cession event.
+    """
+    logger = logging.getLogger("urban: Upgrade cession transfer of licence")
+    logger.info("starting upgrade steps")
+    portal_urban = api.portal.get_tool("portal_urban")
+    for licence_config in portal_urban.objectValues("LicenceConfig"):
+        schema = getLicenceSchema(licence_config.getLicencePortalType())
+        if schema is None or schema.get("isTransferOfLicence") is None:
+            # here/mayAddTransferOfLicenceEvent would always be False on
+            # these licences and block cession event creation
+            continue
+        for event_config in licence_config.eventconfigs.objectValues():
+            if ICessionEvent.__identifier__ in (event_config.eventType or []):
+                event_config.TALCondition = "here/mayAddTransferOfLicenceEvent"
+
+    catalog = api.portal.get_tool("portal_catalog")
+    for brain in catalog(object_provides=IEnvironmentBase.__identifier__):
+        licence = brain.getObject()
+        if not licence.getAllEvents(ICessionEvent):
+            continue
+        if licence.getField("isTransferOfLicence") is None:
+            logger.warning(
+                "Skipping %s: no 'isTransferOfLicence' field on %s",
+                brain.getPath(),
+                licence.portal_type,
+            )
+            continue
+        licence.setIsTransferOfLicence(True)
+
+    logger.info("upgrade done!")
+
+
+def add_MiscDemandEnvironment_type(context):
+    """
+    Note: the events must be added by upgrade step in `urban.events`
+    """
+
+    logger = logging.getLogger("urban: Add MiscDemandEnvironment licences")
+
+    portal_setup = api.portal.get_tool("portal_setup")
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "workflow"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "update-workflow-rolemap"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "typeinfo"
+    )
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "factorytool"
+    )
+
+    add_new_urban_licence_type("MiscDemandEnvironment")
+
+    logger.info("Upgrade done!")
+
+
+def mark_licences_created_via_notice(context):
+    logger = logging.getLogger("urban: Mark licences created via NOTICE")
+    logger.info("starting upgrade steps")
+    markLicencesCreatedViaNotice()
+    logger.info("upgrade done!")

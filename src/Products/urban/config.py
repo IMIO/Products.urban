@@ -64,6 +64,7 @@ setDefaultRoles(DEFAULT_ADD_CONTENT_PERMISSION, ("Manager", "Owner", "Contributo
 ADD_CONTENT_PERMISSIONS = {
     "Applicant": "urban: Add Applicant",
     "Article127": "urban: Add Article127",
+    "Article65": "urban: Add Article65",
     "BuildLicence": "urban: Add BuildLicence",
     "CODT_Article127": "urban: Add CODT_Article127",
     "CODT_BuildLicence": "urban: Add CODT_BuildLicence",
@@ -98,6 +99,7 @@ ADD_CONTENT_PERMISSIONS = {
     "LicenceConfig": "urban: Add LicenceConfig",
     "Locality": "urban: Add Locality",
     "MiscDemand": "urban: Add MiscDemand",
+    "MiscDemandEnvironment": "urban: Add MiscDemandEnvironment",
     "OpinionRequestEventType": "urban: Add OpinionRequestEventType",
     "OrganisationTerm": "urban: Add OrganisationTerm",
     "ParcelOutLicence": "urban: Add ParcelOutLicence",
@@ -129,6 +131,7 @@ ADD_CONTENT_PERMISSIONS = {
 
 setDefaultRoles("urban: Add Applicant", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add Article127", ("Manager", "Contributor"))
+setDefaultRoles("urban: Add Article65", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add BuildLicence", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add City", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add Claimant", ("Manager", "Contributor", "ClaimantEditor"))
@@ -165,6 +168,7 @@ setDefaultRoles("urban: Add CODT_Inquiry", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add LicenceConfig", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add Locality", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add MiscDemand", ("Manager", "Contributor"))
+setDefaultRoles("urban: Add MiscDemandEnvironment", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add OpinionRequestEventType", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add OrganisationTerm", ("Manager", "Contributor"))
 setDefaultRoles("urban: Add ParcelOutLicence", ("Manager", "Contributor"))
@@ -203,6 +207,7 @@ URBAN_TYPES = [
     "CODT_BuildLicence",
     "Article127",
     "CODT_Article127",
+    "Article65",
     "CODT_CommercialLicence",
     "IntegratedLicence",
     "CODT_IntegratedLicence",
@@ -223,6 +228,7 @@ URBAN_TYPES = [
     "ParcelOutLicence",
     "CODT_ParcelOutLicence",
     "MiscDemand",
+    "MiscDemandEnvironment",
     "Division",
     "NotaryLetter",
     "CODT_NotaryLetter",
@@ -238,6 +244,7 @@ URBAN_TYPES_ACRONYM = {
     "BuildLicence": "P",
     "CODT_BuildLicence": "P",
     "Article127": "PA",
+    "Article65": "A65",
     "CODT_Article127": "PA",
     "CODT_CommercialLicence": "PIC",
     "IntegratedLicence": "PI",
@@ -259,6 +266,7 @@ URBAN_TYPES_ACRONYM = {
     "ParcelOutLicence": "PURB",
     "CODT_ParcelOutLicence": "PURB",
     "MiscDemand": "DD",
+    "MiscDemandEnvironment": "DDE",
     "Division": "DIV",
     "NotaryLetter": "NOT",
     "CODT_NotaryLetter": "NOT",
@@ -317,6 +325,8 @@ URBAN_ENVIRONMENT_TYPES = [
     "EnvClassThree",
     "ExplosivesPossession",
     "EnvClassBordering",
+    "Article65",
+    "MiscDemandEnvironment",
 ]
 
 LICENCE_FINAL_STATES = [

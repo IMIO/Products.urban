@@ -195,6 +195,10 @@ class IUrbanEventNotice(Interface):
     """Marker interface for .UrbanEventNotice.UrbanEventNotice"""
 
 
+class ILicenceCreatedViaNoticeWS(Interface):
+    """Marker interface for a licence created through the Notice webservice"""
+
+
 class IUrbanEventOpinionRequest(Interface):
     """Marker interface for .UrbanEventOpinionRequest.UrbanEventOpinionRequest"""
 
@@ -209,6 +213,10 @@ class IOrganisationTerm(Interface):
 
 class IMiscDemand(Interface):
     """Marker interface for .MiscDemand.MiscDemand"""
+
+
+class IMiscDemandEnvironment(Interface):
+    """Marker interface for .MiscDemandEnvironment.MiscDemandEnvironment"""
 
 
 class IPreliminaryNotice(IGenericLicence):
@@ -645,6 +653,10 @@ class ICessionEvent(Interface):
     __doc__ = _("""ICessionEvent type marker interface""")
 
 
+class IDesignationEvent(Interface):
+    __doc__ = _("""IDesignationEvent type marker interface""")
+
+
 class IUrbanBase(Interface):
     """Marker interface for .Base.UrbanBase"""
 
@@ -665,8 +677,8 @@ class ICODT_NotaryLetter(IGenericLicence):
     """Marker interface for CODT_ NotaryLetter"""
 
 
-class IEnvCLassOne(Interface):
-    """Marker interface for EnvClassOne"""
+class IArticle65(IEnvironmentLicence):
+    """Marker interface for Article65"""
 
 
 class IContactFolder(Interface):
@@ -832,3 +844,27 @@ class IMissingCapakey(Interface):
 
 class IAcknowledgmentOfTransfer(Interface):
     __doc__ = _("""IAcknowledgmentOfTransfer type marker interface""")
+
+
+class IProvisionOfSecurity(Interface):
+    __doc__ = _("""IProvisionOfSecurity type marker interface""")
+
+
+class IReleaseOfSecurity(Interface):
+    __doc__ = _("""IReleaseOfSecurity type marker interface""")
+
+
+class IModificationRegistryDecisionEvent(Interface):
+    __doc__ = _("""IModificationRegistryDecisionEvent type marker interface""")
+
+
+class IAppealAcknowledgmentEvent(Interface):
+    __doc__ = _("""IAppealAcknowledgmentEvent type marker interface""")
+
+
+class IAppealAnalysisEvent(Interface):
+    __doc__ = _("""IAppealAnalysisEvent type marker interface""")
+
+
+class IAppealDecisionEvent(Interface):
+    __doc__ = _("""IAppealDecisionEvent type marker interface""")

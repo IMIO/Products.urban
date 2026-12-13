@@ -308,6 +308,32 @@ class NoticeResponseActionForm(Form):
     def do_additional_validation(self, data, errors):
         pass
 
+    def _validate_decision_code(self, data, errors):
+        college_decision_code = self.context.getDecision()
+        if type(college_decision_code) is list and len(college_decision_code) > 0:
+            college_decision_code = college_decision_code[0]
+        if not college_decision_code:
+            raise ActionExecutionError(
+                Invalid(
+                    _(
+                        u"No college decision code was provided in the event; please edit it and select a code first."
+                    )
+                )
+            )
+
+    def _validate_opinion_code(self, data, errors):
+        college_opinion_code = self.context.getCollegeOpinion()
+        if type(college_opinion_code) is list and len(college_opinion_code) > 0:
+            college_opinion_code = college_opinion_code[0]
+        if not college_opinion_code:
+            raise ActionExecutionError(
+                Invalid(
+                    _(
+                        u"No college opinion code was provided in the event; please edit it and select a code first."
+                    )
+                )
+            )
+
 
 class ITransferFolderToDPAActionForm(ITransferBaseActionForm):
     incoming_notification = schema.Choice(
@@ -317,6 +343,7 @@ class ITransferFolderToDPAActionForm(ITransferBaseActionForm):
                 "TRANSFERT_DOSSIER",
                 "TRANSFERT_DOSSIER_DRC",
                 "TRANSFERT_DOSSIER_PM",
+                "REVISION_CP_FT_ENVOI_COMMUNE",
             ],
             ["transfer_folder_to_dpa"],
         ),
@@ -348,6 +375,7 @@ class ITransferDatesTicketActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP",
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
+                "NOTIFICATION_RECEVABILITE_ART65_COMMUNE",
             ],
             ["transfer_dates"],
         ),
@@ -379,6 +407,7 @@ class ITransferTicketActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP",
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
+                "NOTIFICATION_RECEVABILITE_ART65_COMMUNE",
             ],
             ["transfer_ticket", "transfer_ticket_final"],
         ),
@@ -436,6 +465,7 @@ class ITransferOpinionActionForm(ITransferBaseActionForm):
                 "DEMANDE_EP",
                 "DEMANDE_EP_DOSSIER_PRECEDENT",
                 "DEMANDE_EP_EXTRA",
+                "NOTIFICATION_RECEVABILITE_ART65_COMMUNE",
             ],
             ["transfer_opinion", "transfer_ticket_final"],
         ),
@@ -512,8 +542,11 @@ class ITransferDecisionActionForm(ITransferBaseActionForm):
                 "NOTIFICATION_RS_COMMUNE_RETARD_SFD",
                 "NOTIFICATION_PAS_ENVOI_RS",
                 "NOTIFICATION_PAS_ENVOI_RS_SFD",
+                "PM_ENVOI_RS_HD_COMMUNE",
                 "PM_RS_PAS_ENVOYE",
                 "PM_ENVOI_RS_COMMUNE",
+                "ART65_ENVOI_PROJET_COMMUNE",
+                "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE",
             ],
             ["transfer_decision"],
         ),
@@ -541,17 +574,7 @@ class TransferDecisionActionForm(NoticeResponseActionForm):
         return output
 
     def do_additional_validation(self, data, errors):
-        college_decision_code = self.context.getDecision()
-        if type(college_decision_code) is list and len(college_decision_code) > 0:
-            college_decision_code = college_decision_code[0]
-        if not college_decision_code:
-            raise ActionExecutionError(
-                Invalid(
-                    _(
-                        u"No college decision code was provided in the event; please edit it and select a code first."
-                    )
-                )
-            )
+        self._validate_decision_code(data, errors)
 
     def transfer_response(self, data):
         incoming_id = data.get("incoming_notification")
@@ -579,12 +602,18 @@ class ITransferDecisionDisplayActionForm(ITransferBaseActionForm):
                 "NOTIFICATION_PAS_ENVOI_RS_SFD",
                 "PM_RS_PAS_ENVOYE",
                 "PM_ENVOI_RS_COMMUNE",
+                "PM_ENVOI_RS_HD_COMMUNE",
                 "NOTIFICATION_DECISION_COMMUNE",
                 "NOTIFICATION_DEC_RS_COMMUNE",
                 "NOTIFICATION_DECRS_REFUS_TACITE_COMMUNE",
                 "PM_ENVOI_DECISION_FT_COURRIER_COMMUNE",
                 "PM_RS_DECISION_COMMUNE",
                 "PM_REFUS_TACITE_COMMUNE",
+                "ART65_ENVOI_PROJET_COMMUNE",
+                "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE",
+                "ART65_FTAC_DECISION_COURRIER_COMMUNE",
+                "ART65_AVIS_FT_COURRIER_COMMUNE",
+                "ART65_REFUS_TACITE_COURRIER_COMMUNE",
             ],
             ["transfer_decision_display"],
         ),
@@ -630,6 +659,9 @@ class TransferDecisionDisplayActionForm(NoticeResponseActionForm):
             "NOTIFICATION_PAS_ENVOI_RS_SFD",
             "PM_RS_PAS_ENVOYE",
             "PM_ENVOI_RS_COMMUNE",
+            "PM_ENVOI_RS_HD_COMMUNE",
+            "ART65_ENVOI_PROJET_COMMUNE",
+            "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE",
         ):
             decision_event, college_decision = self._get_decision_data(incoming_id)
             if not decision_event:
@@ -648,6 +680,9 @@ class TransferDecisionDisplayActionForm(NoticeResponseActionForm):
             "PM_ENVOI_DECISION_FT_COURRIER_COMMUNE",
             "PM_RS_DECISION_COMMUNE",
             "PM_REFUS_TACITE_COMMUNE",
+            "ART65_FTAC_DECISION_COURRIER_COMMUNE",
+            "ART65_AVIS_FT_COURRIER_COMMUNE",
+            "ART65_REFUS_TACITE_COURRIER_COMMUNE",
         ):
             result = self.context.transfer_decision_display(incoming_id)
         return result
@@ -804,6 +839,9 @@ class TransferOpinionGesperEPActionForm(NoticeResponseActionForm):
         output = college_opinion.output if college_opinion else ""
         self.field_values_to_store["college_opinion"] = output
         return output
+
+    def do_additional_validation(self, data, errors):
+        self._validate_opinion_code(data, errors)
 
     def transfer_response(self, data):
         incoming_id = data.get("incoming_notification")
@@ -967,17 +1005,7 @@ class TransferOpinionGesperAPActionForm(NoticeResponseActionForm):
         return output
 
     def do_additional_validation(self, data, errors):
-        college_opinion_code = self.context.getCollegeOpinion()
-        if type(college_opinion_code) is list and len(college_opinion_code) > 0:
-            college_opinion_code = college_opinion_code[0]
-        if not college_opinion_code:
-            raise ActionExecutionError(
-                Invalid(
-                    _(
-                        u"No college opinion code was provided in the event; please edit it and select a code first."
-                    )
-                )
-            )
+        self._validate_opinion_code(data, errors)
 
     def transfer_response(self, data):
         incoming_id = data.get("incoming_notification")
@@ -1033,6 +1061,9 @@ class TransferOpinionGesperOpinionRequestActionForm(NoticeResponseActionForm):
         output = college_opinion.output if college_opinion else ""
         self.field_values_to_store["college_opinion"] = output
         return output
+
+    def do_additional_validation(self, data, errors):
+        self._validate_opinion_code(data, errors)
 
     def transfer_response(self, data):
         incoming_id = data.get("incoming_notification")

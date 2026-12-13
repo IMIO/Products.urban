@@ -16,17 +16,19 @@ class INoticeSettings(Interface):
     url = schema.URI(
         title=_("Webservice URL"),
         required=True,
-        default="https://api-staging.imio.be/spw/notice/v1/",
+        default="https://ipa.imio.be/spw/notice/v1/",
     )
 
     municipality_id = schema.TextLine(
         title=_("Municipality ID in Notice"),
-        required=True,
+        required=False,
+        default=u"",
     )
 
     sent_on_behalf_of_municipality_id = schema.TextLine(
         title=_("Sent On Behalf Of Municipality ID in Notice"),
-        required=True,
+        required=False,
+        default=u"",
     )
 
     last_import_date = schema.Datetime(
@@ -37,6 +39,13 @@ class INoticeSettings(Interface):
     failed_notifications = schema.List(
         title=_("Failed notifications"),
         value_type=schema.ASCIILine(),
+        required=False,
+        default=[],
+    )
+
+    successful_notice_events_to_notify_by_email = schema.List(
+        title=_("Successful NOTICe events to notify by email"),
+        value_type=schema.TextLine(),
         required=False,
         default=[],
     )

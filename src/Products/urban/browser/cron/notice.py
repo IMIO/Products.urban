@@ -6,6 +6,8 @@ from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
 from Products.urban.contentrules.notice import NoticeImportSucceededEvent
 from Products.urban.interfaces import IBaseBuildLicence
+from Products.urban.interfaces import IEnvironmentBase
+from Products.urban.interfaces import ILicenceCreatedViaNoticeWS
 from Products.urban.notice.exceptions import ErrorProcessingNotificationException
 from Products.urban.notice.exceptions import FailedGettingRecentNotificationsException
 from Products.urban.notice.exceptions import NoImplementationFoundException
@@ -23,6 +25,7 @@ from time import sleep
 from zope.annotation.interfaces import IAnnotations
 from zope.event import notify
 from zope.i18n import translate
+from zope.interface import alsoProvides
 from zope.lifecycleevent import ObjectModifiedEvent
 
 import logging
@@ -35,10 +38,23 @@ logger = logging.getLogger("urban: Notice Cron")
 class ImportFromNoticeView(BrowserView):
     """Get new notification from Notice API"""
 
+    last_import_date_key = (
+        "Products.urban.browser.notice_settings.INoticeSettings.last_import_date"
+    )
+    failed_notifications_key = (
+        "Products.urban.browser.notice_settings.INoticeSettings.failed_notifications"
+    )
+    successful_notice_events_to_notify_by_email_key = "Products.urban.browser.notice_settings.INoticeSettings.successful_notice_events_to_notify_by_email"
+
     def __call__(self):
 
         self._initialize()
+        if not self.notice_service.is_setup:
+            logger.info(u"Skipping NOTICe cron import (not set up)")
+            return "OK"
+
         self._add_random_sleep()
+        self.notify_successful_imports_from_previous_tick()
         self._retry_failed_notifications()
         self._process_fresh_notifications()
         self._save_progress()
@@ -51,7 +67,7 @@ class ImportFromNoticeView(BrowserView):
         self.retry_failed_notifications = self.request.form.get("retry") == "1"
         self.last_import_date = (
             api.portal.get_registry_record(
-                "Products.urban.browser.notice_settings.INoticeSettings.last_import_date",
+                self.last_import_date_key,
                 default=datetime(2000, 1, 1),
             )
             or datetime(2000, 1, 1)
@@ -59,7 +75,7 @@ class ImportFromNoticeView(BrowserView):
         self.latest_successful_date = self.last_import_date
         self.failed_notifications = (
             api.portal.get_registry_record(
-                "Products.urban.browser.notice_settings.INoticeSettings.failed_notifications",
+                self.failed_notifications_key,
                 default=[],
             )
             or []
@@ -76,6 +92,81 @@ class ImportFromNoticeView(BrowserView):
             delay = randint(1, 1800)
             logger.info(u"Delaying NOTICe cron call by %s seconds", delay)
             sleep(delay)
+
+    def notify_successful_imports_from_previous_tick(self):
+        """
+        Triggers successful NOTICe content rule on events previously imported.
+
+        Origin of this method:
+            in case of a ConflictError after the cron tick,
+            the changes can be lost and the cron task restarts from nothing.
+            The problem is that a successful import email has already been sent to users.
+            Differing this action avoids this,
+            as queued event objects to notify are checked for existence first.
+
+        Warning:
+            there is always a risk of losing emails if they are sent too quickly.
+        Temporary solution:
+            the sleep call after a successful content rule execution.
+        """
+        events_to_notify = (
+            api.portal.get_registry_record(
+                self.successful_notice_events_to_notify_by_email_key,
+                default=[],
+            )
+            or []
+        )
+        handled_events = []
+
+        for event_path in events_to_notify:
+            event = api.content.get(path=event_path)
+            if not event:
+                handled_events.append(event_path)
+                logger.warning(
+                    "Skipping notification of missing NOTICe event: %s", event_path
+                )
+            else:
+                annotations = IAnnotations(event)
+                key = "notice_notification"
+                notice = annotations.get(key, {})
+                incoming = notice.get("incoming", {})
+                notice_id = incoming.get("notice_id")
+                notice_type = incoming.get("notice_type")
+
+                try:
+                    args = {
+                        "notice_id": notice_id,
+                        "notice_type": translate(
+                            notice_type, "urban", context=self.request
+                        ),
+                    }
+                    event_wrapper = IContextWrapper(event)(**args)
+                    notify(NoticeImportSucceededEvent(event_wrapper))
+                    handled_events.append(event_path)
+                    logger.info(
+                        "Triggered notification of successfully imported NOTICe event: %s",
+                        event_path,
+                    )
+                    sleep(
+                        5
+                    )  # reduces risk of losing emails (happens when sending them too quickly)
+                except Exception:
+                    logger.exception(
+                        u"Failed to emit NoticeImportSucceededEvent for notice_id=%s",
+                        notice_id,
+                    )
+
+        leftover_events = [
+            event_path
+            for event_path in events_to_notify
+            if event_path not in handled_events
+        ]
+        if events_to_notify != leftover_events:
+            api.portal.set_registry_record(
+                self.successful_notice_events_to_notify_by_email_key,
+                leftover_events,
+            )
+        logger.info("Notified successfully imported NOTICe events")
 
     def _retry_failed_notifications(self):
         """Retry processing of previously failed notifications, if requested."""
@@ -115,7 +206,7 @@ class ImportFromNoticeView(BrowserView):
                 remaining_failed.append(failed_notice_id)
 
         api.portal.set_registry_record(
-            "Products.urban.browser.notice_settings.INoticeSettings.failed_notifications",
+            self.failed_notifications_key,
             remaining_failed,
         )
         self.failed_notifications = remaining_failed
@@ -171,7 +262,7 @@ class ImportFromNoticeView(BrowserView):
 
         if self.latest_successful_date > self.last_import_date:
             api.portal.set_registry_record(
-                "Products.urban.browser.notice_settings.INoticeSettings.last_import_date",
+                self.last_import_date_key,
                 self.latest_successful_date,
             )
             logger.info(
@@ -180,7 +271,7 @@ class ImportFromNoticeView(BrowserView):
             )
 
         api.portal.set_registry_record(
-            "Products.urban.browser.notice_settings.INoticeSettings.failed_notifications",
+            self.failed_notifications_key,
             self.failed_notifications,
         )
         if self.failed_notifications:
@@ -224,7 +315,7 @@ class ImportFromNoticeView(BrowserView):
             notice_id,
         )
 
-        # TWICE
+        # TWICE (PE/PU, PM)
 
         if detailed_notification.notice_type == "TRANSFERT_DOSSIER":
             handler = NewLicenceHandler
@@ -271,6 +362,7 @@ class ImportFromNoticeView(BrowserView):
             "NOTIFICATION_PAS_ENVOI_RS_SFD",
             "PM_RS_PAS_ENVOYE",
             "PM_RS_PAS_ENVOYE_SFD",
+            "PM_ENVOI_RS_HD_COMMUNE",
             "PM_ENVOI_RS_HD_SFD_COMMUNE",
             "PM_ENVOI_RS_COMMUNE",
         ):
@@ -289,6 +381,46 @@ class ImportFromNoticeView(BrowserView):
             "ARRET_PLAN_MODIF_COMMUNE_MANUELLE",
         ):
             handler = StopForAmendedPlansHandler
+
+        # Article 65
+
+        elif detailed_notification.notice_type == "REVISION_CP_FT_ENVOI_COMMUNE":
+            handler = SpecialConditionsRevisionDepositHandler
+
+        elif detailed_notification.notice_type in (
+            "NOTIFICATION_RECEVABILITE_ART65_COMMUNE",
+            "NOTIFICATION_RECEVABILITE_SANSEP_ART65_COMMUNE",
+        ):
+            handler = SpecialConditionsPublicSurveyHandler
+
+        elif (
+            detailed_notification.notice_type
+            == "NOTIFICATION_NON_RECEVABILITE_ART65_COMMUNE"
+        ):
+            handler = SpecialConditionsInadmissibleHandler
+
+        elif detailed_notification.notice_type in (
+            "ART65_ENVOI_PROJET_COMMUNE",
+            "ART65_ENVOI_TARDIF_AVISFT_COURRIER_COMMUNE",
+        ):
+            handler = SpecialConditionsRevisionProjectHandler
+
+        elif detailed_notification.notice_type in (
+            "ART65_FTAC_DECISION_COURRIER_COMMUNE",
+            "ART65_AVIS_FT_COURRIER_COMMUNE",
+            "ART65_REFUS_TACITE_COURRIER_COMMUNE",
+        ):
+            handler = SpecialConditionsDecisionSPWHandler
+
+        elif detailed_notification.notice_type == "ART65_ABANDON_COMMUNE":
+            handler = SpecialConditionsAbandonHandler
+        elif detailed_notification.notice_type == "ACTE_CONSTITUTION_SURETE_COMMUNE":
+            handler = ProvisionOfSecurityHandler
+
+        # PPEIE
+
+        elif detailed_notification.notice_type == "PPEIE_DESIGNATION_COMMUNES":
+            handler = PPEIEDesignationHandler
 
         # GESPER
 
@@ -335,6 +467,8 @@ class ImportFromNoticeView(BrowserView):
             handler = GesperFreeNotificationSPWHandler
         elif detailed_notification.notice_type in ("ACTE_CESSION_COMMUNE",):
             handler = CessionSpwHandler
+        elif detailed_notification.notice_type == "NOTIFICATION_ABANDON_COMMUNE":
+            handler = AbandonRegisterModificationSpwHandler
         else:
             raise NoImplementationFoundException(detailed_notification.notice_type)
 
@@ -368,14 +502,17 @@ class IncomingNoticeHandler(object):
         self.create_incoming_event()
         self.import_documents()
         self.do_licence_transition()
-        self.notify_successful_import()
+        self.enqueue_successful_import_notification()
 
     def create_licence(self):
         self.licence = api.content.create(
             container=self.notification.container, **self.notification.serialize()
         )
+        alsoProvides(self.licence, ILicenceCreatedViaNoticeWS)
         if IBaseBuildLicence.providedBy(self.licence):
             self.licence.setUsage("not_applicable")
+        if IEnvironmentBase.providedBy(self.licence):
+            self.licence.setValidityDelay(None)
         self.licence.setFoldermanagers(
             self.notification.foldermanagers
         )  # Must be set manually, serialized value is ignored at creation
@@ -453,15 +590,8 @@ class IncomingNoticeHandler(object):
         api.content.transition(self.event, to_state="closed")
 
     def fill_incoming_event(self):
-        usable_date = None
-        if self.notification.send_date:
-            usable_date = self.notification.send_date
-        elif self.notification.status_date:
-            usable_date = self.notification.status_date
-
-        if usable_date:
-            event_date = DateTime(str(usable_date))
-            self.event.setEventDate(event_date)
+        event_date = DateTime(str(self.notification.reception_date))
+        self.event.setEventDate(event_date)
 
         self.event.store_incoming_notice(
             self.notification.noticeId,
@@ -469,9 +599,22 @@ class IncomingNoticeHandler(object):
             self.notification.reception_date,
         )
 
+    def set_decision_from_code(self, decision_code, mapping_decision_terms):
+        available_terms = self.event.Vocabulary("decision")[0].keys()
+        for term in mapping_decision_terms.get(decision_code, []):
+            if term in available_terms:
+                self.event.setDecision(term)
+                return term
+        self.event.setDescription(u"Décision: {}".format(decision_code))
+        return None
+
     def import_documents(self):
         for document in self.notification.documents:
-            at_file = api.content.create(container=self.event, **document.serialize())
+            # A notification may carry several documents with the same filename:
+            # let plone.api suffix the id (-1, -2, ...) instead of raising BadRequest
+            at_file = api.content.create(
+                container=self.event, safe_id=True, **document.serialize()
+            )
             data_wrapper = StringIO(document.document)
             data_wrapper.filename = document.filename
             at_file.setFile(data_wrapper)
@@ -506,7 +649,7 @@ class IncomingNoticeHandler(object):
     def set_reference_ft(self):
         try:
             licence_ref = self.licence.getReferenceFT()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceFT
@@ -517,7 +660,7 @@ class IncomingNoticeHandler(object):
     def set_reference_ft_pm(self):
         try:
             licence_ref = self.licence.getReferenceFT_PM()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceFT_PM
@@ -528,7 +671,7 @@ class IncomingNoticeHandler(object):
     def set_reference_dgatlp(self):
         try:
             licence_ref = self.licence.getReferenceDGATLP()
-        except AttributeError:
+        except (AttributeError, KeyError):
             return
 
         notification_ref = self.notification.referenceDGATLP
@@ -577,27 +720,38 @@ class IncomingNoticeHandler(object):
         )
         return translate(msg, context=self.request)
 
-    def notify_successful_import(self):
-        notice_id = ""
-        try:
-            notice_id = self.notification.noticeId
-            notice_type = self.notification.notice_type
-            args = {
-                "notice_id": notice_id,
-                "notice_type": translate(notice_type, "urban", context=self.request),
-            }
-            event_wrapper = IContextWrapper(self.event)(**args)
-            notify(NoticeImportSucceededEvent(event_wrapper))
-        except Exception:
-            logger.exception(
-                u"Failed to emit NoticeImportSucceededEvent for notice_id=%s",
-                notice_id,
+    def enqueue_successful_import_notification(self):
+        successful_notice_events_to_notify_by_email_key = "Products.urban.browser.notice_settings.INoticeSettings.successful_notice_events_to_notify_by_email"
+        portal_physical_path = api.portal.get().getPhysicalPath()
+        event_physical_path = self.event.getPhysicalPath()
+        relative_path = event_physical_path[len(portal_physical_path) :]
+        event_path = "/" + "/".join(relative_path)
+
+        events_to_notify = (
+            api.portal.get_registry_record(
+                successful_notice_events_to_notify_by_email_key,
+                default=[],
+            )
+            or []
+        )
+
+        if event_path not in events_to_notify:
+            events_to_notify.append(event_path)
+            api.portal.set_registry_record(
+                successful_notice_events_to_notify_by_email_key,
+                events_to_notify,
             )
 
 
 class NewLicenceHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IDepositEvent"
     create_licence_if_missing = True
+    # Folders transferred through Notice are submitted online via MonEspace
+    deposit_type = "digital"
+
+    def fill_incoming_event(self):
+        super(NewLicenceHandler, self).fill_incoming_event()
+        self.event.setDepositType(self.deposit_type)
 
 
 class MissingPartDepositHandler(IncomingNoticeHandler):
@@ -616,12 +770,27 @@ class ModificationDepositHandler(IncomingNoticeHandler):
         return "deposit"
 
 
+class SpecialConditionsRevisionDepositHandler(IncomingNoticeHandler):
+    event_config_marker = (
+        "Products.urban.interfaces.ISpecialConditionsRevisionDepositEvent"
+    )
+    create_licence_if_missing = True
+
+    @property
+    def desired_licence_state(self):
+        return "deposit"
+
+
 class InadmissibleHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IRefusedIncompletenessEvent"
 
     @property
     def desired_licence_state(self):
         return "inacceptable"
+
+
+class SpecialConditionsInadmissibleHandler(InadmissibleHandler):
+    create_licence_if_missing = True
 
 
 class IncompleteHandler(IncomingNoticeHandler):
@@ -638,6 +807,10 @@ class PublicSurveyHandler(IncomingNoticeHandler):
     @property
     def desired_licence_state(self):
         return "complete"
+
+
+class SpecialConditionsPublicSurveyHandler(PublicSurveyHandler):
+    create_licence_if_missing = True
 
 
 class BorderingPublicSurveyHandler(IncomingNoticeHandler):
@@ -704,8 +877,20 @@ class AbandonHandler(IncomingNoticeHandler):
         return "retired"
 
 
+class SpecialConditionsAbandonHandler(AbandonHandler):
+    create_licence_if_missing = True
+
+
 class SummaryReportHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IDecisionProjectFromSPWEvent"
+    # existing externaldecisions terms kept their historical ids, map the
+    # NOTICE codes to them (new terms are created with the NOTICE code as id)
+    external_decision_mapping = {
+        "FAVORABLE": "favorable",
+        "DEFAVORABLE": "defavorable",
+        "FAVORABLE_CONDITIONS": "favorable-conditionnel",
+        "FAVORABLE_PARTIEL": "FAVORABLE_PARTIEL",
+    }
 
     @property
     def desired_licence_state(self):
@@ -718,8 +903,24 @@ class SummaryReportHandler(IncomingNoticeHandler):
             event_date = DateTime(str(self.notification.due_date))
             self.event.setUltimeDate(event_date)
 
-        if self.notification.proposed_decision_code:
-            self.event.setExternalDecision(self.notification.proposed_decision_code)
+        decision_code = self.notification.proposed_decision_code
+        if decision_code:
+            mapped_value = self.external_decision_mapping.get(decision_code)
+            if mapped_value is not None:
+                self.event.setExternalDecision(mapped_value)
+            else:
+                msg = _(
+                    u"Proposed opinion: ${decision_code}",
+                    mapping={"decision_code": decision_code},
+                )
+                self.event.setDescription(translate(msg, context=self.request))
+
+
+class SpecialConditionsRevisionProjectHandler(SummaryReportHandler):
+    event_config_marker = (
+        "Products.urban.interfaces.ISpecialConditionsRevisionProjectEvent"
+    )
+    create_licence_if_missing = True
 
 
 class DecisionSPWHandler(IncomingNoticeHandler):
@@ -731,18 +932,12 @@ class DecisionSPWHandler(IncomingNoticeHandler):
         if self.notification.decision_code:
             # set decision (octroi / refus)
             mapping_decision_terms = {
-                "OCTROI": "favorable",
-                "REFUS": "defavorable",
+                "OCTROI": ["octroi", "favorable"],
+                "REFUS": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(
-                self.notification.decision_code
+            self.set_decision_from_code(
+                self.notification.decision_code, mapping_decision_terms
             )
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(
-                    u"Décision: {}".format(self.notification.decision_code)
-                )
 
     @property
     def desired_licence_state(self):
@@ -757,12 +952,28 @@ class DecisionSPWHandler(IncomingNoticeHandler):
             return ""
 
 
+class SpecialConditionsDecisionSPWHandler(DecisionSPWHandler):
+    event_config_marker = (
+        "Products.urban.interfaces.ISpecialConditionsRevisionDecisionEvent"
+    )
+    create_licence_if_missing = True
+
+
 class StopForAmendedPlansHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IIntentionToSubmitAmendedPlans"
 
     @property
     def desired_licence_state(self):
         return "suspension"
+
+
+class PPEIEDesignationHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IDesignationEvent"
+    create_licence_if_missing = True
+
+
+class ProvisionOfSecurityHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IProvisionOfSecurity"
 
 
 class GesperPublicSurveyHandler(IncomingNoticeHandler):
@@ -784,15 +995,11 @@ class GesperDecisionSPWHandler(IncomingNoticeHandler):
         decision_code = self.notification.decision_code
         if decision_code:
             mapping_decision_terms = {
-                "UFD2_DEMAT_DECISION_FD": "favorable",
-                "UFD2_DECISION_FD_OCTROI": "favorable",
-                "UFD2_DECISION_FD_REFUSEE": "defavorable",
+                "UFD2_DEMAT_DECISION_FD": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_OCTROI": ["octroi", "favorable"],
+                "UFD2_DECISION_FD_REFUSEE": ["refus", "defavorable"],
             }
-            urban_decision_term = mapping_decision_terms.get(decision_code)
-            if urban_decision_term:
-                self.event.setDecision(urban_decision_term)
-            else:
-                self.event.setDescription(u"Décision: {}".format(decision_code))
+            self.set_decision_from_code(decision_code, mapping_decision_terms)
 
     @property
     def desired_licence_state(self):
@@ -827,7 +1034,13 @@ class CessionSpwHandler(IncomingNoticeHandler):
 
     def update_licence(self):
         super(CessionSpwHandler, self).update_licence()
+        self.set_transfer_of_licence()
         self.import_new_applicant()
+
+    def set_transfer_of_licence(self):
+        if self.licence.getField("isTransferOfLicence") is None:
+            return
+        self.licence.setIsTransferOfLicence(True)
 
     def import_new_applicant(self):
         # Without parties, every applicant would be disabled
@@ -886,3 +1099,7 @@ class CessionSpwHandler(IncomingNoticeHandler):
     def process(self):
         super(CessionSpwHandler, self).process()
         notify(ObjectModifiedEvent(self.licence))
+
+
+class AbandonRegisterModificationSpwHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IAbandonEvent"

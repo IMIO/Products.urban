@@ -31,21 +31,6 @@
       />
 
   <browser:page
-      name="codt_uniqueborderinglicenceview"
-      for="Products.urban.interfaces.ICODT_UniqueBorderingLicence"
-      class=".codt_uniqueborderinglicenceview.CODTUniqueBorderingLicenceView"
-      template="templates/codt_uniqueborderinglicenceview.pt"
-      permission="zope2.View"
-      />
-
-  <browser:page
-      name="codt_uniqueborderinglicence-macros"
-      for="Products.urban.interfaces.ICODT_UniqueBorderingLicence"
-      template="templates/codt_uniqueborderinglicencemacros.pt"
-      permission="zope2.View"
-      />
-
-  <browser:page
       name="licencemacros"
       for="Products.urban.interfaces.IGenericLicence"
       template="templates/licencemacros.pt"
@@ -202,6 +187,22 @@
       template="templates/codt_uniqueborderinglicencemacros.pt"
       permission="zope2.View"
       />
+
+  <browser:page
+      name="article65view"
+      for="Products.urban.interfaces.IArticle65"
+      class=".article65view.Article65View"
+      template="templates/article65view.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="article65-macros"
+      for="Products.urban.interfaces.IArticle65"
+      template="templates/article65macros.pt"
+      permission="zope2.View"
+      />
+
 
   <browser:page
       name="codt_integratedlicenceview"
@@ -410,6 +411,21 @@
       name="miscdemand-macros"
       for="Products.urban.interfaces.IMiscDemand"
       template="templates/miscdemandmacros.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="miscdemandenvironmentview"
+      for="Products.urban.interfaces.IMiscDemandEnvironment"
+      class=".miscdemandenvironmentview.MiscDemandEnvironmentView"
+      template="templates/miscdemandenvironmentview.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="miscdemandenvironment-macros"
+      for="Products.urban.interfaces.IMiscDemandEnvironment"
+      template="templates/miscdemandenvironmentmacros.pt"
       permission="zope2.View"
       />
 
