@@ -3,11 +3,13 @@
 from AccessControl import ClassSecurityInfo
 from Products.Archetypes.atapi import *
 from Products.CMFDynamicViewFTI.browserdefault import BrowserDefaultMixin
-from Products.urban import UrbanMessage as _
 from Products.urban import interfaces
+from Products.urban import UrbanMessage as _
 from Products.urban.config import *
+from Products.urban.content.licence.MiscDemand import (
+    finalizeSchema as finalizeSchema_miscdemand,
+)
 from Products.urban.content.licence.MiscDemand import MiscDemand
-from Products.urban.content.licence.MiscDemand import finalizeSchema as finalizeSchema_miscdemand
 
 ##code-section module-header #fill in your manual code here
 from Products.urban.utils import setOptionalAttributes
@@ -100,6 +102,7 @@ def finalizeSchema(schema, folderish=False, moveDiscussion=True):
     """
     schema.moveField("referenceFT", after="reference")
     return schema
+
 
 finalizeSchema_miscdemand(MiscDemandEnvironment_schema)
 finalizeSchema(MiscDemandEnvironment_schema)
