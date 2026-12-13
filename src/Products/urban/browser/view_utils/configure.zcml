@@ -33,4 +33,11 @@
       permission="cmf.ManagePortal"
       />
 
+  <browser:page
+      name="ws-delib-utils"
+      for="Products.urban.interfaces.IUrbanEvent"
+      class=".ws_delib.WSDelibUtilsView"
+      permission="cmf.ManagePortal"
+      />
+
 </configure>
