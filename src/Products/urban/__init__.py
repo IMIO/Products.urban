@@ -128,6 +128,7 @@ from Products.urban.content import UrbanEventFollowUp  # noqa
 from Products.urban.content import UrbanEventInquiry  # noqa
 from Products.urban.content import UrbanEventInspectionReport  # noqa
 from Products.urban.content.licence import Article127  # noqa
+from Products.urban.content.licence import Article65  # noqa
 from Products.urban.content.licence import BuildLicence  # noqa
 from Products.urban.content.licence import CODT_Article127  # noqa
 from Products.urban.content.licence import CODT_BuildLicence  # noqa
