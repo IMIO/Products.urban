@@ -38,6 +38,7 @@ from Products.urban.interfaces import IContactFolder
 from Products.urban.interfaces import ILicenceConfig
 from Products.urban.interfaces import ILicenceContainer
 from Products.urban.interfaces import IUrbanConfigurationFolder
+from Products.urban.notice.utils import markLicencesCreatedViaNotice
 from Products.urban.profiles.extra.config_default_values import default_values
 from Products.urban.profiles.extra.config_default_values import (
     vocabularies_with_HTML_description,
@@ -237,6 +238,12 @@ def postInstall(context):
     logger.info("addDefaultCronJobs : starting...")
     addDefaultCronJobs(context)
     logger.info("addDefaultCronJobs : Done")
+    logger.info("addNoticeWarning : starting...")
+    addNoticeWarning(context)
+    logger.info("addNoticeWarning : Done")
+    logger.info("markLicencesCreatedViaNotice : starting...")
+    markLicencesCreatedViaNotice()
+    logger.info("markLicencesCreatedViaNotice : Done")
 
 
 ##code-section FOOT
@@ -346,7 +353,29 @@ def addDefaultCronJobs(context):
         u"0 1 * * portal/@@mailings",
         u"0 2 * * portal/@@inquiry_radius",
         u"0 4 * * portal/@@claimants_import",
+        u"0 * * * portal/@@import-from-notice",
     ]
+
+
+def addNoticeWarning(context):
+    """Add the notice warning on portal_urban warnings field."""
+    portal_urban = api.portal.get_tool("portal_urban")
+    warnings = list(portal_urban.getWarnings())
+    if "urban.warnings.notice" in [w["condition"] for w in warnings]:
+        return
+    warnings.append(
+        {
+            "condition": "urban.warnings.notice",
+            "level": "warning",
+            "message": translate(
+                "urban.warnings.notice",
+                domain="urban",
+                target_language="fr",
+                default=u"Ce dossier a été encodé de manière dématérialisée",
+            ).encode("utf-8"),
+        }
+    )
+    portal_urban.setWarnings(tuple(warnings))
 
 
 def setFolderAllowedTypes(folder, portal_types):
