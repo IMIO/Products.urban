@@ -91,6 +91,7 @@ class NoticeNotification(NoticeElement):
         if self.original_application == "TWICE" and self.notification_type in (
             "PE_PU",
             "ARTICLE65",
+            "PPEIE",
         ):
             return self._get_data("BO", "idBO")
         else:
