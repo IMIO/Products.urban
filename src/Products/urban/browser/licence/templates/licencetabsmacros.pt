@@ -376,9 +376,7 @@
       </tr>
       <tr>
         <th>
-          <span i18n:translate="ranking_ordinance">
-                        ranking_ordinance
-          </span>
+          <span i18n:translate="ranking_ordinance">ranking_ordinance</span>
         </th>
         <td>
           <a href="#"
@@ -386,8 +384,7 @@
              tal:attributes="
                href python: view.getRankingOrdinanceLink();
              "
-          >ranking_ordinance
-          </a>
+          >ranking_ordinance</a>
         </td>
       </tr>
 
