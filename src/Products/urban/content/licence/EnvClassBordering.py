@@ -114,18 +114,18 @@ class EnvClassBordering(EnvClassOne):
                     "and", "urban", context=self.REQUEST
                 ).encode("utf8")
             if number:
-                signaletic += "%s %s à %s %s" % (
-                    streetName,
-                    safe_unicode(number).encode("utf8"),
-                    zipcode,
-                    city,
+                signaletic += u"%s %s à %s %s" % (
+                    safe_unicode(streetName),
+                    safe_unicode(number),
+                    safe_unicode(zipcode),
+                    safe_unicode(city),
                 )
             else:
-                signaletic += "%s - %s %s" % (streetName, zipcode, city)
+                signaletic += u"%s - %s %s" % (safe_unicode(streetName), safe_unicode(zipcode), safe_unicode(city))
             if auto_back_to_the_line:
-                signaletic += "\n"
+                signaletic += u"\n"
 
-        return signaletic
+        return signaletic.encode("utf-8")
 
     security.declarePublic("getDefaultStreetAndNumber")
 
