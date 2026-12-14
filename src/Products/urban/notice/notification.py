@@ -224,6 +224,8 @@ class NoticeNotification(NoticeElement):
             "NOTIFICATION_ABANDON_COMMUNE": "ns3:TwiceDefaultRequest",
             # Modification log
             "DECISION_REGISTRE_COMMUNE": "ns3:TwiceDefaultRequest",
+            # Recours
+            "RECEPTION_RECOURS_2_EME_INSTANCE": "ns3:GesperRequestInformationRequest",
         }
         return specific.get(self.notice_type)
 
