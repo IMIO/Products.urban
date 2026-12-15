@@ -64,7 +64,7 @@ msgstr "75 jours"
 
 #: ../browser/cron/notice.py:696
 msgid "<p>${msg} for informations: ${data}</p>"
-msgstr ""
+msgstr "<p>${msg} avec ces données: ${data}</p>"
 
 msgid "A opinion to ask condition makes the rule apply only when one of the Opinion to ask slelected correspond to the one of the context"
 msgstr "Une condition d'opinion à demander rend la règle applicable uniquement lorsqu'une des opinions à demander sélectionnées correspond à celle du contexte."
@@ -99,7 +99,7 @@ msgid "ACTE_CESSION_COMMUNE"
 msgstr "Notification à la commune de l'acte de cession"
 
 msgid "ACTE_CONSTITUTION_SURETE_COMMUNE"
-msgstr ""
+msgstr "Notification à la commune de l'acte de constitution de sûreté"
 
 msgid "ARRET_PLAN_MODIF_COMMUNE"
 msgstr "Notification à la commune de l'arrêt de la procédure au profit de plans modificatifs"
@@ -221,7 +221,7 @@ msgid "Article127"
 msgstr "Article 127"
 
 msgid "Article65"
-msgstr ""
+msgstr "Article 65"
 
 #: ../browser/licence/templates/licencetabsmacros.pt:759
 #: ../browser/licence/templates/licenceview.pt:82
@@ -367,7 +367,7 @@ msgid "DECISION_GESPER_2_EME_INSTANCE"
 msgstr "Décision 2ème instance"
 
 msgid "DECISION_REGISTRE_COMMUNE"
-msgstr ""
+msgstr "Registre des modifications - Notification à la commune de la décision"
 
 msgid "DEMANDE_ANNONCE_PROJET_PLAN_INITIAL_1_ERE_INSTANCE"
 msgstr "Demande d'annonce projet sur plan initial 1ère instance"
@@ -639,15 +639,15 @@ msgstr "Annonce de projet"
 
 #: ../interfaces.py:862
 msgid "IAppealAcknowledgmentEvent type marker interface"
-msgstr ""
+msgstr "Accusé de réception d’un recours"
 
 #: ../interfaces.py:866
 msgid "IAppealAnalysisEvent type marker interface"
-msgstr ""
+msgstr "Analyse du recours"
 
 #: ../interfaces.py:870
 msgid "IAppealDecisionEvent type marker interface"
-msgstr ""
+msgstr "Décision en recours"
 
 #: ../interfaces.py:461
 msgid "ICODTProcedureChoiceNotified type marker interface"
@@ -694,7 +694,7 @@ msgstr "Dépôt de la demande"
 
 #: ../interfaces.py:657
 msgid "IDesignationEvent type marker interface"
-msgstr ""
+msgstr "Désignation"
 
 #: ../interfaces.py:521
 msgid "IDisplayingTheDecisionEvent type marker interface"
@@ -790,7 +790,7 @@ msgstr "Dépôt d'un modificatif de la demande"
 
 #: ../interfaces.py:858
 msgid "IModificationRegistryDecisionEvent type marker interface"
-msgstr ""
+msgstr "Décision sur le registre des modifications"
 
 #: ../interfaces.py:565
 msgid "IModificationRegistryEvent type marker interface"
@@ -824,7 +824,7 @@ msgstr "Prorogation"
 
 #: ../interfaces.py:850
 msgid "IProvisionOfSecurity type marker interface"
-msgstr ""
+msgstr "Constitution de sûreté"
 
 #: ../interfaces.py:541
 msgid "IProvocationEvent type marker interface"
@@ -840,7 +840,7 @@ msgstr "Refus pour incomplétude"
 
 #: ../interfaces.py:854
 msgid "IReleaseOfSecurity type marker interface"
-msgstr ""
+msgstr "Libération de sûreté"
 
 #: ../interfaces.py:569
 msgid "ISentToArchivesEvent type marker interface"
@@ -1024,7 +1024,7 @@ msgid "MiscDemand"
 msgstr "Demandes diverses"
 
 msgid "MiscDemandEnvironment"
-msgstr ""
+msgstr "Demandes diverses environnement"
 
 #: ../browser/cron/notice.py:581
 msgid "Multiple results for an address"
@@ -1064,13 +1064,13 @@ msgid "NOTICe transmits"
 msgstr "Transmissions (NOTICe)"
 
 msgid "NOTIFICATION_ABANDON_COMMUNE"
-msgstr ""
+msgstr "Notification à la commune de l'abandon (registre des modifications)"
 
 msgid "NOTIFICATION_DECISION_COMMUNE"
 msgstr "Notification à la commune de la décision"
 
 msgid "NOTIFICATION_NON_RECEVABILITE_ART65_COMMUNE"
-msgstr ""
+msgstr "Article 65 - Notification à la commune de l'irrecevabilité de la demande de révision des CP"
 
 msgid "NOTIFICATION_PAS_ENVOI_RS"
 msgstr "Impossibilité de transmettre un rapport de synthèse dans les délais impartis"
@@ -1094,13 +1094,13 @@ msgid "PM_ABANDON_COMMUNE"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs)"
 
 msgid "NOTIFICATION_RECEVABILITE_ART65_COMMUNE"
-msgstr ""
+msgstr "Article 65 - Notification à la commune de la recevabilité & Demande d'organisation d'EP"
 
 msgid "PM_ABANDON_COMMUNE_FTFD"
 msgstr "Notification à la commune de l'abandon de la procédure (Plans modificatifs, AC=FTFD)"
 
 msgid "NOTIFICATION_RECEVABILITE_SANSEP_ART65_COMMUNE"
-msgstr ""
+msgstr "Article 65 - Notification à la commune de la recevabilité de la demande de révision des CP"
 
 msgid "NOTIFICATION_RS_COMMUNE"
 msgstr "Transmission du rapport de synthèse"
@@ -1256,7 +1256,7 @@ msgid "PM_RS_PAS_ENVOYE"
 msgstr "Impossibilité de transmettre un rapport de synthèse suite aux plans modificatifs dans les délais impartis"
 
 msgid "PPEIE_DESIGNATION_COMMUNES"
-msgstr ""
+msgstr "PPEIE - Désignation des communes"
 
 msgid "ParcelOutLicence"
 msgstr "Permis d'urbanisation"
@@ -1309,14 +1309,14 @@ msgstr "Réunion de projet"
 
 #: ../browser/cron/notice.py:912
 msgid "Proposed opinion: ${decision_code}"
-msgstr ""
+msgstr "Avis proposé: ${decision_code}"
 
 #: ../browser/templates/coring_update.pt:29
 msgid "Proposed value"
 msgstr "Valeur proposée"
 
 msgid "REVISION_CP_FT_ENVOI_COMMUNE"
-msgstr ""
+msgstr "Article 65 - Demande à la commune de révision CP par le fonctionnaire technique"
 
 #: ../browser/templates/parcelrecordsview.pt:36
 #: ../browser/templates/parcelsinfo.pt:68
@@ -1786,10 +1786,10 @@ msgid "article127s"
 msgstr "Articles 127"
 
 msgid "article65_urbanconfig_title"
-msgstr ""
+msgstr "Paramètres des Articles 65"
 
 msgid "article65s"
-msgstr ""
+msgstr "Articles 65"
 
 msgid "articles_folder_title"
 msgstr "Articles"
@@ -2555,7 +2555,7 @@ msgid "label_colname_adr2"
 msgstr "Rue et numéro"
 
 msgid "label_colname_all_scheduled_events"
-msgstr ""
+msgstr " "
 
 msgid "label_colname_applicant_data"
 msgstr "Coordonnées du demandeur"
@@ -2756,10 +2756,10 @@ msgid "miscdemand_urbanconfig_title"
 msgstr "Paramètres des 'divers'"
 
 msgid "miscdemandenvironment_urbanconfig_title"
-msgstr ""
+msgstr "Paramètres des Divers environnement"
 
 msgid "miscdemandenvironments"
-msgstr ""
+msgstr "Divers environnement"
 
 msgid "miscdemands"
 msgstr "Divers"
@@ -5420,7 +5420,7 @@ msgstr "Référence FT (Plans modifiés)"
 #. Default: "referenceIaDocs"
 #: ../UrbanEvent.py:634
 msgid "urban_label_referenceIaDocs"
-msgstr ""
+msgstr "Référence iA.Docs"
 
 #. Default: "Referenceprosecution"
 #: ../content/licence/Inspection.py:139
@@ -6018,7 +6018,7 @@ msgstr "Types d'événements"
 #. Default: "urlIaDocs"
 #: ../UrbanEvent.py:641
 msgid "urban_label_urlIaDocs"
-msgstr ""
+msgstr "URL iA.Docs"
 
 #. Default: "Usage"
 #: ../content/licence/BaseBuildLicence.py:191
