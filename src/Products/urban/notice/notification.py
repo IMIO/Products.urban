@@ -200,6 +200,7 @@ class NoticeNotification(NoticeElement):
             "DEMANDE_EP_DOSSIER_PRECEDENT": "ns3:PublicSurveyRequest",
             "DEMANDE_EP_EXTRA": "ns3:PublicSurveyRequest",
             "NOTIFICATION_RECEVABILITE_ART65_COMMUNE": "ns3:PublicSurveyRequest",
+            "PM_EP_COURRIER_COMMUNE": "ns3:PublicSurveyRequest",
             # Summary Report
             "NOTIFICATION_RS_COMMUNE": "ns3:SummaryReportRequest",
             "NOTIFICATION_RS_COMMUNE_RETARD": "ns3:SummaryReportRequest",
