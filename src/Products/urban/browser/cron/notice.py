@@ -471,6 +471,9 @@ class ImportFromNoticeView(BrowserView):
 class IncomingNoticeHandler(object):
     event_config_marker = None
     create_licence_if_missing = False
+    # Set to False when the event config TALCondition only forbids manual
+    # creation (e.g. "python: False") and must not block the NOTICe import
+    check_event_creation = True
 
     def __init__(self, notification, request):
         self.notification = notification
@@ -575,7 +578,9 @@ class IncomingNoticeHandler(object):
 
     def create_incoming_event(self):
         event_config = self.notification.event_config(self.event_config_marker)
-        self.event = self.licence.createUrbanEvent(event_config)
+        self.event = self.licence.createUrbanEvent(
+            event_config, check_creation=self.check_event_creation
+        )
         self.fill_incoming_event()
         api.content.transition(self.event, to_state="closed")
 
@@ -1083,6 +1088,8 @@ class AbandonRegisterModificationSpwHandler(IncomingNoticeHandler):
 
 class ReceptionRecourseHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IRecourseEvent"
+    # The recourse event config is "python: False" to forbid manual creation
+    check_event_creation = False
 
     @property
     def desired_licence_state(self):
