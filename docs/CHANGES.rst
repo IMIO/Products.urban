@@ -339,6 +339,129 @@ Internal:
   [mpeeters] (URBBDC-3257)
 
 
+2.9.36 (2026-12-17)
+-------------------
+
+New features:
+
+
+- Add view utils to fix delib link
+  [jchandelle] (SUP-58063)
+- Implement `PPEIE_DESIGNATION_COMMUNES`
+  [daggelpop] (URB-3670)
+- Restrict `generateSingletonDocument` to `IUrbanEventOpinionRequest`
+  [jchandelle] (URB-3812)
+- Add IAppealAcknowledgmentEvent, IAppealAnalysisEvent and IAppealDecisionEvent event type marker interfaces related to the appeal procedure
+  [WBoudabous] (URB-3874)
+
+
+Bug fixes:
+
+
+- Fix decisions vocabulary mapping values
+  [WBoudabous] (SUP-57588)
+- Fix BadRequest during NOTICe import when a notification contains several documents with the same filename
+  [WBoudabous] (SUP-58299)
+- Fix markLicencesCreatedViaNotice: only check licences with NOTICE events created after `NOTICE_START_DATE`, skip already marked licences and move it to `notice/utils.py`
+  [WBoudabous] (URB-3595)
+- Fix KeyError on references during NOTICe import
+  Uncheck hasEnvironmentImpactStudy in Article 65
+  Show bound_licences in Article 65
+  Hide explosive_possession_reference in Article 65
+  Set no validity delay when importing Env from NOTICE
+  [daggelpop] (URB-3779)
+- Add reference FT to Misc Demand Environment
+  [daggelpop] (URB-3780)
+- Fix task due date computation crash when a delay field still has its default value, e.g. on licences created by NOTICe
+  [WBoudabous] (URB-3862)
+- Fix encoding and zpretty tag error
+  [jchandelle] (URB-3923)
+
+
+2.9.35 (2026-11-27)
+-------------------
+
+New features:
+
+
+- Check transfer of licence on ACTE_CESSION_COMMUNE NOTICe notification
+  [WBoudabous] (URB-3826)
+
+
+Bug fixes:
+
+
+- Skip cron import if NOTICe isn't set up
+  [daggelpop] (URB-3702)
+
+
+2.9.34 (2026-11-26)
+-------------------
+
+New features:
+
+
+- Add cron4plone instruction for notice import
+  Switch NOTICe API default URL to production
+  [daggelpop] (URB-3702)
+- Import buttons for GESPER forms
+  [daggelpop] (URB-3722)
+- Add upgrade step to unhide CODT_UniqueBorderingLicences folder
+  [jchandelle] (URB-3781)
+- Add basic auth to NOTICe API requests
+  [daggelpop] (URB-3814)
+
+
+Bug fixes:
+
+
+- Add upgrade step to reindex getDecisionDate on existing licences
+  [WBoudabous] (SUP-52501)
+- Set digital deposit type on the deposit event of licences created from NOTICe.
+  [WBoudabous] (URB-3445)
+
+
+2.9.33 (2026-11-11)
+-------------------
+
+New features:
+
+
+- Put a default value for `claimType` for claimant when copy from recipient
+  [jchandelle] (SUP-56440)
+- Add referenceIaDocs and urlIaDocs fields to the event configuration
+  [WBoudabous] (URB-3242)
+- Implement `PM_ENVOI_RS_HD_COMMUNE`
+  [daggelpop] (URB-3312)
+- Add dematerialized encoding warning on NOTICE folder
+  [WBoudabous] (URB-3595)
+- Handle NOTICE DECISION_REGISTRE_COMMUNE notifications and add the IModificationRegistryDecisionEvent marker for the matching event
+  [WBoudabous] (URB-3674)
+- Handle NOTIFICATION_ABANDON_COMMUNE Notification
+  [WBoudabous] (URB-3676)
+- Implement ACTE_CONSTITUTION_SURETE_COMMUNE NOTICe notification and add provision of security and release of security event markers
+  [WBoudabous] (URB-3678)
+- Add validation on opinion NOTICe forms
+  [daggelpop] (URB-3776)
+- Add licence type Article65
+  [daggelpop] (URB-3779)
+- Map NOTICE proposed decision codes to existing external decision terms on imported summary report events
+  [WBoudabous] (URB-3796)
+- Send asynchronously successful NOTICe import emails
+  [daggelpop] (URB-3804)
+
+
+Bug fixes:
+
+
+- Fix decisionDate filter: ensure getDecisionDate indexer always returns a DateTime (including PloneMeeting data).
+  [WBoudabous] (SUP-52501)
+- Use reception date for incoming notice event dates
+  [daggelpop] (URB-3660)
+- Fix variable definition
+  [daggelpop] (URB-3804)
+
+
 2.9.32 (2026-10-16)
 -------------------
 
