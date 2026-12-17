@@ -8,6 +8,45 @@ Changelog
 
 .. towncrier release notes start
 
+2.9.36 (2026-12-17)
+-------------------
+
+New features:
+
+
+- Add view utils to fix delib link
+  [jchandelle] (SUP-58063)
+- Implement `PPEIE_DESIGNATION_COMMUNES`
+  [daggelpop] (URB-3670)
+- Restrict `generateSingletonDocument` to `IUrbanEventOpinionRequest`
+  [jchandelle] (URB-3812)
+- Add IAppealAcknowledgmentEvent, IAppealAnalysisEvent and IAppealDecisionEvent event type marker interfaces related to the appeal procedure
+  [WBoudabous] (URB-3874)
+
+
+Bug fixes:
+
+
+- Fix decisions vocabulary mapping values
+  [WBoudabous] (SUP-57588)
+- Fix BadRequest during NOTICe import when a notification contains several documents with the same filename
+  [WBoudabous] (SUP-58299)
+- Fix markLicencesCreatedViaNotice: only check licences with NOTICE events created after `NOTICE_START_DATE`, skip already marked licences and move it to `notice/utils.py`
+  [WBoudabous] (URB-3595)
+- Fix KeyError on references during NOTICe import
+  Uncheck hasEnvironmentImpactStudy in Article 65
+  Show bound_licences in Article 65
+  Hide explosive_possession_reference in Article 65
+  Set no validity delay when importing Env from NOTICE
+  [daggelpop] (URB-3779)
+- Add reference FT to Misc Demand Environment
+  [daggelpop] (URB-3780)
+- Fix task due date computation crash when a delay field still has its default value, e.g. on licences created by NOTICe
+  [WBoudabous] (URB-3862)
+- Fix encoding and zpretty tag error
+  [jchandelle] (URB-3923)
+
+
 2.9.35 (2026-11-27)
 -------------------
 
