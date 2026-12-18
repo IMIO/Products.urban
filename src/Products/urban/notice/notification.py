@@ -92,6 +92,9 @@ class NoticeNotification(NoticeElement):
             "PE_PU",
             "ARTICLE65",
             "PPEIE",
+            "REGISTRE_MODIFICATIONS",
+            "CONSTITUTION_SURETE",
+            "PLANS_MODIFICATIFS",
         ):
             return self._get_data("BO", "idBO")
         else:
