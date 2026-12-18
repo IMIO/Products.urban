@@ -408,10 +408,10 @@ class ImportFromNoticeView(BrowserView):
         elif detailed_notification.notice_type in (
             "ART65_FTAC_DECISION_COURRIER_COMMUNE",
             "ART65_AVIS_FT_COURRIER_COMMUNE",
-            "ART65_REFUS_TACITE_COURRIER_COMMUNE",
         ):
             handler = SpecialConditionsDecisionSPWHandler
-
+        elif detailed_notification.notice_type == "ART65_REFUS_TACITE_COURRIER_COMMUNE":
+            handler = SpecialConditionsTacitRefusalHandler
         elif detailed_notification.notice_type == "ART65_ABANDON_COMMUNE":
             handler = SpecialConditionsAbandonHandler
         elif detailed_notification.notice_type == "ACTE_CONSTITUTION_SURETE_COMMUNE":
@@ -955,6 +955,13 @@ class DecisionSPWHandler(IncomingNoticeHandler):
 class SpecialConditionsDecisionSPWHandler(DecisionSPWHandler):
     event_config_marker = (
         "Products.urban.interfaces.ISpecialConditionsRevisionDecisionEvent"
+    )
+    create_licence_if_missing = True
+
+
+class SpecialConditionsTacitRefusalHandler(DecisionSPWHandler):
+    event_config_marker = (
+        "Products.urban.interfaces.ITacitRefusalEvent"
     )
     create_licence_if_missing = True
 
