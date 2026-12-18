@@ -48,9 +48,8 @@ def initialize_notice_settings(context):
     registry = getUtility(IRegistry)
     base = "Products.urban.browser.notice_settings.INoticeSettings"
     if "{0}.url".format(base) not in registry.records:
-        registry_field = field.TextLine(title=INoticeSettings["url"].title)
+        registry_field = IPersistentField(INoticeSettings["url"])
         registry_record = Record(registry_field)
-        registry_record.value = None
         registry.records["{0}.url".format(base)] = registry_record
     if "{0}.municipality_id".format(base) not in registry.records:
         registry_field = field.TextLine(title=INoticeSettings["municipality_id"].title)
