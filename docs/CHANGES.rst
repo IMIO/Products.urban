@@ -7,6 +7,23 @@ Changelog
 
 .. towncrier release notes start
 
+3.0.0b22 (2026-12-18)
+---------------------
+
+New features:
+
+
+- Port changes from version 2.9.33 to 2.9.37
+  [mpeeters] (URB-3913)
+
+
+Bug fixes:
+
+
+- Add missing file from cherrypick
+  [jchandelle] (SUP-51567)
+
+
 3.0.0b21 (2026-11-19)
 ---------------------
 
