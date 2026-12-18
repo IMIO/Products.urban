@@ -29,6 +29,7 @@ from plone.app.textfield import RichTextValue
 from plone.registry import field
 from plone.registry import Record
 from plone.registry.interfaces import IRegistry
+from plone.registry.interfaces import IPersistentField
 from textwrap import dedent
 from zope.component import getUtility
 from zope.component import queryUtility
@@ -47,9 +48,8 @@ def initialize_notice_settings(context):
     registry = getUtility(IRegistry)
     base = "Products.urban.browser.notice_settings.INoticeSettings"
     if "{0}.url".format(base) not in registry.records:
-        registry_field = field.TextLine(title=INoticeSettings["url"].title)
+        registry_field = IPersistentField(INoticeSettings["url"])
         registry_record = Record(registry_field)
-        registry_record.value = None
         registry.records["{0}.url".format(base)] = registry_record
     if "{0}.municipality_id".format(base) not in registry.records:
         registry_field = field.TextLine(title=INoticeSettings["municipality_id"].title)
@@ -844,7 +844,7 @@ def add_async_notice_mails(context):
 def update_api_url(context):
     record = "Products.urban.browser.notice_settings.INoticeSettings.url"
 
-    api.portal.set_registry_record(record, u"https://ipa.imio.be/spw/notice/v1/")
+    api.portal.set_registry_record(record, "https://ipa.imio.be/spw/notice/v1/")
 
 
 def reindex_decision_date(context):
@@ -960,4 +960,21 @@ def mark_licences_created_via_notice(context):
     logger = logging.getLogger("urban: Mark licences created via NOTICE")
     logger.info("starting upgrade steps")
     markLicencesCreatedViaNotice()
+    logger.info("upgrade done!")
+
+
+def fix_INoticeSettings_url_registry(context):
+    from Products.urban.browser.notice_settings import INoticeSettings
+
+    logger = logging.getLogger("urban: Fix INoticeSettings url registry")
+    logger.info("starting upgrade steps")
+
+    record = "Products.urban.browser.notice_settings.INoticeSettings.url"
+    registry = getUtility(IRegistry)
+    if record in registry.records:
+        del registry.records[record]
+    persistent_field = IPersistentField(INoticeSettings["url"])
+    persistent_field.interfaceName = INoticeSettings.__identifier__
+    persistent_field.fieldName = "url"
+    registry.records[record] = Record(persistent_field, persistent_field.default)
     logger.info("upgrade done!")

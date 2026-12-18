@@ -68,8 +68,6 @@ class NoticeSettingsEditForm(RegistryEditForm):
             self.status = self.formErrorsMessage
             return
 
-        if "url" in data and not isinstance(data["url"], unicode):
-            data["url"] = unicode(data["url"])
         self.applyChanges(data)
         IStatusMessage(self.request).addStatusMessage(_("Changes saved"), "info")
 
