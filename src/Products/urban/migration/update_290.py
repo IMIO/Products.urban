@@ -967,6 +967,9 @@ def mark_licences_created_via_notice(context):
 def fix_INoticeSettings_url_registry(context):
     from Products.urban.browser.notice_settings import INoticeSettings
 
+    logger = logging.getLogger("urban: Fix INoticeSettings url registry")
+    logger.info("starting upgrade steps")
+
     record = "Products.urban.browser.notice_settings.INoticeSettings.url"
     registry = getUtility(IRegistry)
     if record in registry.records:
@@ -975,3 +978,4 @@ def fix_INoticeSettings_url_registry(context):
     persistent_field.interfaceName = INoticeSettings.__identifier__
     persistent_field.fieldName = "url"
     registry.records[record] = Record(persistent_field, persistent_field.default)
+    logger.info("upgrade done!")
