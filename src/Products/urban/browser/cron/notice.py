@@ -469,6 +469,8 @@ class ImportFromNoticeView(BrowserView):
             handler = CessionSpwHandler
         elif detailed_notification.notice_type == "NOTIFICATION_ABANDON_COMMUNE":
             handler = AbandonRegisterModificationSpwHandler
+        elif detailed_notification.notice_type == "DECISION_REGISTRE_COMMUNE":
+            handler = ModificationRegistryDecisionHandler
         else:
             raise NoImplementationFoundException(detailed_notification.notice_type)
 
@@ -1103,3 +1105,7 @@ class CessionSpwHandler(IncomingNoticeHandler):
 
 class AbandonRegisterModificationSpwHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IAbandonEvent"
+
+
+class ModificationRegistryDecisionHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IModificationRegistryDecisionEvent"
