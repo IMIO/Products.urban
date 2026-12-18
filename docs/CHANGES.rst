@@ -339,6 +339,18 @@ Internal:
   [mpeeters] (URBBDC-3257)
 
 
+2.9.37 (2026-12-18)
+-------------------
+
+Bug fixes:
+
+
+- Fix INoticeSettings url registry
+  [jchandelle] (URB-3940)
+- Add `urban.events` and `urban.schedule` as profile dependencies
+  [daggelpop] (URB-3942)
+
+
 2.9.36 (2026-12-17)
 -------------------
 
