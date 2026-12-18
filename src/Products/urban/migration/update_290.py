@@ -29,6 +29,7 @@ from plone.app.textfield import RichTextValue
 from plone.registry import field
 from plone.registry import Record
 from plone.registry.interfaces import IRegistry
+from plone.registry.interfaces import IPersistentField
 from textwrap import dedent
 from zope.component import getUtility
 from zope.component import queryUtility
@@ -844,7 +845,7 @@ def add_async_notice_mails(context):
 def update_api_url(context):
     record = "Products.urban.browser.notice_settings.INoticeSettings.url"
 
-    api.portal.set_registry_record(record, u"https://ipa.imio.be/spw/notice/v1/")
+    api.portal.set_registry_record(record, "https://ipa.imio.be/spw/notice/v1/")
 
 
 def reindex_decision_date(context):
@@ -961,3 +962,16 @@ def mark_licences_created_via_notice(context):
     logger.info("starting upgrade steps")
     markLicencesCreatedViaNotice()
     logger.info("upgrade done!")
+
+
+def fix_INoticeSettings_url_registry(context):
+    from Products.urban.browser.notice_settings import INoticeSettings
+
+    record = "Products.urban.browser.notice_settings.INoticeSettings.url"
+    registry = getUtility(IRegistry)
+    if record in registry.records:
+        del registry.records[record]
+    persistent_field = IPersistentField(INoticeSettings["url"])
+    persistent_field.interfaceName = INoticeSettings.__identifier__
+    persistent_field.fieldName = "url"
+    registry.records[record] = Record(persistent_field, persistent_field.default)
