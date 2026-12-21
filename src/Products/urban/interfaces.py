@@ -853,3 +853,7 @@ class IAppealAnalysisEvent(Interface):
 
 class IAppealDecisionEvent(Interface):
     __doc__ = _("""IAppealDecisionEvent type marker interface""")
+
+
+class IRenunciationEvent(Interface):
+    __doc__ = _("""IRenunciationEvent type marker interface""")

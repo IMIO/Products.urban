@@ -6132,3 +6132,6 @@ msgstr ""
 
 msgid "IAppealDecisionEvent type marker interface"
 msgstr ""
+
+msgid "IRenunciationEvent type marker interface"
+msgstr ""

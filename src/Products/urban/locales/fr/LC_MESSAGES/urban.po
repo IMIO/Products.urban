@@ -6162,3 +6162,6 @@ msgstr "Analyse du recours"
 
 msgid "IAppealDecisionEvent type marker interface"
 msgstr "Décision en recours"
+
+msgid "IRenunciationEvent type marker interface"
+msgstr "Renonciation"
