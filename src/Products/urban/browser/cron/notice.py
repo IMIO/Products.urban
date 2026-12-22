@@ -422,6 +422,14 @@ class ImportFromNoticeView(BrowserView):
         elif detailed_notification.notice_type == "PPEIE_DESIGNATION_COMMUNES":
             handler = PPEIEDesignationHandler
 
+        # RECOURS ARNE
+
+        elif detailed_notification.notice_type in (
+            "REC_AR_COMMUNE_DEPOT",
+            "REC_AR_COMMUNE",
+        ):
+            handler = RecourseDepositHandler
+
         # GESPER
 
         elif detailed_notification.notice_type in (
@@ -974,6 +982,14 @@ class PPEIEDesignationHandler(IncomingNoticeHandler):
 
 class ProvisionOfSecurityHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IProvisionOfSecurity"
+
+
+class RecourseDepositHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IRecourseEvent"
+
+    @property
+    def desired_licence_state(self):
+        return "recourse_in_progress"
 
 
 class GesperPublicSurveyHandler(IncomingNoticeHandler):

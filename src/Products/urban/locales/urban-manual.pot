@@ -1818,3 +1818,9 @@ msgstr ""
 
 msgid "PPEIE_DESIGNATION_COMMUNES"
 msgstr ""
+
+msgid "REC_AR_COMMUNE_DEPOT"
+msgstr ""
+
+msgid "REC_AR_COMMUNE"
+msgstr ""
