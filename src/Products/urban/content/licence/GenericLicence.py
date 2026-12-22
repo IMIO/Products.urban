@@ -1478,6 +1478,18 @@ schema = Schema(
             schemata="urban_environment",
             default_output_type="text/x-html-safe",
         ),
+        StringField(
+            name="recourseApplicant",
+            widget=SelectionWidget(
+                format="select",
+                label=_("urban_label_recourse_applicant", default="Recourse applicant"),
+            ),
+            schemata="urban_description",
+            vocabulary=UrbanVocabulary(
+                "recourseapplicants", inUrbanConfig=False, with_empty_value=True
+            ),
+            default_method="getDefaultValue",
+        ),
     ),
 )
 

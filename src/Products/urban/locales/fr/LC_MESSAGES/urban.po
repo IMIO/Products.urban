@@ -5180,6 +5180,11 @@ msgstr "Décision du recours"
 msgid "urban_label_recourseDecisionDisplayDate"
 msgstr "Date d'affichage de la décision du recours"
 
+#. Default: "Recourse applicant"
+#: ../content/licence/GenericLicence.py:1485
+msgid "urban_label_recourse_applicant"
+msgstr "Demandeur du recours"
+
 #. Default: "Reference"
 #: ../content/licence/GenericLicence.py:231
 msgid "urban_label_reference"
