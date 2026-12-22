@@ -882,6 +882,17 @@ def import_notice_form_buttons(context):
     logger.info("upgrade step done!")
 
 
+def setup_index_business_reference_id(context):
+    logger = logging.getLogger("urban: Set up `business_reference_id` index")
+
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:urbantypes", "catalog")
+
+    reindexIndexes(None, ["business_reference_id"])
+
+    logger.info("upgrade step done!")
+
+
 def unhide_CODT_UniqueBorderingLicences(context):
     logger = logging.getLogger("urban: Unhide CODT_UniqueBorderingLicences folder")
     portal = api.portal.get()
