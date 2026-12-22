@@ -371,6 +371,7 @@
   </state>
   <state state_id="recourse_in_progress"
          title="recourse_in_progress"
+         i18n:attributes="title"
   >
     <exit-transition transition_id="recourse_accept" />
     <exit-transition transition_id="recourse_refuse" />
@@ -388,6 +389,18 @@
       <permission-role>Contributor</permission-role>
       <permission-role>Editor</permission-role>
       <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map acquired="False"
+                    name="Acces contents information"
+    >
+      <permission-role>Contributor</permission-role>
+      <permission-role>Editor</permission-role>
+      <permission-role>ExternalReader</permission-role>
+      <permission-role>InternalReader</permission-role>
+      <permission-role>Manager</permission-role>
+      <permission-role>Reader</permission-role>
+      <permission-role>RoadEditor</permission-role>
+      <permission-role>RoadReader</permission-role>
     </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
@@ -655,10 +668,12 @@
               title="recourse"
               transition_id="recourse"
               trigger="USER"
+              i18n:attributes="title"
   >
     <action category="workflow"
             icon=""
             url=""
+            i18n:translate=""
     >recourse</action>
     <guard>
       <guard-permission>Review portal content</guard-permission>
@@ -670,10 +685,12 @@
               title="recourse_accept"
               transition_id="recourse_accept"
               trigger="USER"
+              i18n:attributes="title"
   >
     <action category="workflow"
             icon=""
             url=""
+            i18n:translate=""
     >recourse_accept</action>
     <guard>
       <guard-permission>Review portal content</guard-permission>
@@ -685,10 +702,12 @@
               title="recourse_refuse"
               transition_id="recourse_refuse"
               trigger="USER"
+              i18n:attributes="title"
   >
     <action category="workflow"
             icon=""
             url=""
+            i18n:translate=""
     >recourse_refuse</action>
     <guard>
       <guard-permission>Review portal content</guard-permission>
@@ -700,10 +719,12 @@
               title="recourse_retired"
               transition_id="recourse_retired"
               trigger="USER"
+              i18n:attributes="title"
   >
     <action category="workflow"
             icon=""
             url=""
+            i18n:translate=""
     >recourse_retired</action>
     <guard>
       <guard-permission>Review portal content</guard-permission>

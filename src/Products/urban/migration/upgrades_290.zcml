@@ -320,11 +320,12 @@
       />
 
   <gs:upgradeStep
-      title="Add a recourse transition to  codt_buildlicence, env_licence and urban_licence workflows"
+      title="Add a recourse transition to codt_buildlicence, env_licence and urban_licence workflows"
       description=""
+      profile="Products.urban:default"
       source="2935"
       destination="2936"
       handler=".update_290.add_recourse_workflow_state"
-      profile="Products.urban:default" />
+      />
 
 </configure>

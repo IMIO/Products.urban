@@ -9,6 +9,7 @@ from collective.faceted.task.events.task_events import activate_faceted_tasks_li
 from imio.schedule.utils import end_all_open_tasks
 from imio.schedule.utils import get_task_configs
 from plone import api
+from plone.api.exc import InvalidParameterError
 from zope.annotation import IAnnotations
 from zope.interface import alsoProvides
 
@@ -283,9 +284,11 @@ def get_state_before_recourse(licence):
     Must only be called while the licence is in 'recourse_in_progress'."""
     workflow_id = api.portal.get_tool("portal_workflow").getChainFor(licence)[0]
     history = licence.workflow_history.get(workflow_id, ())
-    if len(history) < 2:
-        return None
-    return history[-2].get("review_state")
+    for entry in reversed(history):
+        state = entry.get("review_state")
+        if state != "recourse_in_progress":
+            return state
+    return None
 
 
 def apply_recourse_decision(urban_event, event):
@@ -293,35 +296,39 @@ def apply_recourse_decision(urban_event, event):
     according to the last recourse decision."""
     if "portal_factory" in urban_event.getPhysicalPath():
         return
+    if not IAppealDecisionEvent.providedBy(urban_event):
+        return
     licence = urban_event.aq_parent
     if not IGenericLicence.providedBy(licence):
         return
     actual_state = api.content.get_state(licence, default=None)
     if actual_state != "recourse_in_progress":
         return
-    recourse_logger.info(
+    recourse_logger.debug(
         "apply_recourse_decision called on %s (zope event: %s, url: %s)",
         licence.id,
         event.__class__.__name__,
         licence.REQUEST.getURL(),
     )
     recourse_event = licence.getLastEvent(IAppealDecisionEvent)
-    if recourse_event is None:
-        recourse_logger.info("STOP: no recourse event found on %s", licence.id)
+    if recourse_event.UID() != urban_event.UID():
+        recourse_logger.debug(
+            "STOP: %s is not the last recourse event on %s", urban_event.id, licence.id
+        )
         return
     recourse_decision = recourse_event.getRecourseDecision()
-    recourse_logger.info(
+    recourse_logger.debug(
         "recourse event %s, raw decision %r", recourse_event.id, recourse_decision
     )
     if isinstance(recourse_decision, (list, tuple)):
         recourse_decision = recourse_decision[0] if recourse_decision else ""
     if not recourse_decision:
-        recourse_logger.info("STOP: empty decision on %s", recourse_event.id)
+        recourse_logger.debug("STOP: empty decision on %s", recourse_event.id)
         return
     last_state = get_state_before_recourse(licence)
     transition = RECOURSE_MAPPING.get((last_state, recourse_decision))
     if not transition:
-        recourse_logger.info(
+        recourse_logger.warning(
             "STOP: no mapping for (%r, %r)", last_state, recourse_decision
         )
         return
@@ -333,4 +340,10 @@ def apply_recourse_decision(urban_event, event):
         recourse_decision,
     )
     with api.env.adopt_roles(["Manager"]):
-        api.content.transition(obj=licence, transition=transition)
+        if api.content.get_state(licence) == "recourse_in_progress":
+            try:
+                api.content.transition(obj=licence, transition=transition)
+            except InvalidParameterError:
+                recourse_logger.warning(
+                    "transition %s not possible on %s", transition, licence.id
+                )

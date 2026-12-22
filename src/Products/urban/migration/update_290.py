@@ -985,4 +985,13 @@ def add_recourse_workflow_state(context):
     logger.info("starting : Add new workflow state")
     setup_tool = api.portal.get_tool("portal_setup")
     setup_tool.runImportStepFromProfile("profile-Products.urban:preinstall", "workflow")
+    setup_tool.runImportStepFromProfile(
+        "profile-Products.urban:preinstall", "update-workflow-rolemap"
+    )
+    for workflow_id in (
+        "codt_buildlicence_workflow",
+        "env_licence_workflow",
+        "urban_licence_workflow",
+    ):
+        refresh_workflow_permissions(workflow_id)
     logger.info("upgrade done!")
