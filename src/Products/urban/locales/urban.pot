@@ -6135,3 +6135,12 @@ msgstr ""
 
 msgid "IRenunciationEvent type marker interface"
 msgstr ""
+
+msgid "IAppealDisplayEvent type marker interface"
+msgstr ""
+
+msgid "IAppealOpinionEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDepositEvent type marker interface"
+msgstr ""

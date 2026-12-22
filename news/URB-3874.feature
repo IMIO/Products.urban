@@ -1,2 +1,2 @@
-Add an `IRenunciationEvent` event config marker
+Add `IRenunciationEvent`, `IAppealDisplayEvent`, `IAppealOpinionEvent` and `IAppealDepositEvent` event config markers
 [WBoudabous]

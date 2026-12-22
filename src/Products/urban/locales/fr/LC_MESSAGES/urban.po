@@ -6165,3 +6165,12 @@ msgstr "Décision en recours"
 
 msgid "IRenunciationEvent type marker interface"
 msgstr "Renonciation"
+
+msgid "IAppealDisplayEvent type marker interface"
+msgstr "Affichage du recours"
+
+msgid "IAppealOpinionEvent type marker interface"
+msgstr "Avis de la CAR sur recours"
+
+msgid "IAppealDepositEvent type marker interface"
+msgstr "Dépôt d'un recours"
