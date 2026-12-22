@@ -113,6 +113,14 @@ schema = Schema(
             ),
             schemata="urban_description",
         ),
+        StringField(
+            name="business_reference_id",
+            widget=StringField._properties["widget"](
+                size=30,
+                label=_("urban_label_business_reference_id", default="Business reference ID"),
+            ),
+            schemata="urban_description",
+        ),
         ReferenceField(
             name="rubrics",
             widget=HistorizeReferenceBrowserWidget(

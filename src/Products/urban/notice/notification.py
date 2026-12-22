@@ -346,6 +346,17 @@ class NoticeNotification(NoticeElement):
                 licence = brains[0].getObject()
                 return licence
 
+        if self.business_reference_id:
+            brains = catalog.unrestrictedSearchResults(
+                business_reference_id=self.business_reference_id,
+                object_provides=IGenericLicence.__identifier__,
+                sort_on="modified",
+                sort_order="descending",
+            )
+            if brains:
+                licence = brains[0].getObject()
+                return licence
+
         return None
 
     @property
@@ -407,6 +418,10 @@ class NoticeNotification(NoticeElement):
             NoticeParty(self.service, p)
             for p in self._get_data("parties", "part") or []
         ]
+
+    @property
+    def business_reference_id(self):
+        return self._get_data("businessReference", "id")
 
     @property
     def business_reference_denomination(self):

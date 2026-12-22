@@ -200,6 +200,13 @@
   <column value="referenceFT_PM" />
 
   <index meta_type="FieldIndex"
+         name="business_reference_id"
+  >
+    <indexed_attr value="business_reference_id" />
+  </index>
+  <column value="business_reference_id" />
+
+  <index meta_type="FieldIndex"
          name="referenceDGATLP"
   >
     <indexed_attr value="referenceDGATLP" />
