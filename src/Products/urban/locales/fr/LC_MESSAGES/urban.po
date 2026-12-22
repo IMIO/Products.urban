@@ -2842,6 +2842,9 @@ msgstr "Lire les textes"
 msgid "recipients_folder_title"
 msgstr "Destinataires"
 
+msgid "recourseapplicants_folder_title"
+msgstr "Demandeurs de recours"
+
 msgid "recoursedecisions_folder_title"
 msgstr "Décisions d'un recours"
 
@@ -5176,6 +5179,11 @@ msgstr "Décision du recours"
 #: ../UrbanEvent.py:189
 msgid "urban_label_recourseDecisionDisplayDate"
 msgstr "Date d'affichage de la décision du recours"
+
+#. Default: "Recourse applicant"
+#: ../content/licence/GenericLicence.py:1485
+msgid "urban_label_recourse_applicant"
+msgstr "Demandeur du recours"
 
 #. Default: "Reference"
 #: ../content/licence/GenericLicence.py:231

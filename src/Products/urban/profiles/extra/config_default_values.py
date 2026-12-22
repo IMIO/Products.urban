@@ -3155,6 +3155,14 @@ default_values = {
             {"id": "surplace", "title": u"Déposé à l'administration communale"},
             {"id": "digital", "title": u"Dématérialisé"},
         ],
+        "recourseapplicants": [
+            "UrbanVocabularyTerm",
+            {"id": "avocat", "title": u"Avocat"},
+            {"id": "demandeur", "title": u"Demandeur du permis"},
+            {"id": "commune", "title": u"Commune"},
+            {"id": "mandataire", "title": u"Mandataire"},
+            {"id": "autre", "title": u"Autre"},
+        ],
         "recoursedecisions": [
             "UrbanVocabularyTerm",
             {"id": "confirme", "title": u"Confirmé"},

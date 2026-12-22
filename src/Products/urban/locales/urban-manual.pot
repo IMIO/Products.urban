@@ -1522,6 +1522,9 @@ msgstr ""
 msgid "watercourses_folder_title"
 msgstr ""
 
+msgid "recourseapplicants_folder_title"
+msgstr ""
+
 msgid "holydays"
 msgstr ""
 
