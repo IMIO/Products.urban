@@ -930,6 +930,20 @@ def upgrade_cession_transfer_of_licence(context):
     logger.info("upgrade done!")
 
 
+def add_recourse_applicant_vocabulary(context):
+    logger = logging.getLogger("urban: add recourse applicant vocabulary")
+    portal_urban = api.portal.get_tool("portal_urban")
+    recourseapplicant_values = default_values["global"]["recourseapplicants"]
+    allowedtypes = recourseapplicant_values[0]
+    recourseapplicant_folder = createVocabularyFolder(
+        portal_urban, "recourseapplicants", context, allowedtypes
+    )
+    createFolderDefaultValues(
+        recourseapplicant_folder, recourseapplicant_values[1:], allowedtypes
+    )
+    logger.info("upgrade step done!")
+
+
 def add_MiscDemandEnvironment_type(context):
     """
     Note: the events must be added by upgrade step in `urban.events`
