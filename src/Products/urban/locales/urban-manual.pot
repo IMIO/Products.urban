@@ -1807,6 +1807,9 @@ msgstr ""
 msgid "NOTIFICATION_ABANDON_COMMUNE"
 msgstr ""
 
+msgid "RECEPTION_RECOURS_2_EME_INSTANCE"
+msgstr ""
+
 msgid "PM_EP_COURRIER_COMMUNE"
 msgstr ""
 
