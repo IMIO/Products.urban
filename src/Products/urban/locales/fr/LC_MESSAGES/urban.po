@@ -5270,7 +5270,7 @@ msgstr "Inventaire regional"
 #: ../content/licence/Division.py:168
 #: ../content/licence/UrbanCertificateBase.py:579
 msgid "urban_label_regional_inventory_building"
-msgstr "Bien pastillé à l’inventaire régional du patrimoine"
+msgstr "Bien pastillé à l'inventaire régional du patrimoine"
 
 #. Default: "Registrationnumber"
 #: Contact.py
@@ -6155,7 +6155,7 @@ msgid "DECISION_REGISTRE_COMMUNE"
 msgstr "Registre des modifications - Notification à la commune de la décision"
 
 msgid "IAppealAcknowledgmentEvent type marker interface"
-msgstr "Accusé de réception d’un recours"
+msgstr "Accusé de réception d'un recours"
 
 msgid "IAppealAnalysisEvent type marker interface"
 msgstr "Analyse du recours"
