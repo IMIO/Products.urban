@@ -9,7 +9,12 @@ class UrbanEventFactory(grok.GlobalUtility):
     grok.implements(IFactory)
     grok.name("UrbanEvent")
 
-    def __call__(self, licence, event_config, id="", **kwargs):
+    def __call__(self, licence, event_config, id="", check_creation=True, **kwargs):
+        """
+        check_creation=False skips the event config TALCondition: use it for
+        events created by code (e.g. NOTICe import) whose TALCondition is only
+        meant to prevent manual creation (e.g. "python: False").
+        """
         portal_urban = api.portal.get_tool("portal_urban")
         catalog = api.portal.get_tool("portal_catalog")
 
@@ -23,7 +28,8 @@ class UrbanEventFactory(grok.GlobalUtility):
             eventconfigs = licence.getLicenceConfig().eventconfigs
             event_config = getattr(eventconfigs, event_config, event_config)
 
-        event_config.checkCreationInLicence(licence)
+        if check_creation:
+            event_config.checkCreationInLicence(licence)
         portal_type = event_config.getEventPortalType() or "UrbanEvent"
 
         urban_event_id = licence.invokeFactory(
