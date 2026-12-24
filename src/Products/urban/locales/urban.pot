@@ -6132,3 +6132,15 @@ msgstr ""
 
 msgid "IAppealDecisionEvent type marker interface"
 msgstr ""
+
+msgid "IAppealRenunciationEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDisplayEvent type marker interface"
+msgstr ""
+
+msgid "IAppealOpinionEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDepositEvent type marker interface"
+msgstr ""
