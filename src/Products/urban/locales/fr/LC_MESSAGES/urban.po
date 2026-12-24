@@ -5486,7 +5486,7 @@ msgstr "Inventaire regional"
 #: ../content/licence/Division.py:168
 #: ../content/licence/EnvClassThree.py:249
 msgid "urban_label_regional_inventory_building"
-msgstr "Bien pastillé à l’inventaire régional du patrimoine"
+msgstr "Bien pastillé à l'inventaire régional du patrimoine"
 
 #. Default: "Registrationnumber"
 #: Contact.py
@@ -6343,3 +6343,48 @@ msgstr "Prise de connaissance de la cession"
 
 msgid "ACTE_CESSION_COMMUNE"
 msgstr "Notification à la commune de l'acte de cession"
+
+msgid "IProvisionOfSecurity type marker interface"
+msgstr "Constitution de sûreté"
+
+msgid "ACTE_CONSTITUTION_SURETE_COMMUNE"
+msgstr "Notification à la commune de l'acte de constitution de sûreté"
+
+msgid "IReleaseOfSecurity type marker interface"
+msgstr "Libération de sûreté"
+
+msgid "NOTIFICATION_ABANDON_COMMUNE"
+msgstr "Notification à la commune de l'abandon (registre des modifications)"
+
+msgid "urban.warnings.notice"
+msgstr "Ce dossier a été encodé de manière dématérialisée"
+
+msgid "Proposed opinion: ${decision_code}"
+msgstr "Avis proposé: ${decision_code}"
+
+msgid "IModificationRegistryDecisionEvent type marker interface"
+msgstr "Décision sur le registre des modifications"
+
+msgid "DECISION_REGISTRE_COMMUNE"
+msgstr "Registre des modifications - Notification à la commune de la décision"
+
+msgid "IAppealAcknowledgmentEvent type marker interface"
+msgstr "Accusé de réception d'un recours"
+
+msgid "IAppealAnalysisEvent type marker interface"
+msgstr "Analyse du recours"
+
+msgid "IAppealDecisionEvent type marker interface"
+msgstr "Décision en recours"
+
+msgid "IAppealRenunciationEvent type marker interface"
+msgstr "Renonciation"
+
+msgid "IAppealDisplayEvent type marker interface"
+msgstr "Affichage du recours"
+
+msgid "IAppealOpinionEvent type marker interface"
+msgstr "Avis de la CAR sur recours"
+
+msgid "IAppealDepositEvent type marker interface"
+msgstr "Dépôt d'un recours"

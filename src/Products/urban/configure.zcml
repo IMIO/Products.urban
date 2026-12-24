@@ -461,6 +461,26 @@
       type=".interfaces.IEventTypeType"
       />
 
+  <interface
+      interface=".interfaces.IAppealRenunciationEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealDisplayEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealOpinionEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
+  <interface
+      interface=".interfaces.IAppealDepositEvent"
+      type=".interfaces.IEventTypeType"
+      />
+
   <adapter
       factory="plone.indexer.wrapper.IndexableObjectWrapper"
       provides="plone.indexer.interfaces.IIndexableObject"

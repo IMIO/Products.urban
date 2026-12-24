@@ -6216,3 +6216,36 @@ msgstr ""
 
 msgid "cessiontype_folder_title"
 msgstr ""
+
+msgid "IProvisionOfSecurity type marker interface"
+msgstr ""
+
+msgid "IReleaseOfSecurity type marker interface"
+msgstr ""
+
+msgid "Proposed opinion: ${decision_code}"
+msgstr ""
+
+msgid "IModificationRegistryDecisionEvent type marker interface"
+msgstr ""
+
+msgid "IAppealAcknowledgmentEvent type marker interface"
+msgstr ""
+
+msgid "IAppealAnalysisEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDecisionEvent type marker interface"
+msgstr ""
+
+msgid "IAppealRenunciationEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDisplayEvent type marker interface"
+msgstr ""
+
+msgid "IAppealOpinionEvent type marker interface"
+msgstr ""
+
+msgid "IAppealDepositEvent type marker interface"
+msgstr ""
