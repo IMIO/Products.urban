@@ -469,6 +469,8 @@ class ImportFromNoticeView(BrowserView):
             handler = CessionSpwHandler
         elif detailed_notification.notice_type == "NOTIFICATION_ABANDON_COMMUNE":
             handler = AbandonRegisterModificationSpwHandler
+        elif detailed_notification.notice_type == "RECEPTION_RECOURS_2_EME_INSTANCE":
+            handler = ReceptionRecourseHandler
         else:
             raise NoImplementationFoundException(detailed_notification.notice_type)
 
@@ -1108,3 +1110,13 @@ class CessionSpwHandler(IncomingNoticeHandler):
 
 class AbandonRegisterModificationSpwHandler(IncomingNoticeHandler):
     event_config_marker = "Products.urban.interfaces.IAbandonEvent"
+
+
+class ReceptionRecourseHandler(IncomingNoticeHandler):
+    event_config_marker = "Products.urban.interfaces.IAppealDepositEvent"
+    # The recourse event config is "python: False" to forbid manual creation
+    check_event_creation = False
+
+    @property
+    def desired_licence_state(self):
+        return "recourse_in_progress"

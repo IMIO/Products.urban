@@ -6142,6 +6142,9 @@ msgstr "Libération de sûreté"
 msgid "NOTIFICATION_ABANDON_COMMUNE"
 msgstr "Notification à la commune de l'abandon (registre des modifications)"
 
+msgid "RECEPTION_RECOURS_2_EME_INSTANCE"
+msgstr "Réception d'un recours 2ème instance"
+
 msgid "urban.warnings.notice"
 msgstr "Ce dossier a été encodé de manière dématérialisée"
 
