@@ -1,2 +1,2 @@
-Add `IRenunciationEvent`, `IAppealDisplayEvent`, `IAppealOpinionEvent` and `IAppealDepositEvent` event config markers
+Add `IAppealRenunciationEvent`, `IAppealDisplayEvent`, `IAppealOpinionEvent` and `IAppealDepositEvent` event config markers
 [WBoudabous]

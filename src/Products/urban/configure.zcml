@@ -462,7 +462,7 @@
       />
 
   <interface
-      interface=".interfaces.IRenunciationEvent"
+      interface=".interfaces.IAppealRenunciationEvent"
       type=".interfaces.IEventTypeType"
       />
 

@@ -6163,7 +6163,7 @@ msgstr "Analyse du recours"
 msgid "IAppealDecisionEvent type marker interface"
 msgstr "Décision en recours"
 
-msgid "IRenunciationEvent type marker interface"
+msgid "IAppealRenunciationEvent type marker interface"
 msgstr "Renonciation"
 
 msgid "IAppealDisplayEvent type marker interface"

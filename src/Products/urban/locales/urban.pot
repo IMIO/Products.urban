@@ -6133,7 +6133,7 @@ msgstr ""
 msgid "IAppealDecisionEvent type marker interface"
 msgstr ""
 
-msgid "IRenunciationEvent type marker interface"
+msgid "IAppealRenunciationEvent type marker interface"
 msgstr ""
 
 msgid "IAppealDisplayEvent type marker interface"

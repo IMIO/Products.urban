@@ -855,8 +855,8 @@ class IAppealDecisionEvent(Interface):
     __doc__ = _("""IAppealDecisionEvent type marker interface""")
 
 
-class IRenunciationEvent(Interface):
-    __doc__ = _("""IRenunciationEvent type marker interface""")
+class IAppealRenunciationEvent(Interface):
+    __doc__ = _("""IAppealRenunciationEvent type marker interface""")
 
 
 class IAppealDisplayEvent(Interface):
