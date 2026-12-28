@@ -1,0 +1,2 @@
+Remove typo and duplication in permission mapping workflows
+[mpeeters]

@@ -7,7 +7,6 @@
              i18n:domain="plone"
 >
   <permission>View</permission>
-  <permission>Acces contents information</permission>
   <permission>Modify portal content</permission>
   <permission>Review portal content</permission>
   <permission>Delete objects</permission>
@@ -23,14 +22,6 @@
          i18n:attributes="title"
   >
     <exit-transition transition_id="reopen" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Manager</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Reader</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
@@ -102,15 +93,6 @@
   >
     <exit-transition transition_id="accept" />
     <exit-transition transition_id="nonapplicable" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Manager</permission-role>
-      <permission-role>Owner</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
@@ -194,14 +176,6 @@
          i18n:attributes="title"
   >
     <exit-transition transition_id="reopen" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Manager</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Reader</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
