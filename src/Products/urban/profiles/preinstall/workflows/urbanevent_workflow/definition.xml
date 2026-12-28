@@ -6,7 +6,6 @@
              workflow_id="urbanevent_workflow"
              i18n:domain="plone"
 >
-  <permission>Acces contents information</permission>
   <permission>View</permission>
   <permission>Delete objects</permission>
   <permission>Add portal content</permission>
@@ -32,14 +31,6 @@
                     name="ATContentTypes: Add Image"
     >
       <permission-role>Manager</permission-role>
-    </permission-map>
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Manager</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Reader</permission-role>
     </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
@@ -114,15 +105,6 @@
       <permission-role>Manager</permission-role>
       <permission-role>Contributor</permission-role>
       <permission-role>Editor</permission-role>
-      <permission-role>Owner</permission-role>
-    </permission-map>
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Manager</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Reader</permission-role>
       <permission-role>Owner</permission-role>
     </permission-map>
     <permission-map acquired="False"

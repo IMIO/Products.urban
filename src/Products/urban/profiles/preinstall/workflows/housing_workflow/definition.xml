@@ -6,7 +6,6 @@
              title="housing_workflow"
              workflow_id="housing_workflow"
 >
-  <permission>Acces contents information</permission>
   <permission>Access contents information</permission>
   <permission>Add portal content</permission>
   <permission>Delete objects</permission>

@@ -7,7 +7,6 @@
              i18n:domain="plone"
 >
   <permission>View</permission>
-  <permission>Acces contents information</permission>
   <permission>Modify portal content</permission>
   <permission>Review portal content</permission>
   <permission>Delete objects</permission>
@@ -21,14 +20,6 @@
   >
     <exit-transition transition_id="reopen" />
     <exit-transition transition_id="recourse" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Manager</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
@@ -94,14 +85,6 @@
     <exit-transition transition_id="isincomplete" />
     <exit-transition transition_id="retire" />
     <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Manager</permission-role>
-    </permission-map>
-    <permission-map acquired="False"
                     name="Access contents information"
     >
       <permission-role>Reader</permission-role>
@@ -164,14 +147,6 @@
   >
     <exit-transition transition_id="reopen" />
     <exit-transition transition_id="refuse" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Manager</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
@@ -236,14 +211,6 @@
     <exit-transition transition_id="reopen" />
     <exit-transition transition_id="recourse" />
     <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Manager</permission-role>
-    </permission-map>
-    <permission-map acquired="False"
                     name="Access contents information"
     >
       <permission-role>Reader</permission-role>
@@ -305,14 +272,6 @@
   >
     <exit-transition transition_id="reopen" />
     <exit-transition transition_id="recourse" />
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Reader</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>Contributor</permission-role>
-      <permission-role>Manager</permission-role>
-    </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
     >
@@ -389,18 +348,6 @@
       <permission-role>Contributor</permission-role>
       <permission-role>Editor</permission-role>
       <permission-role>Manager</permission-role>
-    </permission-map>
-    <permission-map acquired="False"
-                    name="Acces contents information"
-    >
-      <permission-role>Contributor</permission-role>
-      <permission-role>Editor</permission-role>
-      <permission-role>ExternalReader</permission-role>
-      <permission-role>InternalReader</permission-role>
-      <permission-role>Manager</permission-role>
-      <permission-role>Reader</permission-role>
-      <permission-role>RoadEditor</permission-role>
-      <permission-role>RoadReader</permission-role>
     </permission-map>
     <permission-map acquired="False"
                     name="Access contents information"
