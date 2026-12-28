@@ -340,10 +340,9 @@ def apply_recourse_decision(urban_event, event):
         recourse_decision,
     )
     with api.env.adopt_roles(["Manager"]):
-        if api.content.get_state(licence) == "recourse_in_progress":
-            try:
-                api.content.transition(obj=licence, transition=transition)
-            except InvalidParameterError:
-                recourse_logger.warning(
-                    "transition %s not possible on %s", transition, licence.id
-                )
+        try:
+            api.content.transition(obj=licence, transition=transition)
+        except InvalidParameterError:
+            recourse_logger.warning(
+                "transition %s not possible on %s", transition, licence.id
+            )
