@@ -1009,3 +1009,13 @@ def add_recourse_workflow_state(context):
     ):
         refresh_workflow_permissions(workflow_id)
     logger.info("upgrade done!")
+
+
+def allow_urban_event_notice_in_env_class_bordering(context):
+    logger = logging.getLogger("urban: Allow UrbanEventNotice in EnvClassBordering")
+    logger.info("starting upgrade steps")
+    portal_setup = api.portal.get_tool("portal_setup")
+    portal_setup.runImportStepFromProfile(
+        "profile-Products.urban:urbantypes", "typeinfo"
+    )
+    logger.info("upgrade step done!")
