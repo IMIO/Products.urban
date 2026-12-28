@@ -1185,6 +1185,12 @@ msgstr "Réunion de projet"
 msgid "Proposed value"
 msgstr "Valeur proposée"
 
+msgid "REC_AR_COMMUNE"
+msgstr "Recours - Notification à la commune de la réception d'un recours"
+
+msgid "REC_AR_COMMUNE_DEPOT"
+msgstr "Recours - Notification à la commune de dépôt de la réception d'un recours"
+
 msgid "REVISION_CP_FT_ENVOI_COMMUNE"
 msgstr "Article 65 - Demande à la commune de révision CP par le fonctionnaire technique"
 

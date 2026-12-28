@@ -1201,6 +1201,12 @@ msgstr ""
 msgid "Proposed value"
 msgstr ""
 
+msgid "REC_AR_COMMUNE"
+msgstr ""
+
+msgid "REC_AR_COMMUNE_DEPOT"
+msgstr ""
+
 msgid "REVISION_CP_FT_ENVOI_COMMUNE"
 msgstr ""
 
