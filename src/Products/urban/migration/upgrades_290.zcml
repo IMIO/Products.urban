@@ -337,4 +337,13 @@
       handler=".update_290.add_recourse_applicant_vocabulary"
       />
 
+  <gs:upgradeStep
+      title="Allow UrbanEventNotice in EnvClassBordering"
+      description=""
+      profile="Products.urban:default"
+      source="2937"
+      destination="2938"
+      handler=".update_290.allow_urban_event_notice_in_env_class_bordering"
+      />
+
 </configure>
