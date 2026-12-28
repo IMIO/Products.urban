@@ -328,4 +328,13 @@
       handler=".update_290.add_recourse_workflow_state"
       />
 
+  <gs:upgradeStep
+      title="Add recourseapplicants vocabulary"
+      description=""
+      profile="Products.urban:default"
+      source="2936"
+      destination="2937"
+      handler=".update_290.add_recourse_applicant_vocabulary"
+      />
+
 </configure>
