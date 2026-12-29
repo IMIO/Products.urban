@@ -1021,3 +1021,14 @@ def allow_urban_event_notice_in_env_class_bordering(context):
         "profile-Products.urban:urbantypes", "typeinfo"
     )
     logger.info("upgrade step done!")
+
+
+def setup_index_business_reference_id(context):
+    logger = logging.getLogger("urban: Set up `business_reference_id` index")
+
+    setup_tool = api.portal.get_tool("portal_setup")
+    setup_tool.runImportStepFromProfile("profile-Products.urban:urbantypes", "catalog")
+
+    reindexIndexes(None, ["business_reference_id"])
+
+    logger.info("upgrade step done!")

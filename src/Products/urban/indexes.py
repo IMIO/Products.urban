@@ -460,3 +460,13 @@ def additional_reference(object):
 @indexer(interfaces.IEnvironmentBase)
 def rubrics_indexer(context):
     return context.getField("rubrics").getRaw(context)
+
+
+@indexer(interfaces.IEnvironmentBase)
+def business_reference_id(object):
+    return object.getBusinesss_reference_id()
+
+
+@indexer(Interface)
+def business_reference_id_no_index(object):
+    raise AttributeError()

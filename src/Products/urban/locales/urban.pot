@@ -3735,6 +3735,11 @@ msgstr ""
 msgid "urban_label_businessOldLocation"
 msgstr ""
 
+#. Default: "Business reference ID"
+#: ../content/licence/EnvironmentBase.py:120
+msgid "urban_label_business_reference_id"
+msgstr ""
+
 #. Default: "Catchmentarea"
 #: ../content/licence/GenericLicence.py:533
 msgid "urban_label_catchmentArea"

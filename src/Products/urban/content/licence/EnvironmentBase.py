@@ -117,6 +117,14 @@ schema = Schema(
             ),
             schemata="urban_description",
         ),
+        StringField(
+            name="business_reference_id",
+            widget=StringField._properties["widget"](
+                size=30,
+                label=_("urban_label_business_reference_id", default="Business reference ID"),
+            ),
+            schemata="urban_description",
+        ),
         ReferenceField(
             name="rubrics",
             widget=HistorizeReferenceBrowserWidget(
@@ -656,6 +664,7 @@ def finalizeSchema(schema, folderish=False, moveDiscussion=True):
     schema.moveField("referenceFT", after="referenceDGATLP")
     schema.moveField("isTransferOfLicence", after="referenceFT")
     schema.moveField("referenceFT_PM", before="additionalReference")
+    schema.moveField("business_reference_id", after="referenceFT_PM")
 
     return schema
 
