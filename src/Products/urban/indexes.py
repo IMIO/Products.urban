@@ -422,3 +422,13 @@ def streetcode_indexer(obj):
 @indexer(interfaces.IGenericLicence)
 def additional_reference(object):
     return object.getAdditionalReference()
+
+
+@indexer(interfaces.IEnvironmentBase)
+def business_reference_id(object):
+    return object.getBusinesss_reference_id()
+
+
+@indexer(Interface)
+def business_reference_id_no_index(object):
+    raise AttributeError()

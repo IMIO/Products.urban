@@ -3627,6 +3627,11 @@ msgstr "Adresse de l'exploitation"
 msgid "urban_label_businessOldLocation"
 msgstr "Ancienne adresse de l'exploitation"
 
+#. Default: "Business reference ID"
+#: ../content/licence/EnvironmentBase.py:120
+msgid "urban_label_business_reference_id"
+msgstr "Référence entreprise (ID)"
+
 #. Default: "Catchmentarea"
 #: ../content/licence/GenericLicence.py:495
 msgid "urban_label_catchmentArea"

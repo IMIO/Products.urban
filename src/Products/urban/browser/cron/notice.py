@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from DateTime import DateTime
 from Products.Archetypes.event import ObjectInitializedEvent
+from Products.CMFPlone.utils import safe_unicode
 from Products.Five import BrowserView
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
@@ -33,6 +34,11 @@ import transaction
 
 
 logger = logging.getLogger("urban: Notice Cron")
+
+
+def normalize_string(value):
+    """Return a lowercased, stripped unicode string for tolerant comparisons."""
+    return (safe_unicode(value) or u"").strip().lower()
 
 
 class ImportFromNoticeView(BrowserView):
@@ -545,7 +551,9 @@ class IncomingNoticeHandler(object):
         business_name = self.notification.business_reference_denomination
         if business_name:
             existing_business = [
-                x for x in self.licence.getCorporations() if x.Title() == business_name
+                x
+                for x in self.licence.getCorporations()
+                if normalize_string(x.Title()) == normalize_string(business_name)
             ]
             if not existing_business:
                 api.content.create(

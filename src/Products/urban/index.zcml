@@ -120,6 +120,14 @@
       factory=".indexes.additional_reference"
       name="getAdditionalReference"
       />
+  <adapter
+      factory=".indexes.business_reference_id"
+      name="business_reference_id"
+      />
+  <adapter
+      factory=".indexes.business_reference_id_no_index"
+      name="business_reference_id"
+      />
 
   <!-- Unindex UrbanEvent, UrbanDoc, Applicant and PortionOut -->
 

@@ -657,6 +657,7 @@ def finalizeSchema(schema, folderish=False, moveDiscussion=True):
     schema.moveField("referenceFT", after="referenceDGATLP")
     schema.moveField("isTransferOfLicence", after="referenceFT")
     schema.moveField("referenceFT_PM", before="additionalReference")
+    schema.moveField("business_reference_id", after="referenceFT_PM")
 
     return schema
 
