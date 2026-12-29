@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from DateTime import DateTime
 from Products.Archetypes.event import ObjectInitializedEvent
+from Products.CMFPlone.utils import safe_unicode
 from Products.Five import BrowserView
 from Products.urban import UrbanMessage as _
 from Products.urban.contentrules.notice import NoticeImportFailedEvent
@@ -33,6 +34,11 @@ import transaction
 
 
 logger = logging.getLogger("urban: Notice Cron")
+
+
+def normalize_string(value):
+    """Return a lowercased, stripped unicode string for tolerant comparisons."""
+    return (safe_unicode(value) or u"").strip().lower()
 
 
 class ImportFromNoticeView(BrowserView):
@@ -542,6 +548,21 @@ class IncomingNoticeHandler(object):
         for party in self.notification.parties:
             api.content.create(container=self.licence, **party.serialize())
 
+        business_name = self.notification.business_reference_denomination
+        if business_name:
+            existing_business = [
+                x
+                for x in self.licence.getCorporations()
+                if normalize_string(x.Title()) == normalize_string(business_name)
+            ]
+            if not existing_business:
+                api.content.create(
+                    container=self.licence,
+                    type="Corporation",
+                    title=business_name,
+                    denomination=business_name,
+                )
+
     def import_parcels(self):
         for parcel in self.notification.parcels:
             if not parcel.parcel:
@@ -660,6 +681,7 @@ class IncomingNoticeHandler(object):
         self.set_reference_ft()
         self.set_reference_ft_pm()
         self.set_reference_dgatlp()
+        self.set_business_reference_id()
 
     def set_reference_ft(self):
         try:
@@ -693,6 +715,17 @@ class IncomingNoticeHandler(object):
         if notification_ref and licence_ref != notification_ref:
             self.licence.setReferenceDGATLP(notification_ref)
             self.licence.reindexObject(idxs=["referenceDGATLP"])
+
+    def set_business_reference_id(self):
+        try:
+            licence_ref = self.licence.getBusiness_reference_id()
+        except (AttributeError, KeyError):
+            return
+
+        notification_ref = self.notification.business_reference_id
+        if notification_ref and licence_ref != notification_ref:
+            self.licence.setBusiness_reference_id(notification_ref)
+            self.licence.reindexObject(idxs=["business_reference_id"])
 
     def ensure_no_duplicates(self):
         """Make sure that no event pertaining to this notification already exists in this licence"""

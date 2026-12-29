@@ -346,4 +346,13 @@
       handler=".update_290.allow_urban_event_notice_in_env_class_bordering"
       />
 
+  <gs:upgradeStep
+      title="Add business_reference_id index"
+      description=""
+      profile="Products.urban:default"
+      source="2938"
+      destination="2939"
+      handler=".update_290.setup_index_business_reference_id"
+      />
+
 </configure>
