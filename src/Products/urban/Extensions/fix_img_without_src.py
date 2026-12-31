@@ -7,6 +7,7 @@ import logging
 import re
 import transaction
 
+
 logger = logging.getLogger("urban: fix img without src")
 
 IMG_WITHOUT_SRC = re.compile(
@@ -33,9 +34,7 @@ def fix_img_without_src(self):
             licence._p_invalidate()
             continue
         path = brain.getPath()
-        report.append(
-            "{0} : {1}".format(path, ", ".join(IMG_WITHOUT_SRC.findall(raw)))
-        )
+        report.append("{0} : {1}".format(path, ", ".join(IMG_WITHOUT_SRC.findall(raw))))
         field.set(licence, IMG_WITHOUT_SRC.sub("", raw), mimetype="text/html")
         licence.reindexObject(idxs=["Description", "SearchableText"])
         fixed += 1
