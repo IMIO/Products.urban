@@ -7,6 +7,16 @@ Changelog
 
 .. towncrier release notes start
 
+3.0.0b23 (2026-12-31)
+---------------------
+
+New features:
+
+
+- Port changes from version 2.9.38
+  [mpeeters] (URB-3952)
+
+
 3.0.0b22 (2026-12-18)
 ---------------------
 
