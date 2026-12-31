@@ -356,6 +356,52 @@ Internal:
   [mpeeters] (URBBDC-3257)
 
 
+2.9.38 (2026-12-31)
+-------------------
+
+New features:
+
+
+- Allow `UrbanEventNotice` in `EnvClassBordering` and add an upgrade step to reimport the `typeinfo` step
+  [WBoudabous] (SUP-58484)
+- Handle ARNE recourse deposit
+  [daggelpop] (URB-3505)
+- Add recourse applicant field
+  [daggelpop] (URB-3512)
+- Add recourse applicant vocabulary
+  [daggelpop] (URB-3513)
+- Add a recourse transition to codt_buildlicence, env_licence and urban_licence workflows
+  Add an automatic transition out of recourse_in_progress based on the recourse decision (confirmed or infirmed)
+  [WBoudabous] (URB-3698)
+- Add a `check_creation` parameter to the `UrbanEvent` factory and a `check_event_creation` attribute to NOTICe handlers
+  [WBoudabous] (URB-3870)
+- Handle `RECEPTION_RECOURS_2_EME_INSTANCE` NOTICe notification
+  [WBoudabous] (URB-3870)
+- Add `IAppealRenunciationEvent`, `IAppealDisplayEvent`, `IAppealOpinionEvent` and `IAppealDepositEvent` event config markers
+  [WBoudabous] (URB-3874)
+- Store business id from NOTICe
+  [daggelpop] (URB-3915)
+
+
+Bug fixes:
+
+
+- Add External Method to fix licence description with broken img
+  [jchandelle] (SUP-58639)
+- Use Tacit Refusal marker when importing Article 65
+  [daggelpop] (URB-3634)
+- Fix `PM_EP_COURRIER_COMMUNE` NOTICe import
+  [WBoudabous] (URB-3640)
+- Handle REGISTRE_MODIFICATIONS and CONSTITUTION_SURETE BO types in NOTICe referenceFT (URB-3924)
+
+
+Internal:
+
+
+- Remove typo and duplication in permission mapping workflows
+  [mpeeters] (URB-3698)
+
+
 2.9.37 (2026-12-18)
 -------------------
 
