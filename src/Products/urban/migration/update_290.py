@@ -1,5 +1,6 @@
 # encoding: utf-8
 
+from DateTime import DateTime
 from Products.CMFCore.utils import getToolByName
 from Products.cron4plone.browser.configlets.cron_configuration import ICronConfiguration
 from Products.urban import URBAN_TYPES
@@ -1002,12 +1003,14 @@ def add_recourse_workflow_state(context):
     setup_tool.runImportStepFromProfile(
         "profile-Products.urban:preinstall", "update-workflow-rolemap"
     )
+    base_states = ["accepted", "retired", "refused"]
+    since = DateTime("2024-01-01 00:00:01")
     for workflow_id in (
         "codt_buildlicence_workflow",
         "env_licence_workflow",
         "urban_licence_workflow",
     ):
-        refresh_workflow_permissions(workflow_id)
+        refresh_workflow_permissions(workflow_id, for_states=base_states, since=since)
     logger.info("upgrade done!")
 
 
