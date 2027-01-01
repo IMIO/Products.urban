@@ -8,6 +8,16 @@ Changelog
 
 .. towncrier release notes start
 
+2.9.39 (2027-01-01)
+-------------------
+
+Internal:
+
+
+- Reduce scope for refresh workflow permission to reduce time and ram usage
+  [mpeeters] (URB-3698)
+
+
 2.9.38 (2026-12-31)
 -------------------
 
