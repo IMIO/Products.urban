@@ -62,7 +62,12 @@ def disable_schedule():
             unsubscribe_task_configs_for_content_type(task_cfg, None)
 
 
-def refresh_workflow_permissions(workflow_id, folder_path=None, for_states=None):
+def refresh_workflow_permissions(
+    workflow_id,
+    folder_path=None,
+    for_states=None,
+    since=None,
+):
     if not folder_path:
         folder_path = "/".join(api.portal.get().getPhysicalPath())
     portal_workflow = api.portal.get_tool("portal_workflow")
@@ -79,6 +84,11 @@ def refresh_workflow_permissions(workflow_id, folder_path=None, for_states=None)
             }
             if for_states is not None:
                 query["review_state"] = for_states
+            if since is not None:
+                query["modified"] = {
+                    "query": since,
+                    "range": "min",
+                }
             results = portal_catalog.unrestrictedSearchResults(query)
             for brain in results:
                 obj = brain.getObject()
