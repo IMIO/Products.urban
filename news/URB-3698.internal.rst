@@ -1,2 +1,0 @@
-Reduce scope for refresh workflow permission to reduce time and ram usage
-[mpeeters]
